@@ -7,9 +7,9 @@ import { sesionesRendimiento, type MetricaPalada } from "@/lib/data/mock";
 import { useSettings } from "@/components/SettingsProvider";
 
 const COPY = {
-  gl: { kicker: "Módulo 1 · Desafío BFSport", title: "Análise técnica do rendemento", desc: "Sube vídeo ou GPX, compara métricas de palada e recibe feedback técnico accionable do adestrador IA." },
-  es: { kicker: "Módulo 1 · Desafío BFSport", title: "Análisis técnico del rendimiento", desc: "Sube vídeo o GPX, compara métricas de palada y recibe feedback técnico accionable del entrenador IA." },
-  en: { kicker: "Module 1 · BFSport Challenge", title: "Performance technical analysis", desc: "Upload video or GPX, compare stroke metrics and get actionable AI coach feedback." },
+  gl: { kicker:"Módulo 1 · Desafío BFSport", title:"Análise técnica do rendemento", desc:"Sube vídeo ou GPX, compara métricas de palada e recibe feedback técnico accionable do adestrador IA.", upload:"Subida de vídeo / GPX", uploadDesc:"Demo: a subida simula a inxesta. En produción almacénase en Supabase Storage.", upVideo:"Subir vídeo de sesión", upGpx:"Subir arquivo GPX / TCX", metrics:"Métricas de palada", metricsDesc:"Sesión seleccionada · datos demo realistas", feedback:"Feedback do Adestrador IA", feedbackDesc:"Análise xerada a partir das métricas da sesión.", gen:"Xerar feedback IA", analyzing:"Analizando sesión...", appear:"O feedback aparecerá aquí." },
+  es: { kicker:"Módulo 1 · Desafío BFSport", title:"Análisis técnico del rendimiento", desc:"Sube vídeo o GPX, compara métricas de palada y recibe feedback técnico accionable del entrenador IA.", upload:"Subida de vídeo / GPX", uploadDesc:"Demo: la subida simula la ingesta. En producción se almacena en Supabase Storage.", upVideo:"Subir vídeo de sesión", upGpx:"Subir archivo GPX / TCX", metrics:"Métricas de palada", metricsDesc:"Sesión seleccionada · datos demo realistas", feedback:"Feedback del Entrenador IA", feedbackDesc:"Análisis generado a partir de las métricas de la sesión.", gen:"Generar feedback IA", analyzing:"Analizando sesión...", appear:"El feedback aparecerá aquí." },
+  en: { kicker:"Module 1 · BFSport Challenge", title:"Performance technical analysis", desc:"Upload video or GPX, compare stroke metrics and get actionable AI coach feedback.", upload:"Video / GPX upload", uploadDesc:"Demo: upload simulates ingestion. In production it is stored in Supabase Storage.", upVideo:"Upload session video", upGpx:"Upload GPX / TCX file", metrics:"Stroke metrics", metricsDesc:"Selected session · realistic demo data", feedback:"AI Coach feedback", feedbackDesc:"Analysis generated from session metrics.", gen:"Generate AI feedback", analyzing:"Analyzing session...", appear:"Feedback will appear here." },
 } as const;
 
 function scoreLabel(v: number, good: number, warn: number) {
@@ -75,18 +75,18 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
         <div className="xl:col-span-2 space-y-6">
           {/* Upload area */}
           <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-5">
-            <h2 className="font-semibold text-white mb-1 flex items-center gap-2"><Upload size={18} className="text-cyan-electric" /> Subida de vídeo / GPX</h2>
-            <p className="text-xs text-white/45 mb-4">Demo: la subida simula la ingesta. En producción se almacena en Supabase Storage y se procesa con el pipeline IA.</p>
+            <h2 className="font-semibold text-white mb-1 flex items-center gap-2"><Upload size={18} className="text-cyan-electric" /> {copy.upload}</h2>
+            <p className="text-xs text-white/45 mb-4">{copy.uploadDesc}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-white/[0.02] px-4 py-8 text-center hover:border-cyan-electric/40 hover:bg-cyan-electric/5 transition">
                 <Video size={28} className="text-cyan-electric/70" />
-                <span className="text-sm text-white/80">Subir vídeo de sesión</span>
+                <span className="text-sm text-white/80">{copy.upVideo}</span>
                 <span className="text-[11px] text-white/40">MP4, MOV · máx 500MB</span>
                 <input type="file" accept="video/*" className="hidden" onChange={(e) => setFileName(e.target.files?.[0]?.name || null)} />
               </label>
               <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-white/[0.02] px-4 py-8 text-center hover:border-cyan-electric/40 hover:bg-cyan-electric/5 transition">
                 <FileUp size={28} className="text-cyan-electric/70" />
-                <span className="text-sm text-white/80">Subir archivo GPX / TCX</span>
+                <span className="text-sm text-white/80">{copy.upGpx}</span>
                 <span className="text-[11px] text-white/40">GPX, TCX, FIT</span>
                 <input type="file" accept=".gpx,.tcx,.fit,.csv" className="hidden" onChange={(e) => setFileName(e.target.files?.[0]?.name || null)} />
               </label>
@@ -100,8 +100,8 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
           <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
-                <h2 className="font-semibold text-white flex items-center gap-2"><Gauge size={18} className="text-cyan-electric" /> Métricas de palada</h2>
-                <p className="text-xs text-white/45 mt-0.5">Sesión seleccionada · datos demo realistas</p>
+                <h2 className="font-semibold text-white flex items-center gap-2"><Gauge size={18} className="text-cyan-electric" /> {copy.metrics}</h2>
+                <p className="text-xs text-white/45 mt-0.5">{copy.metricsDesc}</p>
               </div>
               <select
                 value={selected.deportista + selected.fecha}
@@ -165,10 +165,10 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
           <div className="rounded-2xl border border-cyan-electric/20 bg-ocean-800/40 p-5">
             <div className="flex items-center gap-2 mb-2">
               <Sparkles size={18} className="text-cyan-electric" />
-              <h2 className="font-semibold text-white">Feedback del Entrenador IA</h2>
+              <h2 className="font-semibold text-white">{copy.feedback}</h2>
             </div>
             <p className="text-xs text-white/50 mb-4">
-              Análisis generado por el subagente <span className="text-cyan-electric">biomec_agent</span> a partir de las métricas de la sesión.
+              {copy.feedbackDesc}
             </p>
             <button
               onClick={generateFeedback}
@@ -176,13 +176,13 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
               className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-electric px-4 py-2.5 text-sm font-semibold text-ocean-950 hover:bg-cyan-glow transition disabled:opacity-60"
             >
               {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-              {loading ? "Analizando sesión..." : "Generar feedback IA"}
+              {loading ? "{copy.analyzing}" : "{copy.gen}"}
             </button>
 
             <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 min-h-[220px] text-sm text-white/80 whitespace-pre-wrap leading-relaxed">
               {feedback || (
                 <div className="text-white/45">
-                  <p className="font-medium text-white/70 mb-2">El feedback aparecerá aquí.</p>
+                  <p className="font-medium text-white/70 mb-2">{copy.appear}</p>
                   <p>Consejo demo rápido para <span className="text-white/70">{selected.deportista}</span>:</p>
                   <ul className="list-disc pl-5 mt-2 space-y-1">
                     <li>Simetría {selected.simetria}%: {selected.simetria >= 95 ? "muy sólida, mantenla." : "trabaja drill de pala unilateral 3x2' por lado."}</li>

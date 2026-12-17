@@ -7,9 +7,9 @@ import { rutasTuristicas, type RutaTuristica } from "@/lib/data/mock";
 import { useSettings } from "@/components/SettingsProvider";
 
 const COPY = {
-  gl: { kicker: "Módulo 5 · Desafío BFSport", title: "Acceso á práctica e turismo náutico", desc: "Descubre Galicia desde a auga. Rutas seguras por rías, ríos e costa, con reserva directa en clubs locais certificados." },
-  es: { kicker: "Módulo 5 · Desafío BFSport", title: "Acceso a la práctica y turismo náutico", desc: "Descubre Galicia desde el agua. Rutas seguras por rías, ríos y costa, con reserva directa en clubes locales certificados." },
-  en: { kicker: "Module 5 · BFSport Challenge", title: "Access to practice and nautical tourism", desc: "Discover Galicia from the water. Safe routes across rias, rivers and coast, with direct booking at local certified clubs." },
+  gl: { kicker:"Módulo 5 · Desafío BFSport", title:"Acceso á práctica e turismo náutico", desc:"Descubre Galicia desde a auga. Rutas seguras por rías, ríos e costa, con reserva directa en clubs locais certificados.", search:"Buscar ruta, zona ou club...", all:"Todas", allDiff:"Todas as dificultades", easy:"Iniciación", medium:"Intermedio", hard:"Avanzado", reserve:"Reservar", book:"Confirmar solicitude de reserva", name:"Nome completo", people:"Persoas", date:"Data preferida", phone:"Teléfono de contacto" },
+  es: { kicker:"Módulo 5 · Desafío BFSport", title:"Acceso a la práctica y turismo náutico", desc:"Descubre Galicia desde el agua. Rutas seguras por rías, ríos y costa, con reserva directa en clubes locales certificados.", search:"Buscar ruta, zona o club...", all:"Todas", allDiff:"Todas las dificultades", easy:"Iniciación", medium:"Intermedio", hard:"Avanzado", reserve:"Reservar", book:"Confirmar solicitud de reserva", name:"Nombre completo", people:"Personas", date:"Fecha preferida", phone:"Teléfono de contacto" },
+  en: { kicker:"Module 5 · BFSport Challenge", title:"Access to practice and nautical tourism", desc:"Discover Galicia from the water. Safe routes across rias, rivers and coast, with direct booking at local certified clubs.", search:"Search route, area or club...", all:"All", allDiff:"All difficulties", easy:"Beginner", medium:"Intermediate", hard:"Advanced", reserve:"Book", book:"Confirm booking request", name:"Full name", people:"People", date:"Preferred date", phone:"Contact phone" },
 } as const;
 
 const ZONAS = ["Todas", "Rías Baixas", "Ribeira Sacra", "Costa da Morte", "Miño"] as const;
@@ -78,7 +78,7 @@ export default function TurismoPage() {
         <div className="flex flex-col lg:flex-row gap-4">
           <div className="relative flex-1">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/35" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar ruta, zona o club..." className="w-full rounded-lg border border-white/10 bg-white/5 pl-9 pr-3 py-2.5 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={copy.search} className="w-full rounded-lg border border-white/10 bg-white/5 pl-9 pr-3 py-2.5 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50" />
           </div>
           <div className="flex flex-wrap gap-2">
             {ZONAS.map((z) => (
@@ -88,10 +88,10 @@ export default function TurismoPage() {
             ))}
           </div>
           <select value={dificultad} onChange={(e) => setDificultad(e.target.value as "Todas" | RutaTuristica["dificultad"])} className="rounded-lg border border-white/10 bg-ocean-900 px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-electric/50">
-            <option value="Todas">Todas las dificultades</option>
-            <option value="Iniciación">Iniciación</option>
-            <option value="Intermedio">Intermedio</option>
-            <option value="Avanzado">Avanzado</option>
+            <option value="Todas">{copy.allDiff}</option>
+            <option value="Iniciación">{copy.easy}</option>
+            <option value="Intermedio">{copy.medium}</option>
+            <option value="Avanzado">{copy.hard}</option>
           </select>
         </div>
       </div>
@@ -168,21 +168,21 @@ export default function TurismoPage() {
             </div>
             <form onSubmit={submitReservation} className="p-5 space-y-3">
               <label className="block text-sm">
-                <span className="text-white/70">Nombre completo</span>
+                <span className="text-white/70">{copy.name}</span>
                 <input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50" required />
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <label className="block text-sm">
-                  <span className="text-white/70">Personas</span>
+                  <span className="text-white/70">{copy.people}</span>
                   <input type="number" min={1} max={20} value={form.personas} onChange={(e) => setForm({ ...form, personas: e.target.value })} className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50" />
                 </label>
                 <label className="block text-sm">
-                  <span className="text-white/70">Fecha preferida</span>
+                  <span className="text-white/70">{copy.date}</span>
                   <input type="date" value={form.fecha} onChange={(e) => setForm({ ...form, fecha: e.target.value })} className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50" required />
                 </label>
               </div>
               <label className="block text-sm">
-                <span className="text-white/70">Teléfono de contacto</span>
+                <span className="text-white/70">{copy.phone}</span>
                 <input value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value })} className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50" placeholder="+34 ..." required />
               </label>
               <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-xs text-white/60">
@@ -190,7 +190,7 @@ export default function TurismoPage() {
                 <p className="mt-1">Marea óptima: {selected.mareaOptima}</p>
               </div>
               <button type="submit" className="w-full rounded-lg bg-cyan-electric px-4 py-2.5 text-sm font-semibold text-ocean-950 hover:bg-cyan-glow transition">
-                Confirmar solicitud de reserva
+                {copy.book}
               </button>
               <p className="text-[10px] text-white/35 text-center">Demo: la reserva se registra localmente. En producción se guarda en Supabase y notifica al club.</p>
             </form>

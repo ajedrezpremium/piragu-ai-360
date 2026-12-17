@@ -24,9 +24,9 @@ import { kpis, embarcacionesEnAgua, riosEstado, inventarioMaterial } from "@/lib
 import { useSettings } from "@/components/SettingsProvider";
 
 const COPY = {
-  gl: { kicker: "Centro de mando", title: "Panel unificado", desc: "Visión operativa en tempo real · Fegapiraguismo / BFSport" },
-  es: { kicker: "Centro de mando", title: "Panel unificado", desc: "Visión operativa en tiempo real · Fegapiraguismo / BFSport" },
-  en: { kicker: "Command center", title: "Unified dashboard", desc: "Real-time operational view · Fegapiraguismo / BFSport" },
+  gl: { kicker:"Centro de mando", title:"Panel unificado", desc:"Visión operativa en tempo real · Fegapiraguismo / BFSport", water:"Control na auga", weather:"Alertas meteorolóxicas", quick:"Accesos rápidos", see:"Ver", seeMod:"Ver módulo" },
+  es: { kicker:"Centro de mando", title:"Panel unificado", desc:"Visión operativa en tiempo real · Fegapiraguismo / BFSport", water:"Control en agua", weather:"Alertas meteorológicas", quick:"Accesos rápidos", see:"Ver", seeMod:"Ver módulo" },
+  en: { kicker:"Command center", title:"Unified dashboard", desc:"Real-time operational view · Fegapiraguismo / BFSport", water:"Water control", weather:"Weather alerts", quick:"Quick access", see:"View", seeMod:"View module" },
 } as const;
 
 const navItems = [
@@ -123,7 +123,7 @@ export default function DashboardPage() {
               note="1 con retraso leve"
             />
             <KpiCard
-              label="Alertas meteorológicas"
+              label="{copy.weather}"
               value={kpis.alertasMeteorologicas}
               icon={<AlertTriangle size={18} />}
               tone="amber"
@@ -163,10 +163,10 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <Shield size={18} className="text-cyan-electric" />
-                  <h2 className="font-semibold text-white">Control en agua</h2>
+                  <h2 className="font-semibold text-white">{copy.water}</h2>
                 </div>
                 <Link href="/seguridad" className="text-xs text-cyan-electric hover:underline inline-flex items-center gap-1">
-                  Ver módulo <ArrowUpRight size={12} />
+                  {copy.seeMod} <ArrowUpRight size={12} />
                 </Link>
               </div>
               <div className="space-y-2">
@@ -191,7 +191,7 @@ export default function DashboardPage() {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <AlertTriangle size={18} className="text-amber-300" />
-                    <h2 className="font-semibold text-white">Alertas meteorológicas</h2>
+                    <h2 className="font-semibold text-white">{copy.weather}</h2>
                   </div>
                   <Link href="/seguridad" className="text-xs text-cyan-electric hover:underline inline-flex items-center gap-1">
                     Ver <ArrowUpRight size={12} />
@@ -225,7 +225,7 @@ export default function DashboardPage() {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <TrendingUp size={18} className="text-emerald-300" />
-                    <h2 className="font-semibold text-white">Accesos rápidos</h2>
+                    <h2 className="font-semibold text-white">{copy.quick}</h2>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2">

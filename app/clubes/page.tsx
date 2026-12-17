@@ -7,9 +7,9 @@ import { licencias as initialLicencias, type Licencia } from "@/lib/data/mock";
 import { useSettings } from "@/components/SettingsProvider";
 
 const COPY = {
-  gl: { kicker: "Módulo 2 · Desafío BFSport", title: "Xestión dixital de entidades náuticas", desc: "Licenzas, cotas, calendario de regatas e xerador rápido de comunicados e actas. Menos papeleo, máis piragüismo." },
-  es: { kicker: "Módulo 2 · Desafío BFSport", title: "Gestión digital de entidades náuticas", desc: "Licencias, cuotas, calendario de regatas y generador rápido de comunicados y actas. Menos papeleo, más piragüismo." },
-  en: { kicker: "Module 2 · BFSport Challenge", title: "Digital management for nautical clubs", desc: "Licenses, fees, regatta calendar and quick generator for announcements and minutes. Less paperwork, more paddling." },
+  gl: { kicker:"Módulo 2 · Desafío BFSport", title:"Xestión dixital de entidades náuticas", desc:"Licenzas, cotas, calendario de regatas e xerador rápido de comunicados e actas. Menos papeleo, máis piragüismo.", active:"Licenzas activas", pending:"Pendentes", expired:"Caducadas", licenses:"Licenzas e cotas", newLic:"Nova licenza", save:"Gardar", search:"Buscar licenza, deportista ou club...", calendar:"Calendario de regatas", docs:"Xerador de documentos", docsDesc:"Comunicados e actas listos para compartir.", typeDoc:"Tipo de documento", subject:"Asunto", generate:"Xerar borrador" },
+  es: { kicker:"Módulo 2 · Desafío BFSport", title:"Gestión digital de entidades náuticas", desc:"Licencias, cuotas, calendario de regatas y generador rápido de comunicados y actas. Menos papeleo, más piragüismo.", active:"Licencias activas", pending:"Pendientes", expired:"Caducadas", licenses:"Licencias y cuotas", newLic:"Nueva licencia", save:"Guardar", search:"Buscar licencia, deportista o club...", calendar:"Calendario de regatas", docs:"Generador de documentos", docsDesc:"Comunicados y actas listos para compartir.", typeDoc:"Tipo de documento", subject:"Asunto", generate:"Generar borrador" },
+  en: { kicker:"Module 2 · BFSport Challenge", title:"Digital management for nautical clubs", desc:"Licenses, fees, regatta calendar and quick generator for announcements and minutes. Less paperwork, more paddling.", active:"Active licenses", pending:"Pending", expired:"Expired", licenses:"Licenses and fees", newLic:"New license", save:"Save", search:"Search license, athlete or club...", calendar:"Regatta calendar", docs:"Document generator", docsDesc:"Announcements and minutes ready to share.", typeDoc:"Document type", subject:"Subject", generate:"Generate draft" },
 } as const;
 
 const regatas = [
@@ -45,7 +45,7 @@ export default function ClubesPage() {
 Federación Galega de Piragüismo / Club (demo)
 Data: ${fecha}
 
-Asunto: ${asunto}
+{copy.subject}: ${asunto}
 
 Estimados socios e deportistas:
 
@@ -67,7 +67,7 @@ Club (demo) · Fegapiraguismo
 Data: ${fecha}
 Lugar: [sede do club / online]
 
-Asunto: ${asunto}
+{copy.subject}: ${asunto}
 
 Asistentes:
 - [Nome e cargo]
@@ -119,15 +119,15 @@ A secretaría,
 
       <div className="grid gap-4 sm:grid-cols-3 mb-6">
         <div className="rounded-xl border border-white/10 bg-ocean-800/40 p-4">
-          <div className="flex items-center justify-between"><p className="text-xs text-white/50">Licencias activas</p><BadgeCheck size={16} className="text-emerald-300" /></div>
+          <div className="flex items-center justify-between"><p className="text-xs text-white/50">{copy.active}</p><BadgeCheck size={16} className="text-emerald-300" /></div>
           <p className="mt-1 text-2xl font-bold text-white">{counts.activas}</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-ocean-800/40 p-4">
-          <div className="flex items-center justify-between"><p className="text-xs text-white/50">Pendientes</p><ClipboardList size={16} className="text-amber-300" /></div>
+          <div className="flex items-center justify-between"><p className="text-xs text-white/50">{copy.pending}</p><ClipboardList size={16} className="text-amber-300" /></div>
           <p className="mt-1 text-2xl font-bold text-amber-300">{counts.pendientes}</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-ocean-800/40 p-4">
-          <div className="flex items-center justify-between"><p className="text-xs text-white/50">Caducadas</p><Euro size={16} className="text-orange-300" /></div>
+          <div className="flex items-center justify-between"><p className="text-xs text-white/50">{copy.expired}</p><Euro size={16} className="text-orange-300" /></div>
           <p className="mt-1 text-2xl font-bold text-orange-300">{counts.caducadas}</p>
         </div>
       </div>
@@ -138,11 +138,11 @@ A secretaría,
           <div className="rounded-2xl border border-white/10 bg-ocean-800/40 overflow-hidden">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-b border-white/10">
               <div>
-                <h2 className="font-semibold text-white flex items-center gap-2"><Users size={18} className="text-blue-300" /> Licencias y cuotas</h2>
+                <h2 className="font-semibold text-white flex items-center gap-2"><Users size={18} className="text-blue-300" /> {copy.licenses}</h2>
                 <p className="text-xs text-white/45 mt-0.5">Gestión federativa de deportistas</p>
               </div>
               <button onClick={() => setShowAdd((v) => !v)} className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/80 hover:border-cyan-electric/30 hover:text-cyan-electric">
-                <Plus size={14} /> Nueva licencia
+                <Plus size={14} /> {copy.newLic}
               </button>
             </div>
             {showAdd && (
@@ -156,7 +156,7 @@ A secretaría,
               </form>
             )}
             <div className="p-4 border-b border-white/10">
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar licencia, deportista o club..." className="w-full sm:max-w-sm rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50" />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="{copy.search}" className="w-full sm:max-w-sm rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50" />
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -194,7 +194,7 @@ A secretaría,
 
           {/* Calendario regatas */}
           <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-5">
-            <h2 className="font-semibold text-white flex items-center gap-2 mb-4"><Calendar size={18} className="text-blue-300" /> Calendario de regatas</h2>
+            <h2 className="font-semibold text-white flex items-center gap-2 mb-4"><Calendar size={18} className="text-blue-300" /> {copy.calendar}</h2>
             <div className="space-y-3">
               {regatas.map((r) => (
                 <div key={r.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3">
@@ -209,24 +209,24 @@ A secretaría,
           </div>
         </div>
 
-        {/* Generador de documentos */}
+        {/* {copy.docs} */}
         <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-5 self-start">
-          <h2 className="font-semibold text-white flex items-center gap-2 mb-1"><FileText size={18} className="text-blue-300" /> Generador de documentos</h2>
-          <p className="text-xs text-white/45 mb-4">Comunicados y actas listos para compartir.</p>
+          <h2 className="font-semibold text-white flex items-center gap-2 mb-1"><FileText size={18} className="text-blue-300" /> {copy.docs}</h2>
+          <p className="text-xs text-white/45 mb-4">{copy.docsDesc}</p>
           <div className="space-y-3">
             <label className="block text-sm">
-              <span className="text-white/70">Tipo de documento</span>
+              <span className="text-white/70">{copy.typeDoc}</span>
               <select value={tipoDoc} onChange={(e) => setTipoDoc(e.target.value as "comunicado" | "acta")} className="mt-1 w-full rounded-lg border border-white/10 bg-ocean-900 px-3 py-2 text-white outline-none focus:border-cyan-electric/50">
                 <option value="comunicado">Comunicado oficial</option>
                 <option value="acta">Acta de junta / entrenamiento</option>
               </select>
             </label>
             <label className="block text-sm">
-              <span className="text-white/70">Asunto</span>
+              <span className="text-white/70">{copy.subject}</span>
               <input value={asunto} onChange={(e) => setAsunto(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50" />
             </label>
             <button onClick={generarDocumento} className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-electric px-4 py-2.5 text-sm font-semibold text-ocean-950 hover:bg-cyan-glow transition">
-              <Send size={14} /> Generar borrador
+              <Send size={14} /> {copy.generate}
             </button>
             <textarea
               value={generado}
