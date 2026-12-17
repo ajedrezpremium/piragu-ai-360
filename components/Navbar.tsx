@@ -10,7 +10,7 @@ import { useSettings } from "./SettingsProvider";
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const { t } = useSettings();
+  const { settings, t } = useSettings();
 
   const links = [
     { href: "/", label: t("home") },
@@ -20,6 +20,7 @@ export function Navbar() {
     { href: "/seguridad", label: t("security") },
     { href: "/inventario", label: t("inventory") },
     { href: "/turismo", label: t("tourism") },
+    { href: "/contacto", label: settings.locale === "en" ? "Contact" : "Contacto" },
   ];
 
   return (
