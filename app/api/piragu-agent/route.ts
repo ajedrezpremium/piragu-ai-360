@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AGENTS, AgentId, getAgent, routeIntent } from "@/lib/agents/prompts";
 import { generateWithFallback, getProviderStatus, type ChatMessage } from "@/lib/llm/engine";
+import { retrievePiraguismoContext } from "@/lib/rag/piraguismo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -141,8 +142,12 @@ export async function POST(req: NextRequest) {
       content: m.content,
     }));
 
+    const rag = retrievePiraguismoContext(message, 4);
+
     const system = [
       agent.systemPrompt,
+      `\nMODO EXPERTO (RAG PIRAGÜISMO): Eres un "sabelotodo" de piragüismo. Usa el conocimiento recuperado cuando sea relevante. Si el usuario pregunta algo fuera del contexto recuperado pero dentro del piragüismo, responde con tu conocimiento experto igualmente. Si es una cuestión de seguridad, sé conservador. Cita fuentes oficiales cuando proceda (FEGAPI fegapi.es, RFEP, ICF, MeteoGalicia).`,
+      `\nCONOCIMIENTO RECUPERADO (base local PIRAGU AI):\n${rag.contextText}`,
       routed !== selectedAgentId
         ? `\n[Nota de enrutamiento: el router heurístico sugirió ${routed}, pero el usuario seleccionó ${selectedAgentId}.]`
         : `\n[Nota de enrutamiento: intención detectada -> ${routed}.]`,
@@ -167,6 +172,7 @@ export async function POST(req: NextRequest) {
         latencyMs: engineResult.result.latencyMs,
         mode: "live",
         tried: engineResult.tried,
+        rag: { chunks: rag.chunks.map((c) => ({ id: c.id, title: c.title })) },
       });
     }
 
@@ -181,6 +187,7 @@ export async function POST(req: NextRequest) {
       model: "demo-mode",
       mode: "demo",
       tried: engineResult.tried,
+      rag: { chunks: rag.chunks.map((c) => ({ id: c.id, title: c.title })) },
       engineNote: engineResult.error === "NO_PROVIDERS_CONFIGURED"
         ? "Sin claves LLM configuradas. Modo demo activo."
         : "Proveedores LLM no disponibles. Modo demo activo.",
