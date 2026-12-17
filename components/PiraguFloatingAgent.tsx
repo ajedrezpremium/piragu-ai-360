@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X, Send, Loader2, Bot, ChevronDown, Sparkles, Shield, Wrench, Landmark, Compass, Activity, Mic, MicOff, Volume2, VolumeX, Copy, Check, ClipboardPaste, Trash2 } from "lucide-react";
+import { MessageCircle, X, Send, Loader2, Bot, ChevronDown, Sparkles, Shield, Wrench, Landmark, Compass, Activity, Mic, MicOff, Volume2, VolumeX, Copy, Check, ClipboardPaste, Trash2, Minus, Plus, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AGENT_LIST, type AgentId } from "@/lib/agents/prompts";
 import { useSettings } from "./SettingsProvider";
@@ -70,7 +70,7 @@ function pickVoice(voices: SpeechSynthesisVoice[], locale: string, gender: "fema
 }
 
 export function PiraguFloatingAgent() {
-  const { settings, t, setVoiceGender, setTtsEnabled } = useSettings();
+  const { settings, t, setVoiceGender, setTtsEnabled, incFont, decFont } = useSettings();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -80,6 +80,7 @@ export function PiraguFloatingAgent() {
   const [listening, setListening] = useState(false);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
@@ -229,6 +230,20 @@ export function PiraguFloatingAgent() {
     setMessages([welcome]);
   }
 
+  async function shareApp() {
+    const url = typeof window !== "undefined" ? window.location.href : "https://piragu-ai-360.vercel.app";
+    const title = "PIRAGU AI 360";
+    const text = "PIRAGU AI 360 - Plataforma agéntica para Fegapiraguismo / BFSport";
+    if (navigator.share) {
+      try { await navigator.share({ title, text, url }); return; } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 1500);
+    } catch {}
+  }
+
   const quickActions = QUICK_ACTIONS[settings.locale] || QUICK_ACTIONS.es;
 
   return (
@@ -284,9 +299,16 @@ export function PiraguFloatingAgent() {
                 <button onClick={() => setVoiceGender("female")} className={cn("rounded px-2 py-1 border", settings.voiceGender === "female" ? "border-cyan-electric/40 bg-cyan-electric/10 text-cyan-electric" : "border-white/10 text-white/50 hover:text-white")}>♀</button>
                 <button onClick={() => setVoiceGender("male")} className={cn("rounded px-2 py-1 border", settings.voiceGender === "male" ? "border-cyan-electric/40 bg-cyan-electric/10 text-cyan-electric" : "border-white/10 text-white/50 hover:text-white")}>♂</button>
               </div>
-              <button onClick={() => setTtsEnabled(!settings.ttsEnabled)} className={cn("inline-flex items-center gap-1 rounded px-2 py-1 border", settings.ttsEnabled ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300" : "border-white/10 text-white/50 hover:text-white")}>
-                {settings.ttsEnabled ? <Volume2 size={12} /> : <VolumeX size={12} />} TTS
-              </button>
+              <div className="flex items-center gap-1">
+                <button onClick={decFont} className="inline-flex h-7 w-7 items-center justify-center rounded border border-white/10 text-white/55 hover:text-cyan-electric hover:border-cyan-electric/30" title="A-" aria-label="Reducir texto"><Minus size={12} /></button>
+                <button onClick={incFont} className="inline-flex h-7 w-7 items-center justify-center rounded border border-white/10 text-white/55 hover:text-cyan-electric hover:border-cyan-electric/30" title="A+" aria-label="Aumentar texto"><Plus size={12} /></button>
+                <button onClick={shareApp} className="inline-flex h-7 w-7 items-center justify-center rounded border border-white/10 text-white/55 hover:text-cyan-electric hover:border-cyan-electric/30" title={t("share")} aria-label={t("share")}>
+                  {linkCopied ? <Check size={12} /> : <Share2 size={12} />}
+                </button>
+                <button onClick={() => setTtsEnabled(!settings.ttsEnabled)} className={cn("inline-flex items-center gap-1 rounded px-2 py-1 border", settings.ttsEnabled ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300" : "border-white/10 text-white/50 hover:text-white")}>
+                  {settings.ttsEnabled ? <Volume2 size={12} /> : <VolumeX size={12} />} TTS
+                </button>
+              </div>
             </div>
           </div>
 

@@ -5,7 +5,6 @@ import { PiraguFloatingAgent } from "@/components/PiraguFloatingAgent";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SettingsProvider } from "@/components/SettingsProvider";
-import { SiteControls } from "@/components/SiteControls";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -30,7 +29,6 @@ export default function RootLayout({
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
-            <SiteControls />
             <PiraguFloatingAgent />
           </div>
         </SettingsProvider>
