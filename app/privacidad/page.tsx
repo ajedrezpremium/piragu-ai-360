@@ -1,31 +1,26 @@
-export const metadata = { title: "Política de privacidad | PIRAGU AI 360" };
+"use client";
+import { useSettings } from "@/components/SettingsProvider";
+
+const COPY = {
+  gl: { kicker:"Legal", title:"Política de privacidade", s1t:"Responsable", s1a:"Federación Galega de Piragüismo (FEGAPI), NIF G36040764, Rúa Gavián s/n, 36151 Verducido (Pontevedra). Contacto: kayak-canoa@fegapi.org.", s2t:"Datos tratados", s2a:"Nesta demo v1.0, os datos introducidos en formularios (contacto, reservas, check-ins, incidencias) úsanse só para a funcionalidade demostrativa. O chat pode almacenar mensaxes no teu navegador (localStorage). Se se configura Supabase, os datos poderán almacenarse na base de datos do proxecto.", s3t:"Finalidade", s3a:"Xestionar consultas, solicitudes de reserva, rexistro de seguridade e funcionamento do asistente PIRAGU AI. Non se ceden datos a terceiros salvo obriga legal ou provedores necesarios (hosting, base de datos, IA).", s4t:"Dereitos", s4a:"Podes exercer dereitos de acceso, rectificación, supresión, oposición, limitación e portabilidade escribindo a kayak-canoa@fegapi.org.", s5t:"Conservación", s5a:"Os datos consérvanse o tempo necesario para a finalidade indicada ou ata que solicites a súa supresión. Os datos locais permanecen no teu dispositivo ata que os borres." },
+  es: { kicker:"Legal", title:"Política de privacidad", s1t:"Responsable", s1a:"Federación Galega de Piragüismo (FEGAPI), NIF G36040764, Rúa Gavián s/n, 36151 Verducido (Pontevedra). Contacto: kayak-canoa@fegapi.org.", s2t:"Datos tratados", s2a:"En esta demo v1.0, los datos introducidos en formularios (contacto, reservas, check-ins, incidencias) se usan únicamente para la funcionalidad demostrativa. El chat puede almacenar mensajes en tu navegador (localStorage). Si se configura Supabase, los datos podrán almacenarse en la base de datos del proyecto.", s3t:"Finalidad", s3a:"Gestionar consultas, solicitudes de reserva, registro de seguridad y funcionamiento del asistente PIRAGU AI. No se ceden datos a terceros salvo obligación legal o proveedores necesarios (hosting, base de datos, IA).", s4t:"Derechos", s4a:"Puedes ejercer derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a kayak-canoa@fegapi.org.", s5t:"Conservación", s5a:"Los datos se conservan el tiempo necesario para la finalidad indicada o hasta que solicites su supresión. Los datos locales permanecen en tu dispositivo hasta que los borres." },
+  en: { kicker:"Legal", title:"Privacy policy", s1t:"Controller", s1a:"Galician Canoeing Federation (FEGAPI), Tax ID G36040764, Rúa Gavián s/n, 36151 Verducido (Pontevedra). Contact: kayak-canoa@fegapi.org.", s2t:"Data processed", s2a:"In this v1.0 demo, data entered in forms (contact, bookings, check-ins, incidents) is used only for demo functionality. Chat messages may be stored in your browser (localStorage). If Supabase is configured, data may be stored in the project database.", s3t:"Purpose", s3a:"To handle inquiries, booking requests, safety logs and PIRAGU AI assistant operation. Data is not shared with third parties except when legally required or with necessary providers (hosting, database, AI).", s4t:"Rights", s4a:"You may exercise access, rectification, erasure, objection, restriction and portability rights by emailing kayak-canoa@fegapi.org.", s5t:"Retention", s5a:"Data is kept for as long as needed for the stated purpose or until you request deletion. Local data remains on your device until you clear it." },
+} as const;
 
 export default function PrivacidadPage() {
+  const { settings } = useSettings();
+  const t = COPY[settings.locale];
+  const sections = [[t.s1t,t.s1a],[t.s2t,t.s2a],[t.s3t,t.s3a],[t.s4t,t.s4a],[t.s5t,t.s5a]];
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10">
-      <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">Legal</p>
-      <h1 className="text-3xl font-bold text-white mb-6">Política de privacidad</h1>
+      <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">{t.kicker}</p>
+      <h1 className="text-3xl font-bold text-white mb-6">{t.title}</h1>
       <div className="space-y-6 text-sm text-white/75 leading-relaxed">
-        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6">
-          <h2 className="text-white font-semibold mb-2">Responsable</h2>
-          <p>Federación Galega de Piragüismo (FEGAPI), NIF G36040764, Rúa Gavián s/n, 36151 Verducido (Pontevedra). Contacto: <a className="text-cyan-electric hover:underline" href="mailto:kayak-canoa@fegapi.org">kayak-canoa@fegapi.org</a>.</p>
-        </section>
-        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6">
-          <h2 className="text-white font-semibold mb-2">Datos que se tratan</h2>
-          <p>En esta demo v1.0, los datos introducidos en formularios (contacto, reservas, check-ins, incidencias) se usan únicamente para la funcionalidad demostrativa. El chat puede almacenar mensajes en tu navegador (localStorage) para persistencia local. Si se configura Supabase, los datos podrán almacenarse en la base de datos del proyecto.</p>
-        </section>
-        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6">
-          <h2 className="text-white font-semibold mb-2">Finalidad</h2>
-          <p>Gestionar consultas, solicitudes de reserva, registro de seguridad y funcionamiento del asistente PIRAGU AI. No se ceden datos a terceros salvo obligación legal o proveedores necesarios para el servicio (hosting, base de datos, IA) bajo sus propias políticas.</p>
-        </section>
-        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6">
-          <h2 className="text-white font-semibold mb-2">Derechos</h2>
-          <p>Puedes ejercer derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad contactando con <a className="text-cyan-electric hover:underline" href="mailto:kayak-canoa@fegapi.org">kayak-canoa@fegapi.org</a>.</p>
-        </section>
-        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6">
-          <h2 className="text-white font-semibold mb-2">Conservación</h2>
-          <p>Los datos se conservan el tiempo necesario para la finalidad indicada o hasta que solicites su supresión. Los datos de demo/localStorage permanecen en tu dispositivo hasta que los borres.</p>
-        </section>
+        {sections.map(([h,p],i)=>(
+          <section key={i} className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6">
+            <h2 className="text-white font-semibold mb-2">{h}</h2><p>{p}</p>
+          </section>
+        ))}
       </div>
     </div>
   );

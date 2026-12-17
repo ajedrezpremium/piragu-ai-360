@@ -21,9 +21,9 @@ import { embarcacionesEnAgua as initialEmbarcaciones, riosEstado, type Embarcaci
 import { useSettings } from "@/components/SettingsProvider";
 
 const COPY = {
-  gl: { kicker: "Módulo 3 · Desafío BFSport", title: "Seguridade e control na auga", desc: "Control de saídas en tempo real, alertas meteorolóxicas e protocolo de emerxencia. A seguridade é a prioridade absoluta." },
-  es: { kicker: "Módulo 3 · Desafío BFSport", title: "Seguridad y control en el agua", desc: "Control de salidas en tiempo real, alertas meteorológicas y protocolo de emergencia. La seguridad es la prioridad absoluta." },
-  en: { kicker: "Module 3 · BFSport Challenge", title: "Water safety and control", desc: "Real-time outing control, weather alerts and emergency protocol. Safety is the absolute priority." },
+  gl: { kicker: "Módulo 3 · Desafío BFSport", title: "Seguridade e control na auga", desc: "Control de saídas en tempo real, alertas meteorolóxicas e protocolo de emerxencia. A seguridade é a prioridade absoluta.", checkin:"Check-in / Check-out", sos:"Protocolo SOS", registerCheckin:"Rexistrar check-in", confirmCheckin:"Confirmar check-in", boatsInWater:"Embarcacións na auga", delays:"Atrasos detectados", weatherAlerts:"Alertas meteorolóxicas", activateSos:"Activar simulación SOS", deactivate:"Desactivar simulación" },
+  es: { kicker: "Módulo 3 · Desafío BFSport", title: "Seguridad y control en el agua", desc: "Control de salidas en tiempo real, alertas meteorológicas y protocolo de emergencia. La seguridad es la prioridad absoluta.", checkin:"Check-in / Check-out", sos:"Protocolo SOS", registerCheckin:"Registrar check-in", confirmCheckin:"Confirmar check-in", boatsInWater:"Embarcaciones en agua", delays:"Retrasos detectados", weatherAlerts:"Alertas meteorológicas", activateSos:"Activar simulación SOS", deactivate:"Desactivar simulación" },
+  en: { kicker: "Module 3 · BFSport Challenge", title: "Water safety and control", desc: "Real-time outing control, weather alerts and emergency protocol. Safety is the absolute priority.", checkin:"Check-in / Check-out", sos:"SOS protocol", registerCheckin:"Register check-in", confirmCheckin:"Confirm check-in", boatsInWater:"Boats on water", delays:"Delays detected", weatherAlerts:"Weather alerts", activateSos:"Activate SOS simulation", deactivate:"Deactivate simulation" },
 } as const;
 
 type CheckForm = {
@@ -131,22 +131,22 @@ export default function SeguridadPage() {
       {/* KPI strip */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
         <div className="rounded-xl border border-white/10 bg-ocean-800/40 p-4">
-          <p className="text-xs text-white/50">Embarcaciones en agua</p>
+          <p className="text-xs text-white/50">{copy.boatsInWater}</p>
           <p className="mt-1 text-2xl font-bold text-white">{enAgua}</p>
           <p className="text-[11px] text-white/40 mt-1">Control activo en tiempo real</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-ocean-800/40 p-4">
-          <p className="text-xs text-white/50">Retrasos detectados</p>
+          <p className="text-xs text-white/50">{copy.delays}</p>
           <p className={cn("mt-1 text-2xl font-bold", retrasos > 0 ? "text-orange-300" : "text-emerald-300")}>{retrasos}</p>
           <p className="text-[11px] text-white/40 mt-1">{retrasos > 0 ? "Requiere seguimiento" : "Sin incidencias"}</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-ocean-800/40 p-4">
-          <p className="text-xs text-white/50">Alertas meteorológicas</p>
+          <p className="text-xs text-white/50">{copy.weatherAlerts}</p>
           <p className="mt-1 text-2xl font-bold text-amber-300">{riosEstado.filter(r => r.estado !== "óptimo").length}</p>
           <p className="text-[11px] text-white/40 mt-1">Zonas en precaución/alerta</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-ocean-800/40 p-4">
-          <p className="text-xs text-white/50">Protocolo SOS</p>
+          <p className="text-xs text-white/50">{copy.sos}</p>
           <p className={cn("mt-1 text-2xl font-bold", sosActive ? "text-rescue" : "text-emerald-300")}>{sosActive ? "ACTIVO" : "Listo"}</p>
           <p className="text-[11px] text-white/40 mt-1">112 · Salvamento 900 202 202</p>
         </div>
@@ -261,7 +261,7 @@ export default function SeguridadPage() {
           <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-5">
             <div className="flex items-center gap-2 mb-1">
               <AlertTriangle size={18} className="text-amber-300" />
-              <h2 className="font-semibold text-white">Alertas meteorológicas</h2>
+              <h2 className="font-semibold text-white">{copy.weatherAlerts}</h2>
             </div>
             <p className="text-xs text-white/45 mb-4">Mock MeteoGalicia · Demo v1.0</p>
             <div className="space-y-3">
@@ -299,7 +299,7 @@ export default function SeguridadPage() {
           )}>
             <div className="flex items-center gap-2 mb-3">
               <Siren size={18} className={sosActive ? "text-rescue" : "text-white/60"} />
-              <h2 className="font-semibold text-white">Protocolo SOS</h2>
+              <h2 className="font-semibold text-white">{copy.sos}</h2>
             </div>
             {sosActive ? (
               <div className="space-y-3">

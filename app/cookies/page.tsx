@@ -1,32 +1,32 @@
-export const metadata = { title: "Política de cookies | PIRAGU AI 360" };
+"use client";
+import { useSettings } from "@/components/SettingsProvider";
+
+const COPY = {
+  gl: { kicker:"Legal", title:"Política de cookies", s1t:"Que son as cookies", s1a:"As cookies son pequenos ficheiros no teu dispositivo. Esta demo tamén usa almacenamento local (localStorage) para gardar preferencias e o historial do chat.", s2t:"Que usamos nesta demo", s2b1:"Preferencias (localStorage):", s2a1:" tema claro/escuro, idioma (GL/ES/EN), tamaño de letra, voz TTS e axente seleccionado.", s2b2:"Chat (localStorage):", s2a2:" historial recente de conversa con PIRAGU AI para persistencia local.", s2b3:"Cookies técnicas:", s2a3:" as estritamente necesarias para o funcionamento da web/hosting (Vercel) cando aplique.", s2note:"Nesta demo v1.0 non se usan cookies de analítica nin publicidade de terceiros por defecto.", s3t:"Como xestionalas", s3a:"Podes borrar ou bloquear cookies e datos locais desde a configuración do teu navegador. Se borras o almacenamento local, restablécense as preferencias e o historial do chat.", s4t:"Contacto", s4a:"Para dúbidas sobre privacidade/cookies: kayak-canoa@fegapi.org." },
+  es: { kicker:"Legal", title:"Política de cookies", s1t:"Qué son las cookies", s1a:"Las cookies son pequeños archivos en tu dispositivo. Esta demo también utiliza almacenamiento local (localStorage) para guardar preferencias y el historial del chat.", s2t:"Qué usamos en esta demo", s2b1:"Preferencias (localStorage):", s2a1:" tema claro/oscuro, idioma (GL/ES/EN), tamaño de letra, voz TTS y agente seleccionado.", s2b2:"Chat (localStorage):", s2a2:" historial reciente de conversación con PIRAGU AI para persistencia local.", s2b3:"Cookies técnicas:", s2a3:" las estrictamente necesarias para el funcionamiento de la web/hosting (Vercel) cuando aplique.", s2note:"En esta demo v1.0 no se utilizan cookies de analítica ni publicidad de terceros por defecto.", s3t:"Cómo gestionarlas", s3a:"Puedes borrar o bloquear cookies y datos locales desde la configuración de tu navegador. Si borras el almacenamiento local, se restablecerán las preferencias y el historial del chat.", s4t:"Contacto", s4a:"Para dudas sobre privacidad/cookies: kayak-canoa@fegapi.org." },
+  en: { kicker:"Legal", title:"Cookie policy", s1t:"What cookies are", s1a:"Cookies are small files stored on your device. This demo also uses local storage (localStorage) to save preferences and chat history.", s2t:"What we use in this demo", s2b1:"Preferences (localStorage):", s2a1:" light/dark theme, language (GL/ES/EN), font size, TTS voice and selected agent.", s2b2:"Chat (localStorage):", s2a2:" recent PIRAGU AI conversation history for local persistence.", s2b3:"Technical cookies:", s2a3:" strictly necessary ones for website/hosting operation (Vercel) where applicable.", s2note:"This v1.0 demo does not use analytics or third-party advertising cookies by default.", s3t:"How to manage them", s3a:"You can delete or block cookies and local data from your browser settings. If you clear local storage, preferences and chat history will be reset.", s4t:"Contact", s4a:"For privacy/cookie questions: kayak-canoa@fegapi.org." },
+} as const;
 
 export default function CookiesPage() {
+  const { settings } = useSettings();
+  const t = COPY[settings.locale];
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10">
-      <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">Legal</p>
-      <h1 className="text-3xl font-bold text-white mb-6">Política de cookies</h1>
+      <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">{t.kicker}</p>
+      <h1 className="text-3xl font-bold text-white mb-6">{t.title}</h1>
       <div className="space-y-6 text-sm text-white/75 leading-relaxed">
+        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6"><h2 className="text-white font-semibold mb-2">{t.s1t}</h2><p>{t.s1a}</p></section>
         <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6">
-          <h2 className="text-white font-semibold mb-2">Qué son las cookies</h2>
-          <p>Las cookies son pequeños archivos que se almacenan en tu dispositivo. Esta demo también utiliza almacenamiento local del navegador (localStorage) para guardar preferencias y el historial del chat.</p>
-        </section>
-        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6">
-          <h2 className="text-white font-semibold mb-2">Qué usamos en esta demo</h2>
+          <h2 className="text-white font-semibold mb-2">{t.s2t}</h2>
           <ul className="list-disc pl-5 space-y-2">
-            <li><strong className="text-white">Preferencias (localStorage):</strong> tema claro/oscuro, idioma (GL/ES/EN), tamaño de letra, voz TTS y agente seleccionado.</li>
-            <li><strong className="text-white">Chat (localStorage):</strong> historial reciente de conversación con PIRAGU AI para persistencia local.</li>
-            <li><strong className="text-white">Cookies técnicas:</strong> las estrictamente necesarias para el funcionamiento de la web/hosting (Vercel) cuando aplique.</li>
+            <li><strong className="text-white">{t.s2b1}</strong>{t.s2a1}</li>
+            <li><strong className="text-white">{t.s2b2}</strong>{t.s2a2}</li>
+            <li><strong className="text-white">{t.s2b3}</strong>{t.s2a3}</li>
           </ul>
-          <p className="mt-3">En esta demo v1.0 no se utilizan cookies de analítica ni publicidad de terceros por defecto.</p>
+          <p className="mt-3">{t.s2note}</p>
         </section>
-        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6">
-          <h2 className="text-white font-semibold mb-2">Cómo gestionarlas</h2>
-          <p>Puedes borrar o bloquear cookies y datos locales desde la configuración de tu navegador. Si borras el almacenamiento local, se restablecerán las preferencias y el historial del chat.</p>
-        </section>
-        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6">
-          <h2 className="text-white font-semibold mb-2">Contacto</h2>
-          <p>Para dudas sobre privacidad/cookies: <a className="text-cyan-electric hover:underline" href="mailto:kayak-canoa@fegapi.org">kayak-canoa@fegapi.org</a>.</p>
-        </section>
+        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6"><h2 className="text-white font-semibold mb-2">{t.s3t}</h2><p>{t.s3a}</p></section>
+        <section className="rounded-2xl border border-white/10 bg-ocean-800/40 p-6"><h2 className="text-white font-semibold mb-2">{t.s4t}</h2><p>{t.s4a}</p></section>
       </div>
     </div>
   );
