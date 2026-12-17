@@ -87,7 +87,7 @@ export default function HomePage() {
   return (
     <div className="bg-ocean-900">
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-white/10">
+      <section className="hero-cover relative overflow-hidden border-b border-white/10">
         {/* Background layers */}
         <div className="absolute inset-0 bg-ocean-gradient" />
         <div className="absolute inset-0 opacity-30" style={{
