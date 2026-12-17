@@ -87,11 +87,20 @@ export default function HomePage() {
   return (
     <div className="bg-ocean-900">
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-white/10">
+      <section className="hero-cover relative overflow-hidden border-b border-white/10">
         {/* Background layers */}
-        <div className="absolute inset-0 bg-ocean-gradient" />
+        <div className="absolute inset-0 bg-ocean-900">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-cover.jpg"
+            alt="Piragüismo en aguas abiertas"
+            className="h-full w-full object-cover object-center opacity-45"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-ocean-900/95 via-ocean-900/75 to-ocean-900/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ocean-900 via-ocean-900/20 to-ocean-900/40" />
         <div className="absolute inset-0 opacity-30" style={{
-          backgroundImage: "radial-gradient(ellipse 80% 60% at 70% 40%, rgba(0,212,255,0.25), transparent 60%), radial-gradient(ellipse 50% 40% at 20% 80%, rgba(0,100,180,0.2), transparent 60%)"
+          backgroundImage: "radial-gradient(ellipse 80% 60% at 70% 40%, rgba(0,212,255,0.20), transparent 60%), radial-gradient(ellipse 50% 40% at 20% 80%, rgba(0,100,180,0.18), transparent 60%)"
         }} />
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-electric/50 to-transparent" />
 
