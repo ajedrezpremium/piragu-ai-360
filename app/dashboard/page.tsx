@@ -21,6 +21,13 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { kpis, embarcacionesEnAgua, riosEstado, inventarioMaterial } from "@/lib/data/mock";
+import { useSettings } from "@/components/SettingsProvider";
+
+const COPY = {
+  gl: { kicker: "Centro de mando", title: "Panel unificado", desc: "Visión operativa en tempo real · Fegapiraguismo / BFSport" },
+  es: { kicker: "Centro de mando", title: "Panel unificado", desc: "Visión operativa en tiempo real · Fegapiraguismo / BFSport" },
+  en: { kicker: "Command center", title: "Unified dashboard", desc: "Real-time operational view · Fegapiraguismo / BFSport" },
+} as const;
 
 const navItems = [
   { href: "/dashboard", label: "Panel general", icon: LayoutDashboard },
@@ -32,6 +39,8 @@ const navItems = [
 ];
 
 export default function DashboardPage() {
+  const { settings } = useSettings();
+  const copy = COPY[settings.locale];
   const [collapsed, setCollapsed] = useState(false);
 
   const alertas = riosEstado.filter((r) => r.estado !== "óptimo");
@@ -98,9 +107,9 @@ export default function DashboardPage() {
         {/* Main */}
         <div className="flex-1 min-w-0">
           <div className="mb-6">
-            <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-1">Centro de mando</p>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white">Dashboard unificado</h1>
-            <p className="mt-1 text-sm text-white/55">Visión operativa en tiempo real · Fegapiraguismo / BFSport</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-1">{copy.kicker}</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white">{copy.title}</h1>
+            <p className="mt-1 text-sm text-white/55">{copy.desc}</p>
           </div>
 
           {/* KPIs */}

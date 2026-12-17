@@ -4,6 +4,13 @@ import { useState } from "react";
 import { Activity, Upload, Video, FileUp, Gauge, HeartPulse, Ruler, ArrowLeftRight, Sparkles, Loader2, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { sesionesRendimiento, type MetricaPalada } from "@/lib/data/mock";
+import { useSettings } from "@/components/SettingsProvider";
+
+const COPY = {
+  gl: { kicker: "Módulo 1 · Desafío BFSport", title: "Análise técnica do rendemento", desc: "Sube vídeo ou GPX, compara métricas de palada e recibe feedback técnico accionable do adestrador IA." },
+  es: { kicker: "Módulo 1 · Desafío BFSport", title: "Análisis técnico del rendimiento", desc: "Sube vídeo o GPX, compara métricas de palada y recibe feedback técnico accionable del entrenador IA." },
+  en: { kicker: "Module 1 · BFSport Challenge", title: "Performance technical analysis", desc: "Upload video or GPX, compare stroke metrics and get actionable AI coach feedback." },
+} as const;
 
 function scoreLabel(v: number, good: number, warn: number) {
   if (v >= good) return { label: "Óptimo", cls: "text-emerald-300" };
@@ -12,6 +19,8 @@ function scoreLabel(v: number, good: number, warn: number) {
 }
 
 export default function RendimientoPage() {
+  const { settings } = useSettings();
+  const copy = COPY[settings.locale];
   const [selected, setSelected] = useState<MetricaPalada>(sesionesRendimiento[0]);
   const [feedback, setFeedback] = useState<string>("");
   const [loading, setLoading] = useState(false);
@@ -50,15 +59,15 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
       <div className="mb-8">
-        <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">Módulo 1 · Desafío BFSport</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">{copy.kicker}</p>
         <h1 className="text-3xl font-bold text-white flex items-center gap-3">
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-electric/10 text-cyan-electric ring-1 ring-cyan-electric/20">
             <Activity size={20} />
           </span>
-          Análise técnica do rendemento
+          {copy.title}
         </h1>
         <p className="mt-2 text-white/60 max-w-2xl">
-          Sube vídeo o GPX, compara métricas de palada y recibe feedback técnico accionable del entrenador IA.
+          {copy.desc}
         </p>
       </div>
 

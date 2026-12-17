@@ -16,6 +16,13 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { inventarioMaterial as initialMaterial, type Material } from "@/lib/data/mock";
+import { useSettings } from "@/components/SettingsProvider";
+
+const COPY = {
+  gl: { kicker: "Módulo 4 · Desafío BFSport", title: "Inventario e xestión do material náutico", desc: "Catálogo de flota, estados operativos, ficha QR por embarcación e historial de incidencias. Control total do ciclo de vida do material." },
+  es: { kicker: "Módulo 4 · Desafío BFSport", title: "Inventario y gestión del material náutico", desc: "Catálogo de flota, estados operativos, ficha QR por embarcación e historial de incidencias. Control total del ciclo de vida del material." },
+  en: { kicker: "Module 4 · BFSport Challenge", title: "Nautical equipment inventory and management", desc: "Fleet catalog, operational states, QR sheet per boat and incident history. Full lifecycle control." },
+} as const;
 
 type Estado = Material["estado"];
 const ESTADOS: Estado[] = ["Operativo", "En uso", "En revisión", "En reparación"];
@@ -35,6 +42,8 @@ const estadoIcon: Record<Estado, React.ReactNode> = {
 };
 
 export default function InventarioPage() {
+  const { settings } = useSettings();
+  const copy = COPY[settings.locale];
   const [items, setItems] = useState<Material[]>(initialMaterial);
   const [query, setQuery] = useState("");
   const [filterEstado, setFilterEstado] = useState<"Todos" | Estado>("Todos");
@@ -83,15 +92,15 @@ export default function InventarioPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">Módulo 4 · Desafío BFSport</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">{copy.kicker}</p>
           <h1 className="text-3xl font-bold text-white flex items-center gap-3">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/10 text-amber-300 ring-1 ring-amber-400/20">
               <Package size={20} />
             </span>
-            Inventario e xestión do material náutico
+            {copy.title}
           </h1>
           <p className="mt-2 text-white/60 max-w-2xl">
-            Catálogo de flota, estados operativos, ficha QR por embarcación e historial de incidencias. Control total del ciclo de vida del material.
+            {copy.desc}
           </p>
         </div>
         <button

@@ -4,6 +4,13 @@ import { useMemo, useState } from "react";
 import { Landmark, Users, FileText, Calendar, BadgeCheck, Euro, ClipboardList, Send, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { licencias as initialLicencias, type Licencia } from "@/lib/data/mock";
+import { useSettings } from "@/components/SettingsProvider";
+
+const COPY = {
+  gl: { kicker: "Módulo 2 · Desafío BFSport", title: "Xestión dixital de entidades náuticas", desc: "Licenzas, cotas, calendario de regatas e xerador rápido de comunicados e actas. Menos papeleo, máis piragüismo." },
+  es: { kicker: "Módulo 2 · Desafío BFSport", title: "Gestión digital de entidades náuticas", desc: "Licencias, cuotas, calendario de regatas y generador rápido de comunicados y actas. Menos papeleo, más piragüismo." },
+  en: { kicker: "Module 2 · BFSport Challenge", title: "Digital management for nautical clubs", desc: "Licenses, fees, regatta calendar and quick generator for announcements and minutes. Less paperwork, more paddling." },
+} as const;
 
 const regatas = [
   { id: "R-01", nombre: "Copa Galicia Sprint - Verducido", fecha: "2026-05-10", lugar: "Embalse de Verducido", estado: "Inscripciones abiertas" },
@@ -13,6 +20,8 @@ const regatas = [
 ];
 
 export default function ClubesPage() {
+  const { settings } = useSettings();
+  const copy = COPY[settings.locale];
   const [lics, setLics] = useState<Licencia[]>(initialLicencias);
   const [query, setQuery] = useState("");
   const [tipoDoc, setTipoDoc] = useState<"comunicado" | "acta">("comunicado");
@@ -96,15 +105,15 @@ A secretaría,
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
       <div className="mb-8">
-        <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">Módulo 2 · Desafío BFSport</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">{copy.kicker}</p>
         <h1 className="text-3xl font-bold text-white flex items-center gap-3">
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-400/10 text-blue-300 ring-1 ring-blue-400/20">
             <Landmark size={20} />
           </span>
-          Xestión dixital de entidades náuticas
+          {copy.title}
         </h1>
         <p className="mt-2 text-white/60 max-w-2xl">
-          Licencias, cuotas, calendario de regatas y generador rápido de comunicados y actas. Menos papeleo, más piragüismo.
+          {copy.desc}
         </p>
       </div>
 

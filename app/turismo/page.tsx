@@ -4,6 +4,13 @@ import { useMemo, useState } from "react";
 import { Compass, MapPin, Clock, Route, Waves, Anchor, Search, X, CheckCircle2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { rutasTuristicas, type RutaTuristica } from "@/lib/data/mock";
+import { useSettings } from "@/components/SettingsProvider";
+
+const COPY = {
+  gl: { kicker: "Módulo 5 · Desafío BFSport", title: "Acceso á práctica e turismo náutico", desc: "Descubre Galicia desde a auga. Rutas seguras por rías, ríos e costa, con reserva directa en clubs locais certificados." },
+  es: { kicker: "Módulo 5 · Desafío BFSport", title: "Acceso a la práctica y turismo náutico", desc: "Descubre Galicia desde el agua. Rutas seguras por rías, ríos y costa, con reserva directa en clubes locales certificados." },
+  en: { kicker: "Module 5 · BFSport Challenge", title: "Access to practice and nautical tourism", desc: "Discover Galicia from the water. Safe routes across rias, rivers and coast, with direct booking at local certified clubs." },
+} as const;
 
 const ZONAS = ["Todas", "Rías Baixas", "Ribeira Sacra", "Costa da Morte", "Miño"] as const;
 type Zona = (typeof ZONAS)[number];
@@ -15,6 +22,8 @@ const dificultadStyle: Record<RutaTuristica["dificultad"], string> = {
 };
 
 export default function TurismoPage() {
+  const { settings } = useSettings();
+  const copy = COPY[settings.locale];
   const [zona, setZona] = useState<Zona>("Todas");
   const [dificultad, setDificultad] = useState<"Todas" | RutaTuristica["dificultad"]>("Todas");
   const [query, setQuery] = useState("");
@@ -42,15 +51,15 @@ export default function TurismoPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
       <div className="mb-8">
-        <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">Módulo 5 · Desafío BFSport</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">{copy.kicker}</p>
         <h1 className="text-3xl font-bold text-white flex items-center gap-3">
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-400/10 text-rose-300 ring-1 ring-rose-400/20">
             <Compass size={20} />
           </span>
-          Acceso á práctica e turismo náutico
+          {copy.title}
         </h1>
         <p className="mt-2 text-white/60 max-w-2xl">
-          Descubre Galicia desde el agua. Rutas seguras por rías, ríos y costa, con reserva directa en clubes locales certificados.
+          {copy.desc}
         </p>
       </div>
 

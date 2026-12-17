@@ -18,6 +18,13 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { embarcacionesEnAgua as initialEmbarcaciones, riosEstado, type EmbarcacionAgua } from "@/lib/data/mock";
+import { useSettings } from "@/components/SettingsProvider";
+
+const COPY = {
+  gl: { kicker: "Módulo 3 · Desafío BFSport", title: "Seguridade e control na auga", desc: "Control de saídas en tempo real, alertas meteorolóxicas e protocolo de emerxencia. A seguridade é a prioridade absoluta." },
+  es: { kicker: "Módulo 3 · Desafío BFSport", title: "Seguridad y control en el agua", desc: "Control de salidas en tiempo real, alertas meteorológicas y protocolo de emergencia. La seguridad es la prioridad absoluta." },
+  en: { kicker: "Module 3 · BFSport Challenge", title: "Water safety and control", desc: "Real-time outing control, weather alerts and emergency protocol. Safety is the absolute priority." },
+} as const;
 
 type CheckForm = {
   deportista: string;
@@ -36,6 +43,8 @@ const emptyForm: CheckForm = {
 };
 
 export default function SeguridadPage() {
+  const { settings } = useSettings();
+  const copy = COPY[settings.locale];
   const [rows, setRows] = useState<EmbarcacionAgua[]>(initialEmbarcaciones);
   const [showCheckin, setShowCheckin] = useState(false);
   const [form, setForm] = useState<CheckForm>(emptyForm);
@@ -80,15 +89,15 @@ export default function SeguridadPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">Módulo 3 · Desafío BFSport</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">{copy.kicker}</p>
           <h1 className="text-3xl font-bold text-white flex items-center gap-3">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-400/20">
               <Shield size={20} />
             </span>
-            Seguridade e control na auga
+            {copy.title}
           </h1>
           <p className="mt-2 text-white/60 max-w-2xl">
-            Control de salidas en tiempo real, alertas meteorológicas y protocolo de emergencia. La seguridad es la prioridad absoluta.
+            {copy.desc}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
