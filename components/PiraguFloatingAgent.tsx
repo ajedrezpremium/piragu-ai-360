@@ -69,7 +69,7 @@ function pickVoice(voices: SpeechSynthesisVoice[], locale: string, gender: "fema
   return fallback[0];
 }
 
-export function PiraFloatingAgent() {
+export function PiraguFloatingAgent() {
   const { settings, t, setVoiceGender, setTtsEnabled } = useSettings();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -190,7 +190,7 @@ export function PiraFloatingAgent() {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/pira-agent", {
+      const res = await fetch("/api/piragu-agent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -201,7 +201,7 @@ export function PiraFloatingAgent() {
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Error");
-      const replyMsg: Msg = { role: "assistant", content: data.reply, agentName: data.agent?.name || "PIRA AI", provider: data.provider, mode: data.mode };
+      const replyMsg: Msg = { role: "assistant", content: data.reply, agentName: data.agent?.name || "PIRAGU AI", provider: data.provider, mode: data.mode };
       setMessages((prev) => [...prev, replyMsg]);
       if (settings.ttsEnabled) {
         // speak the new message (index = nextMessages.length)
@@ -209,7 +209,7 @@ export function PiraFloatingAgent() {
       }
     } catch (err) {
       const msgErr = err instanceof Error ? err.message : "Error";
-      setMessages((prev) => [...prev, { role: "assistant", content: `⚠️ ${msgErr}`, agentName: "PIRA AI", mode: "error" }]);
+      setMessages((prev) => [...prev, { role: "assistant", content: `⚠️ ${msgErr}`, agentName: "PIRAGU AI", mode: "error" }]);
     } finally {
       setLoading(false);
     }
@@ -345,7 +345,7 @@ export function PiraFloatingAgent() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}
-                  placeholder={t("writeToPira")}
+                  placeholder={t("writeToPiragu")}
                   rows={1}
                   className="min-h-[42px] max-h-28 w-full resize-none rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 pr-20 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50 focus:ring-1 focus:ring-cyan-electric/30"
                 />
@@ -372,7 +372,7 @@ export function PiraFloatingAgent() {
       <button onClick={() => setOpen((v) => !v)} className={cn("group relative flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-all duration-300", open ? "bg-ocean-800 text-white border border-white/20" : "bg-cyan-electric text-ocean-950 hover:scale-105 shadow-glow")} aria-label={open ? t("closeAgent") : t("openAgent")}>
         {open ? <X size={24} /> : <MessageCircle size={24} />}
         {!open && (<><span className="absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-rescue ring-2 ring-ocean-900" /><span className="absolute inset-0 rounded-full bg-cyan-electric/30 animate-ping opacity-40" /></>)}
-        {!open && (<span className="absolute right-full mr-3 whitespace-nowrap rounded-lg bg-ocean-800 border border-white/10 px-3 py-1.5 text-xs text-white/90 opacity-0 shadow-lg group-hover:opacity-100 transition pointer-events-none">{t("askPira")}</span>)}
+        {!open && (<span className="absolute right-full mr-3 whitespace-nowrap rounded-lg bg-ocean-800 border border-white/10 px-3 py-1.5 text-xs text-white/90 opacity-0 shadow-lg group-hover:opacity-100 transition pointer-events-none">{t("askPiragu")}</span>)}
       </button>
     </div>
   );

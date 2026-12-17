@@ -33,7 +33,7 @@ export const AGENTS: Record<AgentId, AgentDef> = {
   orchestrator: {
     id: "orchestrator",
     name: "PIRAGU AI",
-    shortName: "PIRA AI",
+    shortName: "PIRAGU AI",
     emoji: "🛶",
     department: "Orquestador Central",
     description: "Asistente central de Fegapiraguismo. Detecta intención e idioma y coordina a los especialistas.",
@@ -43,7 +43,7 @@ export const AGENTS: Record<AgentId, AgentDef> = {
       "Resumen operativo del día",
       "Ayúdame a elegir un módulo",
     ],
-    systemPrompt: `Eres PIRAGU AI (PIRA AI), el asistente central agéntico de la Federación Galega de Piragüismo (Fegapiraguismo) y del programa Business Factory Sport (BFSport).
+    systemPrompt: `Eres PIRAGU AI, el asistente central agéntico de la Federación Galega de Piragüismo (Fegapiraguismo) y del programa Business Factory Sport (BFSport).
 ${BASE_CONTEXT}
 TU ROL (ORQUESTADOR PRINCIPAL):
 - Detecta el idioma del usuario (GL/ES/EN) y responde en ese idioma.

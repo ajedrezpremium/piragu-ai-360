@@ -226,7 +226,7 @@ A secretaría,
               rows={16}
               className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/85 placeholder:text-white/25 outline-none focus:border-cyan-electric/50 font-mono"
             />
-            <p className="text-[10px] text-white/35">Demo: plantilla generada localmente. Con el motor LLM activo, PIRA AI puede redactar y adaptar el documento al contexto real del club.</p>
+            <p className="text-[10px] text-white/35">Demo: plantilla generada localmente. Con el motor LLM activo, PIRAGU AI puede redactar y adaptar el documento al contexto real del club.</p>
           </div>
         </div>
       </div>

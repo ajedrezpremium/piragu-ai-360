@@ -87,7 +87,7 @@ export default function DashboardPage() {
           </nav>
           {!collapsed && (
             <div className="m-3 mt-4 rounded-xl border border-cyan-electric/20 bg-cyan-electric/5 p-3">
-              <p className="text-xs font-medium text-white">PIRA AI activo</p>
+              <p className="text-xs font-medium text-white">PIRAGU AI activo</p>
               <p className="mt-1 text-[11px] text-white/50 leading-relaxed">
                 Usa el botón flotante para consultar al agente desde cualquier módulo.
               </p>

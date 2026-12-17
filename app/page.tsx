@@ -280,7 +280,7 @@ export default function HomePage() {
           <div className="flex-1">
             <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">Agente agéntico</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              Un cerebro, cinco especialistas. <span className="text-cyan-electric">PIRA AI.</span>
+              Un cerebro, cinco especialistas. <span className="text-cyan-electric">PIRAGU AI.</span>
             </h2>
             <p className="mt-3 text-white/65 max-w-2xl leading-relaxed">
               El orquestador detecta tu intención y te conecta con el subagente adecuado: rendimiento, gestión de club, seguridad, inventario o turismo. 
@@ -300,7 +300,7 @@ export default function HomePage() {
                 <Waves size={28} />
               </div>
               <div>
-                <p className="font-semibold text-white">PIRA AI</p>
+                <p className="font-semibold text-white">PIRAGU AI</p>
                 <p className="text-xs text-white/50">Siempre disponible en la esquina ↘</p>
               </div>
               <p className="text-[11px] text-cyan-electric/80 max-w-[200px]">

@@ -33,7 +33,7 @@ FC media: ${selected.fcMedia} bpm (máx ${selected.fcMax})
 Distancia: ${selected.distanciaKm} km en ${selected.duracionMin} min.
 Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
     try {
-      const res = await fetch("/api/pira-agent", {
+      const res = await fetch("/api/piragu-agent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: prompt, agentId: "biomec_agent" }),
@@ -41,7 +41,7 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
       const data = await res.json();
       setFeedback(data.reply || "No se pudo generar feedback.");
     } catch {
-      setFeedback("No se pudo conectar con PIRA AI. Feedback demo: mantén la cadencia estable en 76-80 SPM, trabaja simetría con drill de pala ciega 3x2min por lado y prioriza longitud de palada sobre frecuencia en series aeróbicas.");
+      setFeedback("No se pudo conectar con PIRAGU AI. Feedback demo: mantén la cadencia estable en 76-80 SPM, trabaja simetría con drill de pala ciega 3x2min por lado y prioriza longitud de palada sobre frecuencia en series aeróbicas.");
     } finally {
       setLoading(false);
     }

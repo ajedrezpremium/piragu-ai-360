@@ -93,7 +93,7 @@ function buildDemoReply(message: string, agentId: AgentId): string {
   // Agent-specific defaults
   const byAgent: Record<AgentId, string> = {
     orchestrator:
-      "Soy **PIRA AI**, el asistente central de PIRAGU AI 360. Puedo ayudarte con rendimiento técnico, gestión de clubes, seguridad en el agua, inventario de material y turismo náutico. Dime qué necesitas y te respondo de forma accionable. (Demo v1.0 en modo sin LLM: configura una clave GROQ/GEMINI/OPENROUTER/GROK para respuestas generativas reales.)",
+      "Soy **PIRAGU AI**, el asistente central de PIRAGU AI 360. Puedo ayudarte con rendimiento técnico, gestión de clubes, seguridad en el agua, inventario de material y turismo náutico. Dime qué necesitas y te respondo de forma accionable. (Demo v1.0 en modo sin LLM: configura una clave GROQ/GEMINI/OPENROUTER/GROK para respuestas generativas reales.)",
     biomec_agent:
       "📈 **Biomec Agent (demo):** Puedo analizar métricas de palada (cadencia, simetría, longitud, FC) y proponerte drills. Compárteme tus datos de sesión (SPM, distancia, tiempo, FC, sensaciones) y te doy feedback técnico. Ver módulo **/rendimiento**.",
     club_ops_agent:
@@ -112,7 +112,7 @@ function buildDemoReply(message: string, agentId: AgentId): string {
 export async function GET() {
   return NextResponse.json({
     ok: true,
-    name: "PIRA AI Agent Engine",
+    name: "PIRAGU AI Agent Engine",
     version: "1.0.0",
     providers: getProviderStatus(),
     agents: Object.values(AGENTS).map((a) => ({

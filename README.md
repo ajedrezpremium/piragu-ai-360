@@ -9,7 +9,7 @@
 
 - **Landing ejecutiva** con estado en vivo de rías/embalses, selector de perfil y acceso a los 5 módulos BFSport.
 - **Dashboard unificado** con KPIs en tiempo real.
-- **Widget flotante "PIRA AI"** (esquina inferior derecha, en todas las páginas) con selector de departamento y acciones rápidas.
+- **Widget flotante "PIRAGU AI"** (esquina inferior derecha, en todas las páginas) con selector de departamento y acciones rápidas.
 - **5 módulos funcionales** con datos mock realistas del piragüismo gallego:
   - `/rendimiento` — Análise técnica do rendemento (vídeo/GPX, métricas de palada, feedback IA)
   - `/clubes` — Xestión dixital de entidades náuticas (licencias, cuotas, regatas, comunicados)
@@ -21,7 +21,7 @@
 
 ## Arquitectura del motor LLM (fallback)
 
-El endpoint `POST /api/pira-agent` usa un motor multi-proveedor (`lib/llm/engine.ts`) que:
+El endpoint `POST /api/piragu-agent` usa un motor multi-proveedor (`lib/llm/engine.ts`) que:
 
 1. Detecta qué proveedores tienen clave configurada.
 2. Prueba en orden de prioridad: **Groq** (rápido, free) → **Gemini** (free) → **OpenRouter** (modelos :free) → **Grok**.
@@ -85,9 +85,9 @@ app/
   seguridad/               # Módulo 3
   inventario/              # Módulo 4
   turismo/                 # Módulo 5
-  api/pira-agent/route.ts  # Endpoint del agente (stream-ready)
+  api/piragu-agent/route.ts  # Endpoint del agente (stream-ready)
 components/
-  PiraFloatingAgent.tsx    # Widget flotante PIRA AI
+  PiraguFloatingAgent.tsx    # Widget flotante PIRAGU AI
 lib/
   agents/prompts.ts        # Megaprompt + 5 subagentes + router
   llm/engine.ts            # Motor LLM multi-proveedor con fallback
