@@ -157,6 +157,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     const root = document.documentElement;
     root.setAttribute("data-theme", settings.theme);
     root.style.setProperty("--font-scale", String(settings.fontScale));
+    root.style.fontSize = `${settings.fontScale * 100}%`;
     root.lang = settings.locale === "gl" ? "gl" : settings.locale === "es" ? "es" : "en";
   }, [settings]);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X, Send, Loader2, Bot, ChevronDown, Sparkles, Shield, Wrench, Landmark, Compass, Activity, Mic, MicOff, Volume2, VolumeX, Copy, Check, ClipboardPaste, Trash2, Minus, Plus, Share2 } from "lucide-react";
+import { MessageCircle, X, Send, Loader2, Bot, ChevronDown, Sparkles, Shield, Wrench, Landmark, Compass, Activity, Mic, MicOff, Volume2, VolumeX, Copy, Check, ClipboardPaste, Trash2, Minus, Plus, Share2, Maximize2, Minimize2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AGENT_LIST, type AgentId } from "@/lib/agents/prompts";
 import { useSettings } from "./SettingsProvider";
@@ -81,6 +81,7 @@ export function PiraguFloatingAgent() {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
@@ -230,6 +231,14 @@ export function PiraguFloatingAgent() {
     setMessages([welcome]);
   }
 
+  function toggleFullscreen() {
+    setIsFullscreen((v) => !v);
+  }
+
+  useEffect(() => {
+    if (!open) setIsFullscreen(false);
+  }, [open]);
+
   async function shareApp() {
     const url = typeof window !== "undefined" ? window.location.href : "https://piragu-ai-360.vercel.app";
     const title = "PIRAGU AI 360";
@@ -247,9 +256,12 @@ export function PiraguFloatingAgent() {
   const quickActions = QUICK_ACTIONS[settings.locale] || QUICK_ACTIONS.es;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className={cn("fixed z-50", isFullscreen && open ? "inset-3 sm:inset-4" : "bottom-5 right-5")}>
       {open && (
-        <div className="mb-4 flex h-[min(720px,calc(100vh-7rem))] w-[min(430px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-cyan-electric/20 bg-ocean-900/95 shadow-2xl shadow-black/40 backdrop-blur-xl">
+        <div className={cn(
+          "mb-4 flex flex-col overflow-hidden rounded-2xl border border-cyan-electric/20 bg-ocean-900/95 shadow-2xl shadow-black/40 backdrop-blur-xl",
+          isFullscreen ? "h-full w-full mb-0" : "h-[min(720px,calc(100vh-7rem))] w-[min(430px,calc(100vw-2rem))]"
+        )}>
           {/* Header */}
           <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-ocean-800 to-ocean-900 px-4 py-3">
             <div className="flex items-center gap-3">
@@ -263,6 +275,9 @@ export function PiraguFloatingAgent() {
               </div>
             </div>
             <div className="flex items-center gap-1">
+              <button onClick={toggleFullscreen} className="rounded-md p-1.5 text-white/50 hover:bg-white/10 hover:text-white" title={isFullscreen ? "Salir de pantalla completa" : "Pantalla completa"} aria-label="Pantalla completa">
+                {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+              </button>
               <button onClick={clearChat} className="rounded-md p-1.5 text-white/50 hover:bg-white/10 hover:text-white" title="Limpiar chat" aria-label="Limpiar chat"><Trash2 size={15} /></button>
               <button onClick={() => setOpen(false)} className="rounded-md p-1.5 text-white/60 hover:bg-white/10 hover:text-white" aria-label={t("closeAgent")}><X size={18} /></button>
             </div>
@@ -391,11 +406,13 @@ export function PiraguFloatingAgent() {
       )}
 
       {/* Floating button */}
-      <button onClick={() => setOpen((v) => !v)} className={cn("group relative flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-all duration-300", open ? "bg-ocean-800 text-white border border-white/20" : "bg-cyan-electric text-ocean-950 hover:scale-105 shadow-glow")} aria-label={open ? t("closeAgent") : t("openAgent")}>
-        {open ? <X size={24} /> : <MessageCircle size={24} />}
-        {!open && (<><span className="absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-rescue ring-2 ring-ocean-900" /><span className="absolute inset-0 rounded-full bg-cyan-electric/30 animate-ping opacity-40" /></>)}
-        {!open && (<span className="absolute right-full mr-3 whitespace-nowrap rounded-lg bg-ocean-800 border border-white/10 px-3 py-1.5 text-xs text-white/90 opacity-0 shadow-lg group-hover:opacity-100 transition pointer-events-none">{t("askPiragu")}</span>)}
-      </button>
+      {!isFullscreen && (
+        <button onClick={() => setOpen((v) => !v)} className={cn("group relative flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-all duration-300", open ? "bg-ocean-800 text-white border border-white/20" : "bg-cyan-electric text-ocean-950 hover:scale-105 shadow-glow")} aria-label={open ? t("closeAgent") : t("openAgent")}>
+          {open ? <X size={24} /> : <MessageCircle size={24} />}
+          {!open && (<><span className="absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-rescue ring-2 ring-ocean-900" /><span className="absolute inset-0 rounded-full bg-cyan-electric/30 animate-ping opacity-40" /></>)}
+          {!open && (<span className="absolute right-full mr-3 whitespace-nowrap rounded-lg bg-ocean-800 border border-white/10 px-3 py-1.5 text-xs text-white/90 opacity-0 shadow-lg group-hover:opacity-100 transition pointer-events-none">{t("askPiragu")}</span>)}
+        </button>
+      )}
     </div>
   );
 }
