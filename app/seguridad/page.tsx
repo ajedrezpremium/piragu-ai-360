@@ -21,9 +21,9 @@ import { embarcacionesEnAgua as initialEmbarcaciones, riosEstado, type Embarcaci
 import { useSettings } from "@/components/SettingsProvider";
 
 const COPY = {
-  gl: { kicker: "Módulo 3 · Desafío BFSport", title: "Seguridade e control na auga", desc: "Control de saídas en tempo real, alertas meteorolóxicas e protocolo de emerxencia. A seguridade é a prioridade absoluta.", checkin:"Check-in / Check-out", sos:"Protocolo SOS", registerCheckin:"Rexistrar check-in", confirmCheckin:"Confirmar check-in", boatsInWater:"Embarcacións na auga", delays:"Atrasos detectados", weatherAlerts:"Alertas meteorolóxicas", activateSos:"Activar simulación SOS", deactivate:"Desactivar simulación" },
-  es: { kicker: "Módulo 3 · Desafío BFSport", title: "Seguridad y control en el agua", desc: "Control de salidas en tiempo real, alertas meteorológicas y protocolo de emergencia. La seguridad es la prioridad absoluta.", checkin:"Check-in / Check-out", sos:"Protocolo SOS", registerCheckin:"Registrar check-in", confirmCheckin:"Confirmar check-in", boatsInWater:"Embarcaciones en agua", delays:"Retrasos detectados", weatherAlerts:"Alertas meteorológicas", activateSos:"Activar simulación SOS", deactivate:"Desactivar simulación" },
-  en: { kicker: "Module 3 · BFSport Challenge", title: "Water safety and control", desc: "Real-time outing control, weather alerts and emergency protocol. Safety is the absolute priority.", checkin:"Check-in / Check-out", sos:"SOS protocol", registerCheckin:"Register check-in", confirmCheckin:"Confirm check-in", boatsInWater:"Boats on water", delays:"Delays detected", weatherAlerts:"Weather alerts", activateSos:"Activate SOS simulation", deactivate:"Deactivate simulation" },
+  gl: { kicker:"Módulo 3 · Desafío BFSport", title:"Seguridade e control na auga", desc:"Control de saídas en tempo real, alertas meteorolóxicas e protocolo de emerxencia. A seguridade é a prioridade absoluta.", checkin:"Check-in / Check-out", sos:"Protocolo SOS", registerCheckin:"Rexistrar check-in", confirmCheckin:"Confirmar check-in", boatsInWater:"Embarcacións na auga", delays:"Atrasos detectados", weatherAlerts:"Alertas meteorolóxicas", activateSos:"Activar simulación SOS", deactivate:"Desactivar simulación", athlete:"{copy.athlete}", boat:"Embarcación (ID/nome)", type:"Tipo", zone:"Zona", eta:"{copy.eta}", fullName:"Nome completo", live:"EN VIVO", liveLog:"Rexistro en vivo de saídas activas", athleteCol:"Deportista", boatCol:"Embarcación", departure:"Saída", returnEta:"Regreso est.", status:"Estado", action:"Acción", closed:"Pechado", simCoords:"{copy.simCoords}" },
+  es: { kicker:"Módulo 3 · Desafío BFSport", title:"Seguridad y control en el agua", desc:"Control de salidas en tiempo real, alertas meteorológicas y protocolo de emergencia. La seguridad es la prioridad absoluta.", checkin:"Check-in / Check-out", sos:"Protocolo SOS", registerCheckin:"Registrar check-in", confirmCheckin:"Confirmar check-in", boatsInWater:"Embarcaciones en agua", delays:"Retrasos detectados", weatherAlerts:"Alertas meteorológicas", activateSos:"Activar simulación SOS", deactivate:"Desactivar simulación", athlete:"{copy.athlete}", boat:"{copy.boat}", type:"Tipo", zone:"Zona", eta:"{copy.eta}", fullName:"{copy.fullName}", live:"EN VIVO", liveLog:"{copy.liveLog}", athleteCol:"Deportista", boatCol:"Embarcación", departure:"Salida", returnEta:"Regreso est.", status:"Estado", action:"Acción", closed:"Cerrado", simCoords:"{copy.simCoords}" },
+  en: { kicker:"Module 3 · BFSport Challenge", title:"Water safety and control", desc:"Real-time outing control, weather alerts and emergency protocol. Safety is the absolute priority.", checkin:"Check-in / Check-out", sos:"SOS protocol", registerCheckin:"Register check-in", confirmCheckin:"Confirm check-in", boatsInWater:"Boats on water", delays:"Delays detected", weatherAlerts:"Weather alerts", activateSos:"Activate SOS simulation", deactivate:"Deactivate simulation", athlete:"Athlete / crew", boat:"Boat (ID/name)", type:"Type", zone:"Zone", eta:"Estimated return time", fullName:"Full name", live:"LIVE", liveLog:"Live log of active outings", athleteCol:"Athlete", boatCol:"Boat", departure:"Departure", returnEta:"Est. return", status:"Status", action:"Action", closed:"Closed", simCoords:"Simulated coordinates:" },
 } as const;
 
 type CheckForm = {
@@ -164,27 +164,27 @@ export default function SeguridadPage() {
               </div>
               <form onSubmit={handleCheckIn} className="grid gap-3 sm:grid-cols-2">
                 <label className="text-sm">
-                  <span className="text-white/70">Deportista / tripulación</span>
-                  <input value={form.deportista} onChange={(e) => setForm({ ...form, deportista: e.target.value })} className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50" placeholder="Nombre completo" required />
+                  <span className="text-white/70">{copy.athlete}</span>
+                  <input value={form.deportista} onChange={(e) => setForm({ ...form, deportista: e.target.value })} className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50" placeholder={copy.fullName} required />
                 </label>
                 <label className="text-sm">
-                  <span className="text-white/70">Embarcación (ID/nombre)</span>
-                  <input value={form.embarcacion} onChange={(e) => setForm({ ...form, embarcacion: e.target.value })} className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50" placeholder="Ej: K1-Nelo-07" required />
+                  <span className="text-white/70">{copy.boat}</span>
+                  <input value={form.embarcacion} onChange={(e) => setForm({ ...form, embarcacion: e.target.value })} className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50" placeholder="K1-Nelo-07" required />
                 </label>
                 <label className="text-sm">
-                  <span className="text-white/70">Tipo</span>
+                  <span className="text-white/70">{copy.type}</span>
                   <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value as EmbarcacionAgua["tipo"] })} className="mt-1 w-full rounded-lg border border-white/10 bg-ocean-900 px-3 py-2 text-white outline-none focus:border-cyan-electric/50">
                     {["K1","K2","C1","K4","Kayak Mar"].map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </label>
                 <label className="text-sm">
-                  <span className="text-white/70">Zona</span>
+                  <span className="text-white/70">{copy.zone}</span>
                   <select value={form.zona} onChange={(e) => setForm({ ...form, zona: e.target.value })} className="mt-1 w-full rounded-lg border border-white/10 bg-ocean-900 px-3 py-2 text-white outline-none focus:border-cyan-electric/50">
                     {["Ría de Arousa","Ría de Vigo","Ría de Pontevedra","Ribeira Sacra - Miño","Embalse de Verducido","Costa da Morte","Ría de Aldán"].map(z => <option key={z} value={z}>{z}</option>)}
                   </select>
                 </label>
                 <label className="text-sm">
-                  <span className="text-white/70">Hora estimada de regreso</span>
+                  <span className="text-white/70">{copy.eta}</span>
                   <input type="time" value={form.regresoEstimado} onChange={(e) => setForm({ ...form, regresoEstimado: e.target.value })} className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50" required />
                 </label>
                 <div className="flex items-end">
@@ -201,7 +201,7 @@ export default function SeguridadPage() {
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
               <div>
                 <h2 className="font-semibold text-white flex items-center gap-2"><Radio size={18} className="text-emerald-300" /> Embarcaciones en agua</h2>
-                <p className="text-xs text-white/45 mt-0.5">Registro en vivo de salidas activas</p>
+                <p className="text-xs text-white/45 mt-0.5">{copy.liveLog}</p>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-1 text-[10px] text-emerald-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -213,13 +213,13 @@ export default function SeguridadPage() {
                 <thead className="bg-white/[0.03] text-white/50 text-xs uppercase tracking-wider">
                   <tr>
                     <th className="text-left px-4 py-3 font-medium">ID</th>
-                    <th className="text-left px-4 py-3 font-medium">Deportista</th>
-                    <th className="text-left px-4 py-3 font-medium">Embarcación</th>
-                    <th className="text-left px-4 py-3 font-medium">Zona</th>
-                    <th className="text-left px-4 py-3 font-medium">Salida</th>
-                    <th className="text-left px-4 py-3 font-medium">Regreso est.</th>
-                    <th className="text-left px-4 py-3 font-medium">Estado</th>
-                    <th className="text-left px-4 py-3 font-medium">Acción</th>
+                    <th className="text-left px-4 py-3 font-medium">{copy.athleteCol}</th>
+                    <th className="text-left px-4 py-3 font-medium">{copy.boatCol}</th>
+                    <th className="text-left px-4 py-3 font-medium">{copy.zone}</th>
+                    <th className="text-left px-4 py-3 font-medium">{copy.departure}</th>
+                    <th className="text-left px-4 py-3 font-medium">{copy.returnEta}</th>
+                    <th className="text-left px-4 py-3 font-medium">{copy.status}</th>
+                    <th className="text-left px-4 py-3 font-medium">{copy.action}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -244,7 +244,7 @@ export default function SeguridadPage() {
                             <LogOut size={12} /> Check-out
                           </button>
                         ) : (
-                          <span className="text-[11px] text-white/35">Cerrado</span>
+                          <span className="text-[11px] text-white/35">{copy.closed}</span>
                         )}
                       </td>
                     </tr>
@@ -305,7 +305,7 @@ export default function SeguridadPage() {
               <div className="space-y-3">
                 <div className="rounded-lg bg-rescue/20 border border-rescue/30 p-3 text-sm text-orange-100">
                   <p className="font-semibold text-rescue mb-1">SOS ACTIVADO (simulación demo)</p>
-                  <p>Coordenadas simuladas: <span className="font-mono">{sosCoords.lat.toFixed(4)}°N, {Math.abs(sosCoords.lon).toFixed(4)}°W</span></p>
+                  <p>{copy.simCoords} <span className="font-mono">{sosCoords.lat.toFixed(4)}°N, {Math.abs(sosCoords.lon).toFixed(4)}°W</span></p>
                   <p className="text-xs text-orange-200/80 mt-1">Zona: Ría de Arousa (referencia demo)</p>
                 </div>
                 <div className="space-y-2 text-sm">
