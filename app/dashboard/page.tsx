@@ -20,7 +20,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { kpis, embarcacionesEnAgua, riosEstado, inventarioMaterial, rutasTuristicas } from "@/lib/data/mock";
+import { kpis, embarcacionesEnAgua, riosEstado, inventarioMaterial } from "@/lib/data/mock";
 
 const navItems = [
   { href: "/dashboard", label: "Panel general", icon: LayoutDashboard },

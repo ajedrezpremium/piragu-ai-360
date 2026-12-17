@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Compass, MapPin, Clock, Route, Waves, Anchor, Search, X, Calendar, Users, CheckCircle2, Star } from "lucide-react";
+import { Compass, MapPin, Clock, Route, Waves, Anchor, Search, X, CheckCircle2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { rutasTuristicas, type RutaTuristica } from "@/lib/data/mock";
 
@@ -78,7 +78,7 @@ export default function TurismoPage() {
               </button>
             ))}
           </div>
-          <select value={dificultad} onChange={(e) => setDificultad(e.target.value as any)} className="rounded-lg border border-white/10 bg-ocean-900 px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-electric/50">
+          <select value={dificultad} onChange={(e) => setDificultad(e.target.value as "Todas" | RutaTuristica["dificultad"])} className="rounded-lg border border-white/10 bg-ocean-900 px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-electric/50">
             <option value="Todas">Todas las dificultades</option>
             <option value="Iniciación">Iniciación</option>
             <option value="Intermedio">Intermedio</option>

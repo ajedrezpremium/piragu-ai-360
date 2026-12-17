@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Waves, Github } from "lucide-react";
+import { Waves } from "lucide-react";
 
 export function Footer() {
   return (

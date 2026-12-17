@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Landmark, Users, FileText, Calendar, BadgeCheck, Euro, ClipboardList, Send, Plus, X } from "lucide-react";
+import { Landmark, Users, FileText, Calendar, BadgeCheck, Euro, ClipboardList, Send, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { licencias as initialLicencias, type Licencia } from "@/lib/data/mock";
 
