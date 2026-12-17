@@ -5,20 +5,22 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, Waves } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const links = [
-  { href: "/", label: "Inicio" },
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/rendimiento", label: "Rendimiento" },
-  { href: "/clubes", label: "Clubes" },
-  { href: "/seguridad", label: "Seguridad" },
-  { href: "/inventario", label: "Inventario" },
-  { href: "/turismo", label: "Turismo" },
-];
+import { useSettings } from "./SettingsProvider";
 
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { t } = useSettings();
+
+  const links = [
+    { href: "/", label: t("home") },
+    { href: "/dashboard", label: t("dashboard") },
+    { href: "/rendimiento", label: t("performance") },
+    { href: "/clubes", label: t("clubs") },
+    { href: "/seguridad", label: t("security") },
+    { href: "/inventario", label: t("inventory") },
+    { href: "/turismo", label: t("tourism") },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-ocean-900/85 backdrop-blur-md">
@@ -60,7 +62,7 @@ export function Navbar() {
         <div className="hidden lg:flex items-center gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Demo v1.0
+            {t("demo")}
           </span>
         </div>
 

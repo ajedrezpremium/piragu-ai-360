@@ -8,17 +8,67 @@
   --cyan: #00D4FF;
   --rescue: #FF6B00;
   --foam: #F0F7FF;
+  --bg: #0A192F;
+  --bg-2: #112240;
+  --text: #F0F7FF;
+  --muted: rgba(240,247,255,0.65);
+  --surface: rgba(17, 34, 64, 0.6);
+  --border: rgba(255,255,255,0.10);
+  --font-scale: 1;
+}
+
+html[data-theme="light"] {
+  --bg: #F4F9FF;
+  --bg-2: #FFFFFF;
+  --text: #0A192F;
+  --muted: rgba(10,25,47,0.68);
+  --surface: rgba(255,255,255,0.9);
+  --border: rgba(10,25,47,0.12);
 }
 
 html {
   scroll-behavior: smooth;
+  font-size: calc(16px * var(--font-scale));
 }
 
 body {
-  background: #0A192F;
-  color: #F0F7FF;
+  background: var(--bg);
+  color: var(--text);
   min-height: 100vh;
 }
+
+/* Light theme overrides for common utility patterns used in the app */
+html[data-theme="light"] body { background: var(--bg); color: var(--text); }
+html[data-theme="light"] .bg-ocean-900 { background-color: #F4F9FF !important; }
+html[data-theme="light"] .bg-ocean-950\/60,
+html[data-theme="light"] .bg-ocean-950\/40,
+html[data-theme="light"] .bg-ocean-950\/30 { background-color: rgba(255,255,255,0.75) !important; }
+html[data-theme="light"] .bg-ocean-800\/40,
+html[data-theme="light"] .bg-ocean-800\/60,
+html[data-theme="light"] .bg-ocean-800\/70,
+html[data-theme="light"] .bg-ocean-800 { background-color: rgba(255,255,255,0.9) !important; }
+html[data-theme="light"] .bg-ocean-900\/95,
+html[data-theme="light"] .bg-ocean-900\/85 { background-color: rgba(244,249,255,0.95) !important; }
+html[data-theme="light"] .text-white { color: #0A192F !important; }
+html[data-theme="light"] .text-white\/90 { color: rgba(10,25,47,0.92) !important; }
+html[data-theme="light"] .text-white\/80 { color: rgba(10,25,47,0.82) !important; }
+html[data-theme="light"] .text-white\/75,
+html[data-theme="light"] .text-white\/70 { color: rgba(10,25,47,0.72) !important; }
+html[data-theme="light"] .text-white\/65,
+html[data-theme="light"] .text-white\/60 { color: rgba(10,25,47,0.65) !important; }
+html[data-theme="light"] .text-white\/55,
+html[data-theme="light"] .text-white\/50 { color: rgba(10,25,47,0.58) !important; }
+html[data-theme="light"] .text-white\/45,
+html[data-theme="light"] .text-white\/40 { color: rgba(10,25,47,0.5) !important; }
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/5,
+html[data-theme="light"] .border-white\/20 { border-color: rgba(10,25,47,0.12) !important; }
+html[data-theme="light"] .bg-white\/5,
+html[data-theme="light"] .bg-white\/\[0\.03\],
+html[data-theme="light"] .bg-white\/\[0\.02\],
+html[data-theme="light"] .bg-white\/7 { background-color: rgba(10,25,47,0.04) !important; }
+html[data-theme="light"] .glass { background: rgba(255,255,255,0.85); border-color: rgba(10,25,47,0.1); }
+html[data-theme="light"] .text-ocean-950 { color: #042033 !important; }
 
 @layer utilities {
   .text-balance {

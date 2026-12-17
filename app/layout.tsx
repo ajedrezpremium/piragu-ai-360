@@ -4,6 +4,8 @@ import "./globals.css";
 import { PiraFloatingAgent } from "@/components/PiraFloatingAgent";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SettingsProvider } from "@/components/SettingsProvider";
+import { SiteControls } from "@/components/SiteControls";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -21,14 +23,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="gl">
+    <html lang="gl" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans antialiased bg-ocean-900 text-foam`}>
-        <div className="relative min-h-screen flex flex-col">
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <PiraFloatingAgent />
-        </div>
+        <SettingsProvider>
+          <div className="relative min-h-screen flex flex-col">
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <SiteControls />
+            <PiraFloatingAgent />
+          </div>
+        </SettingsProvider>
       </body>
     </html>
   );
