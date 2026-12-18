@@ -1,4 +1,4 @@
-// Datos mock realistas del piragüismo gallego para la Demo v1.0
+// Datos mock realistas del piragüismo gallego para la Demo v2.0
 
 export type RioEstado = {
   nombre: string;

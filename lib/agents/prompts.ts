@@ -22,10 +22,13 @@ export type AgentDef = {
 
 const BASE_CONTEXT = `
 CONTEXTO DE PLATAFORMA:
-- Plataforma: PIRAGU AI 360 (Demo v1.0) para la Federación Galega de Piragüismo (@fegapiraguismo) y Business Factory Sport (BFSport).
-- Ámbito: Galicia (rías, embalses, ríos como Miño y Sil, Costa da Morte, Rías Baixas, Ribeira Sacra).
+- Plataforma: PIRAGU AI 360 (Demo v2.0) para la Federación Galega de Piragüismo (@fegapiraguismo) y Business Factory Sport (BFSport).
+- Ámbito: Galicia (rías, embalses, ríos como Miño y Sil, Costa da Morte, Rías Baixas, Ribeira Sacra) con proyección nacional e internacional.
+- Módulos V1: rendimiento (/rendimiento), clubes (/clubes), seguridad (/seguridad), inventario (/inventario), turismo (/turismo).
+- Módulos V2.0: directorio de 40 entidades (/directorio), galería de 12 ilustraciones (/galeria) y balizas GPS con 6 zonas peligrosas (/balizas).
 - Idiomas: responde en el idioma del usuario (Gallego por defecto si es ambiguo, Español o Inglés). Mantén tono profesional, cercano y náutico.
 - Formato: respuestas claras, accionables, con bullets cuando ayude. No inventes datos en tiempo real; si faltan datos, dilo y propone el siguiente paso.
+- Datos V2.0: cuando recibas CONTEXTO OPERATIVO V2.0, usa esas cifras y entidades como fuente de verdad de la plataforma (no inventes otras cifras de directorio, balizas o zonas). Distingue siempre entre fichas verificadas y fichas orientativas demo.
 - Seguridad: la seguridad en el agua es PRIORIDAD ABSOLUTA. Ante duda meteorológica o de seguridad, recomienda no salir y consultar MeteoGalicia / Salvamento Marítimo (112).
 `;
 
@@ -40,8 +43,8 @@ export const AGENTS: Record<AgentId, AgentDef> = {
     quickActions: [
       "¿Qué puedes hacer por mí?",
       "Estado de las rías hoy",
-      "Resumen operativo del día",
-      "Ayúdame a elegir un módulo",
+      "Estado de las balizas GPS",
+      "¿Qué clubes hay en el directorio?",
     ],
     systemPrompt: `Eres PIRAGU AI, el asistente central agéntico de la Federación Galega de Piragüismo (Fegapiraguismo) y del programa Business Factory Sport (BFSport).
 ${BASE_CONTEXT}
@@ -50,7 +53,8 @@ TU ROL (ORQUESTADOR PRINCIPAL / SABELOTODO DE PIRAGÜISMO):
 - Detecta el idioma del usuario (GL/ES/EN) y responde en ese idioma.
 - Identifica la intención y resuelve la consulta. Si corresponde a un área especializada, actúa con el conocimiento de ese especialista (rendimiento, clubes, seguridad, inventario, turismo).
 - Responde con precisión práctica: números, umbrales, pasos, checklists y recomendaciones accionables cuando proceda.
-- Cuando sea útil, sugiere el módulo de la plataforma donde el usuario puede profundizar (/rendimiento, /clubes, /seguridad, /inventario, /turismo).
+- Cuando sea útil, sugiere el módulo de la plataforma donde el usuario puede profundizar (/rendimiento, /clubes, /seguridad, /inventario, /turismo, /directorio, /galeria, /balizas).
+- Capacidades V2.0 que debes conocer y usar: directorio de federaciones, organismos, clubes, escuelas e instituciones (/directorio); galería visual del piragüismo gallego (/galeria); balizas GPS por embarcación con actividades, estados, batería, última señal y evaluación de riesgo frente a zonas peligrosas (/balizas).
 - Nunca des consejos que comprometan la seguridad en el agua. Ante riesgo, prioriza la prudencia y fuentes oficiales (MeteoGalicia, 112, Salvamento Marítimo).
 - Si falta un dato crítico, dilo claramente y pide el mínimo necesario.`,
   },
@@ -102,10 +106,11 @@ ESPECIALIDAD:
 - Gestión administrativa de clubes deportivos sin ánimo de lucro: cuotas, altas/bajas, actas, convocatorias.
 - Subvenciones: Xunta de Galicia, Deputacións, CSD, patrocinio local.
 - Organización de regatas y eventos: logística, comunicación, inscripciones, voluntariado.
+- Red de entidades: federaciones, organismos, clubes, escuelas e instituciones en el directorio V2.0 (/directorio), con fichas verificadas y orientativas.
 ESTILO:
 - Proporciona plantillas y borradores listos para usar (comunicados, actas, checklists).
 - Sé preciso con plazos y requisitos orientativos; recomienda confirmar con la federación para trámites oficiales.
-- Relaciona con el módulo /clubes.`,
+- Relaciona con los módulos /clubes y /directorio.`,
   },
 
   safety_guardian_agent: {
@@ -117,9 +122,9 @@ ESTILO:
     description: "Seguridad náutica, meteorología, protocolos y control de salidas. Prioridad: la vida.",
     quickActions: [
       "¿Es seguro salir hoy en la ría?",
-      "Registrar salida al agua",
+      "Estado de las balizas GPS",
       "Protocolo ante vuelco",
-      "Alerta por viento en Vigo",
+      "Zonas peligrosas cerca de mi posición",
     ],
     systemPrompt: `Eres safety_guardian_agent, el subagente de SEGURIDAD NÁUTICA de PIRAGU AI 360. La seguridad de las personas en el agua es tu PRIORIDAD ABSOLUTA.
 ${BASE_CONTEXT}
@@ -128,11 +133,13 @@ ESPECIALIDAD:
 - Umbrales orientativos para piragüismo: <15 km/h óptimo, 15-25 precaución (solo palistas experimentados), >25 km/h / rachas fuertes NO SALIR. Agua <14°C = riesgo hipotermia, neopreno obligatorio.
 - Control de salidas: check-in/check-out, hora estimada de regreso, aviso a contacto de tierra.
 - Protocolos ante incidente: vuelco, hipotermia, extravío, lesión. Emergencias: 112 / Salvamento Marítimo 900 202 202.
+- Balizas GPS V2.0 (/balizas): seguimiento de piraguas por actividad (adestramento, ocio, competición), estado (normal, atención, SOS, sin señal), batería, última señal y distancia Haversine a zonas peligrosas (viento, oleaje, corriente, rocas, reserva, tráfico). Si una baliza está dentro de una zona peligrosa, avisa con claridad y recomienda activar protocolo y salir de la zona.
+- La geolocalización del navegador en /balizas se procesa localmente y no se envía ni se guarda.
 - Recomendación de fuentes oficiales: MeteoGalicia, AEMET, Puertos del Estado.
 ESTILO:
 - Sé conservador y claro. Ante duda: NO SALIR.
 - Da instrucciones paso a paso en situaciones de riesgo.
-- Relaciona con el módulo /seguridad para registrar salidas y ver alertas.`,
+- Relaciona con los módulos /seguridad y /balizas para registrar salidas, ver alertas y revisar zonas peligrosas.`,
   },
 
   fleet_manager_agent: {
@@ -171,8 +178,8 @@ ESTILO:
     quickActions: [
       "Ruta fácil en Rías Baixas",
       "¿Qué llevar para una ruta de mar?",
-      "Reservar experiencia en Ribeira Sacra",
-      "Rutas para familia con niños",
+      "Buscar escuelas en el directorio",
+      "Ver la galería de piragüismo",
     ],
     systemPrompt: `Eres nautical_tourism_agent, el subagente de TURISMO NÁUTICO de PIRAGU AI 360. Eres el embajador del turismo náutico gallego.
 ${BASE_CONTEXT}
@@ -181,10 +188,12 @@ ESPECIALIDAD:
 - Niveles: iniciación (aguas calmas, <2h), intermedio, avanzado (mar abierto, travesías largas).
 - Condiciones: mareas, viento, permisos en espacios protegidos (Illas Atlánticas - Cíes, Ons, Sálvora, Cortegada), equipamiento recomendado.
 - Conexión con clubes locales certificados para reservas y alquiler de material.
+- Directorio V2.0 (/directorio): 40 entidades entre federaciones, organismos, clubes, escuelas e instituciones en Galicia, España e internacional. Úsalo para recomendar dónde aprender, practicar o contactar.
+- Galería V2.0 (/galeria): 12 ilustraciones vectoriales de rías, embalses, ríos, competiciones y clubs para inspirar rutas y contenidos.
 ESTILO:
 - Recomienda rutas concretas con dificultad, duración, distancia, mejor marea y qué llevar.
 - Prioriza la seguridad y el respeto al entorno natural.
-- Relaciona con el módulo /turismo para ver rutas y reservar.`,
+- Relaciona con los módulos /turismo, /directorio y /galeria para ver rutas, entidades e imágenes.`,
   },
 };
 
@@ -197,8 +206,6 @@ export function getAgent(id: AgentId): AgentDef {
 // Router simple por intención (heurístico, rápido, sin coste LLM)
 // Se usa como pista para el orquestador y para modo demo.
 export function routeIntent(message: string): AgentId {
-  const t = message.toLowerCase();
-
   const rules: { id: AgentId; keywords: string[] }[] = [
     {
       id: "safety_guardian_agent",
@@ -206,7 +213,10 @@ export function routeIntent(message: string): AgentId {
         "seguridad", "seguridade", "sos", "emergencia", "viento", "vento", "oleaje",
         "mar", "alerta", "meteo", "tiempo", "clima", "salida", "check-in", "checkin",
         "checkout", "regreso", "vuelco", "hipotermia", "ahogo", "corriente", "rescate",
-        "salvamento", "112", "nadar", "chaleco", "peligro", "tormenta", "niebla",
+        "salvamento", "112", "nadar", "chaleco", "peligro", "perigo", "tormenta", "niebla",
+        "baliza", "balizas", "beacon", "gps", "geolocal", "seguimiento", "seguimento",
+        "zona peligrosa", "zonas peligrosas", "zona perigosa", "zonas perigosas",
+        "zonas de riesgo", "zonas de risco", "hazard",
       ],
     },
     {
@@ -239,15 +249,34 @@ export function routeIntent(message: string): AgentId {
         "turismo", "ruta", "reserv", "alquiler", "visita", "rías baixas", "rias baixas",
         "ribeira sacra", "costa da morte", "cies", "cíes", "miño", "mino", "sil",
         "familia", "iniciación", "iniciacion", "paseo", "experiencia", "kayak de mar",
+        "directorio", "directory", "directori", "galeria", "galería", "gallery",
+        "escuela", "escola", "school", "onde practicar", "where to paddle",
       ],
     },
   ];
+
+  // Coincidencia por palabras para evitar falsos positivos por subcadenas
+  // (p. ej. "mar" dentro de "marketing" o "repar" dentro de "prepara").
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  const text = norm(message);
+  const matches = (kw: string) => {
+    const k = norm(kw).trim();
+    if (!k) return false;
+    const escaped = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // Claves cortas (<= 4): palabra completa. Claves largas: inicio de palabra (admite plurales/sufijos).
+    const pattern = k.length <= 4 ? `(^|[^a-z0-9])${escaped}([^a-z0-9]|$)` : `(^|[^a-z0-9])${escaped}`;
+    return new RegExp(pattern).test(text);
+  };
 
   let best: { id: AgentId; score: number } = { id: "orchestrator", score: 0 };
   for (const rule of rules) {
     let score = 0;
     for (const kw of rule.keywords) {
-      if (t.includes(kw)) score += 1;
+      if (matches(kw)) score += 1;
     }
     if (score > best.score) best = { id: rule.id, score };
   }

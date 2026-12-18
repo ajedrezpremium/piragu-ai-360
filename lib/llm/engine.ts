@@ -54,11 +54,11 @@ const PROVIDERS: ProviderConfig[] = [
     defaultModels: [
       "google/gemma-4-31b-it:free",
       "google/gemma-4-26b-a4b-it:free",
+      "meta-llama/llama-3.3-70b-instruct:free",
+      "meta-llama/llama-3.1-8b-instruct:free",
       "nvidia/nemotron-3.5-lightning:free",
       "nvidia/nemotron-3.5-super-vl:free",
       "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "meta-llama/llama-3.3-70b-instruct:free",
-      "meta-llama/llama-3.1-8b-instruct:free",
     ],
     extraHeaders: {
       "HTTP-Referer": "https://piragu-ai-360.vercel.app",
@@ -160,25 +160,38 @@ async function callProvider(
         model,
         messages,
         temperature: 0.5,
-        max_tokens: 1000,
+        max_tokens: 1600,
       }),
       signal: controller.signal,
     });
 
     if (!res.ok) {
       const body = await res.text().catch(() => "");
-      throw new Error(`${provider.name}/${model} HTTP ${res.status}: ${body.slice(0, 180)}`);
+      const err = new Error(`${provider.name}/${model} HTTP ${res.status}: ${body.slice(0, 180)}`) as Error & { status?: number };
+      err.status = res.status;
+      throw err;
     }
 
     const data = (await res.json()) as {
-      choices?: { message?: { content?: string } }[];
+      choices?: { message?: { content?: string }; finish_reason?: string }[];
       error?: { message?: string };
     };
 
-    const text = data?.choices?.[0]?.message?.content?.trim();
+    const choice = data?.choices?.[0];
+    const text = choice?.message?.content?.trim();
     if (!text) {
       const errMsg = data?.error?.message || "Respuesta vacía";
       throw new Error(`${provider.name}/${model}: ${errMsg}`);
+    }
+
+    // Algunos modelos free (p. ej. reasoning en OpenRouter) agotan max_tokens
+    // razonando y devuelven una respuesta cortada. No la damos por válida:
+    // pasamos al siguiente modelo/proveedor para priorizar calidad.
+    if (choice?.finish_reason === "length") {
+      throw new Error(`${provider.name}/${model}: respuesta truncada (finish_reason=length)`);
+    }
+    if (text.length < 12) {
+      throw new Error(`${provider.name}/${model}: respuesta demasiado corta (${text.length} chars)`);
     }
 
     return { text, provider: provider.name, model, latencyMs: Date.now() - started };
@@ -198,9 +211,12 @@ export type EngineResult =
  */
 export async function generateWithFallback(
   messages: ChatMessage[],
-  options?: { timeoutMs?: number }
+  options?: { timeoutMs?: number; budgetMs?: number }
 ): Promise<EngineResult> {
   const timeoutMs = options?.timeoutMs ?? 20000;
+  const envBudget = Number(process.env.LLM_BUDGET_MS || 0);
+  const budgetMs = options?.budgetMs ?? (envBudget > 0 ? envBudget : 42000);
+  const deadline = Date.now() + budgetMs;
   const configured = getConfiguredProviders();
   const tried: string[] = [];
 
@@ -210,15 +226,33 @@ export async function generateWithFallback(
 
   const errors: string[] = [];
   for (const provider of configured) {
+    let skipProvider = false;
     for (const model of provider.models) {
+      if (skipProvider) break;
+      // Presupuesto global: si ya no queda tiempo razonable, pasamos a modo demo
+      // en lugar de encadenar timeouts de todos los modelos/proveedores.
+      const remaining = deadline - Date.now();
+      if (remaining < 2500) {
+        errors.push(`[budget] Presupuesto LLM agotado (${budgetMs} ms)`);
+        return {
+          ok: false,
+          error: `Todos los proveedores/modelos fallaron:\n${errors.slice(-8).join("\n")}`,
+          tried,
+        };
+      }
       const label = `${provider.id}:${model}`;
       tried.push(label);
       try {
-        const result = await callProvider(provider, model, messages, timeoutMs);
+        const result = await callProvider(provider, model, messages, Math.min(timeoutMs, remaining));
         return { ok: true, result, tried };
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         errors.push(`[${label}] ${msg}`);
+        const status = (err as { status?: number })?.status;
+        // Clave inválida/sin crédito: no tiene sentido probar más modelos del proveedor.
+        if (status === 401 || status === 402 || status === 403) {
+          skipProvider = true;
+        }
         // sigue con el siguiente modelo/proveedor (alternancia al mejor disponible)
       }
     }

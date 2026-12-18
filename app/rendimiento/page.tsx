@@ -176,7 +176,7 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
               className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-electric px-4 py-2.5 text-sm font-semibold text-ocean-950 hover:bg-cyan-glow transition disabled:opacity-60"
             >
               {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-              {loading ? "{copy.analyzing}" : "{copy.gen}"}
+              {loading ? copy.analyzing : copy.gen}
             </button>
 
             <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 min-h-[220px] text-sm text-white/80 whitespace-pre-wrap leading-relaxed">

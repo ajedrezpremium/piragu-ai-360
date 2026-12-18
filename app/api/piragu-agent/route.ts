@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AGENTS, AgentId, getAgent, routeIntent } from "@/lib/agents/prompts";
+import { buildV2Context, demoSafetySummary } from "@/lib/agents/v2-context";
+import { DIRECTORIO, DIRECTORIO_STATS } from "@/lib/data/directorio";
+import { GALERIA } from "@/lib/data/galeria";
 import { generateWithFallback, getProviderStatus, type ChatMessage } from "@/lib/llm/engine";
-import { retrievePiraguismoContext } from "@/lib/rag/piraguismo";
+import { retrievePiraguismoContext, type KBChunk } from "@/lib/rag/piraguismo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,11 +15,83 @@ type Body = {
   history?: { role: "user" | "assistant"; content: string }[];
 };
 
-function buildDemoReply(message: string, agentId: AgentId): string {
+function buildDirectoryDemoReply(t: string): string {
+  const type = /escola|escuela|school/.test(t)
+    ? "Escuela"
+    : /club/.test(t)
+    ? "Club"
+    : /federaci/.test(t)
+    ? "Federación"
+    : /organismo|organism/.test(t)
+    ? "Organismo"
+    : null;
+  const scope = /internacional|international/.test(t)
+    ? "Internacional"
+    : /galicia/.test(t)
+    ? "Galicia"
+    : /espana|españa|spain/.test(t)
+    ? "España"
+    : null;
+
+  let items = DIRECTORIO.filter(
+    (entity) => (!type || entity.tipo === type) && (!scope || entity.ambito === scope)
+  );
+  if (items.length === 0) items = DIRECTORIO.filter((entity) => entity.verificada);
+  const selected = items.slice(0, 5);
+
+  return [
+    "📚 **Directorio de piragüismo (demo)**",
+    "",
+    `El directorio V2.0 reúne **${DIRECTORIO_STATS.total} entidades**: ${DIRECTORIO_STATS.galicia} en Galicia, ${DIRECTORIO_STATS.espana} en España y ${DIRECTORIO_STATS.internacional} internacionales (${DIRECTORIO_STATS.clubes} clubes, ${DIRECTORIO_STATS.escuelas} escuelas, ${DIRECTORIO_STATS.verificadas} fichas verificadas).`,
+    "",
+    ...selected.map((entity) => {
+      const contact = [entity.web, entity.email, entity.telefono].filter(Boolean).join(" · ");
+      return `- **${entity.nombre}** · ${entity.tipo} · ${entity.ciudad} (${entity.ambito})${contact ? ` · ${contact}` : ""} · ${entity.verificada ? "verificada" : "ficha orientativa demo"}.`;
+    }),
+    "",
+    "Puedes buscar, filtrar por ámbito, tipo o verificadas y ver todas las fichas en **/directorio**. Las fichas orientativas son demo: confirma siempre en canales oficiales.",
+  ].join("\n");
+}
+
+function buildDemoReply(message: string, agentId: AgentId, ragChunks: KBChunk[]): string {
   const t = message.toLowerCase();
 
+  // V2.0: elevator pitch comercial de la plataforma
+  if (/elevator pitch|\bpitch\b|vender piragu|presentar piragu|presentar la plataforma|vender la plataforma/.test(t)) {
+    return [
+      "🚀 **Elevator pitch de PIRAGU AI 360 (30 segundos, demo)**",
+      "",
+      "«¿Cuánto tiempo pierde tu club en licencias, actas, comunicados e inventario? **PIRAGU AI 360** es la plataforma 360 para entidades de piragüismo: un **agente de IA** que ahorra tiempo en la gestión digital diaria, refuerza la **seguridad** en el agua con **balizas GPS** y zonas peligrosas, y digitaliza rendimiento, material y turismo náutico en un solo lugar. Además incluye directorio de 40 entidades y galería en GL/ES/EN. Pide una demo gratuita: menos burocracia, más tiempo en el agua.»",
+      "",
+      "Puedes ver los módulos en **/** y en **/dashboard**.",
+    ].join("\n");
+  }
+
+  // V2.0: balizas GPS y zonas peligrosas
+  if (/baliza|beacon|gps|geolocal|tracking|zona perigosa|zonas perigosas|zona peligrosa|zonas peligrosas|zonas de risco|zonas de riesgo|hazard/.test(t)) {
+    return demoSafetySummary();
+  }
+
+  // V2.0: directorio
+  if (/directorio|directory|directori/.test(t)) {
+    return buildDirectoryDemoReply(t);
+  }
+
+  // V2.0: galería
+  if (/galeria|galería|gallery|imagen|imaxe|image|foto/.test(t)) {
+    return [
+      "🖼️ **Galería do piragüismo galego (demo)**",
+      "",
+      `A galería V2.0 inclúe **${GALERIA.length} ilustracións vectoriais locais** organizadas en 6 categorías: sprint, kayak de mar, natureza, slalom, clubs e escolas, e eventos.`,
+      "",
+      "Escenas destacadas: Sprint ao amencer (Verducido), Rías Baixas en calma, Costa da Morte, Cañóns do Sil, Slalom en augas bravas, Travesía ás Cíes, Descenso do Miño, Dragón boat e Balizas GPS.",
+      "",
+      "Filtra por categoría e amplía cada imaxe cun visor accesible en **/galeria**.",
+    ].join("\n");
+  }
+
   // Quick action / common intents
-  if (t.includes("estado") && (t.includes("ría") || t.includes("ria") || t.includes("hoy") || t.includes("mar"))) {
+  if ((t.includes("estado") || t.includes("estatus") || t.includes("status") || t.includes("state")) && (t.includes("ría") || t.includes("ria") || t.includes("hoy") || t.includes("today") || t.includes("mar"))) {
     return [
       "🌊 **Estado en vivo de las rías (demo)**",
       "",
@@ -94,28 +169,41 @@ function buildDemoReply(message: string, agentId: AgentId): string {
   // Agent-specific defaults
   const byAgent: Record<AgentId, string> = {
     orchestrator:
-      "Soy **PIRAGU AI**, el asistente central de PIRAGU AI 360. Puedo ayudarte con rendimiento técnico, gestión de clubes, seguridad en el agua, inventario de material y turismo náutico. Dime qué necesitas y te respondo de forma accionable. (Demo v1.0 en modo sin LLM: configura una clave GROQ/GEMINI/OPENROUTER/GROK para respuestas generativas reales.)",
+      "Soy **PIRAGU AI**, el asistente central de PIRAGU AI 360 (v2.0). Puedo ayudarte con rendimiento técnico, gestión de clubes, seguridad en el agua, inventario de material, turismo náutico, directorio de entidades, galería y balizas GPS con zonas peligrosas. Dime qué necesitas y te respondo de forma accionable. (Demo v2.0 en modo sin LLM: configura una clave GROQ/OPENROUTER/GEMINI/GROK para respuestas generativas reales.)",
     biomec_agent:
       "📈 **Biomec Agent (demo):** Puedo analizar métricas de palada (cadencia, simetría, longitud, FC) y proponerte drills. Compárteme tus datos de sesión (SPM, distancia, tiempo, FC, sensaciones) y te doy feedback técnico. Ver módulo **/rendimiento**.",
     club_ops_agent:
       "🏛️ **Club Ops Agent (demo):** Puedo ayudarte con licencias, comunicados, actas, calendario de regatas y subvenciones. Dime qué documento necesitas y lo redacto. Ver módulo **/clubes**.",
     safety_guardian_agent:
-      "🛟 **Safety Guardian (demo):** La seguridad es lo primero. Puedo evaluar condiciones, registrar salidas/check-out y darte protocolos. Antes de salir, confirma viento, oleaje y temperatura del agua. Emergencias: 112. Ver módulo **/seguridad**.",
+      "🛟 **Safety Guardian (demo):** La seguridad es lo primero. Puedo evaluar condiciones, registrar salidas/check-out, revisar balizas GPS y zonas peligrosas, y darte protocolos. Antes de salir, confirma viento, oleaje y temperatura del agua. Emergencias: 112. Ver módulos **/seguridad** y **/balizas**.",
     fleet_manager_agent:
       "🔧 **Fleet Manager (demo):** Puedo ayudarte a gestionar inventario, reportar incidencias y planificar mantenimiento. Indícame la embarcación y el problema. Ver módulo **/inventario**.",
     nautical_tourism_agent:
-      "🧭 **Nautical Tourism (demo):** Te recomiendo rutas por nivel en Rías Baixas, Ribeira Sacra, Costa da Morte o Miño. Dime nivel, fecha y cuántas personas. Ver módulo **/turismo**.",
+      "🧭 **Nautical Tourism (demo):** Te recomiendo rutas por nivel en Rías Baixas, Ribeira Sacra, Costa da Morte o Miño, y te ayudo a encontrar clubes y escuelas en el directorio. Dime nivel, fecha y cuántas personas. Ver **/turismo**, **/directorio** y **/galeria**.",
   };
 
-  return byAgent[agentId];
+  // Sin coincidencia específica: respuesta del agente + base de conocimiento
+  // local recuperada por el RAG (modo demo útil, no una simple plantilla).
+  const kb = ragChunks
+    .slice(0, 3)
+    .map((c) => `**${c.title}**\n${c.content}`)
+    .join("\n\n");
+  return [
+    byAgent[agentId],
+    "",
+    "📚 **Conocimiento local PIRAGU AI (modo demo):**",
+    "",
+    kb,
+  ].join("\n");
 }
 
 export async function GET() {
   return NextResponse.json({
     ok: true,
     name: "PIRAGU AI Agent Engine",
-    version: "1.0.0",
+    version: "2.0.0",
     providers: getProviderStatus(),
+    capabilities: ["rendimiento", "clubes", "seguridad", "inventario", "turismo", "directorio", "galeria", "balizas-gps", "zonas-peligrosas"],
     agents: Object.values(AGENTS).map((a) => ({
       id: a.id,
       name: a.name,
@@ -143,11 +231,15 @@ export async function POST(req: NextRequest) {
     }));
 
     const rag = retrievePiraguismoContext(message, 4);
+    const v2 = buildV2Context(message);
 
     const system = [
       agent.systemPrompt,
       `\nMODO EXPERTO (RAG PIRAGÜISMO): Eres un "sabelotodo" de piragüismo. Usa el conocimiento recuperado cuando sea relevante. Si el usuario pregunta algo fuera del contexto recuperado pero dentro del piragüismo, responde con tu conocimiento experto igualmente. Si es una cuestión de seguridad, sé conservador. Cita fuentes oficiales cuando proceda (FEGAPI fegapi.es, RFEP, ICF, MeteoGalicia).`,
       `\nCONOCIMIENTO RECUPERADO (base local PIRAGU AI):\n${rag.contextText}`,
+      v2.contextText
+        ? `\nCONTEXTO OPERATIVO V2.0 (datos curados de la plataforma; úsalos si son relevantes y no inventes cifras distintas):\n${v2.contextText}`
+        : "",
       routed !== selectedAgentId
         ? `\n[Nota de enrutamiento: el router heurístico sugirió ${routed}, pero el usuario seleccionó ${selectedAgentId}.]`
         : `\n[Nota de enrutamiento: intención detectada -> ${routed}.]`,
@@ -159,7 +251,7 @@ export async function POST(req: NextRequest) {
       { role: "user", content: message },
     ];
 
-    const engineResult = await generateWithFallback(messages, { timeoutMs: 20000 });
+    const engineResult = await generateWithFallback(messages, { timeoutMs: 16000, budgetMs: 40000 });
 
     if (engineResult.ok) {
       return NextResponse.json({
@@ -171,13 +263,15 @@ export async function POST(req: NextRequest) {
         model: engineResult.result.model,
         latencyMs: engineResult.result.latencyMs,
         mode: "live",
+        version: "2.0.0",
         tried: engineResult.tried,
         rag: { chunks: rag.chunks.map((c) => ({ id: c.id, title: c.title })) },
+        contextV2: v2.sources,
       });
     }
 
     // Fallback a modo demo si no hay proveedores o todos fallaron
-    const demoReply = buildDemoReply(message, selectedAgentId);
+    const demoReply = buildDemoReply(message, selectedAgentId, rag.chunks);
     return NextResponse.json({
       ok: true,
       reply: demoReply,
@@ -186,8 +280,10 @@ export async function POST(req: NextRequest) {
       provider: "demo",
       model: "demo-mode",
       mode: "demo",
+      version: "2.0.0",
       tried: engineResult.tried,
       rag: { chunks: rag.chunks.map((c) => ({ id: c.id, title: c.title })) },
+      contextV2: v2.sources,
       engineNote: engineResult.error === "NO_PROVIDERS_CONFIGURED"
         ? "Sin claves LLM configuradas. Modo demo activo."
         : "Proveedores LLM no disponibles. Modo demo activo.",

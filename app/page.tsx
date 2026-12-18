@@ -1,15 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Activity, Landmark, Shield, Wrench, Compass, ArrowRight, Wind, Thermometer, AlertTriangle, Waves, MapPin, ChevronRight, User, Users, Ship, Building2 } from "lucide-react";
+import { Activity, Landmark, Shield, Wrench, Compass, ArrowRight, Wind, Thermometer, AlertTriangle, Waves, MapPin, ChevronRight, User, Users, Ship, Building2, BookOpen, Images, Radio } from "lucide-react";
 import { riosEstado, kpis } from "@/lib/data/mock";
+import { DIRECTORIO_STATS } from "@/lib/data/directorio";
+import { GALERIA } from "@/lib/data/galeria";
+import { BALIZAS_INICIALES, ZONAS_PELIGROSAS } from "@/lib/data/balizas";
 import { cn } from "@/lib/utils";
-import { useSettings } from "@/components/SettingsProvider";
+import { useSettings, type Locale } from "@/components/SettingsProvider";
 
 const COPY = {
   gl: {
-    badge: "Plataforma axéntica · Demo v1.0",
+    badge: "Plataforma axéntica · Demo v2.0",
     heroDesc: "A plataforma oficial de innovación para a ",
     heroDesc2: " e ",
     heroDesc3: ". Cinco módulos estratéxicos, un axente intelixente. Todo en galego, español e inglés.",
@@ -27,7 +31,15 @@ const COPY = {
     seeDashboard: "Ver panel unificado",
     agentKicker: "Axente axéntico",
     agentTitle: "Un cerebro, cinco especialistas. ",
-    agentDesc: "O orquestrador detecta a túa intención e conéctate co subaxente axeitado: rendemento, xestión de club, seguridade, inventario ou turismo. Responde en galego, español ou inglés. Motor LLM con fallback gratuíto (Groq → Gemini → OpenRouter → Grok).",
+    agentDesc: "O orquestrador detecta a túa intención e conéctate co subaxente axeitado: rendemento, xestión de club, seguridade, inventario ou turismo. Responde en galego, español ou inglés. Motor LLM con fallback gratuíto (Groq → OpenRouter → Gemini → Grok).",
+    v2Kicker: "Novidades V2.0",
+    v2Title: "Coñece, descubre e protexe o piragüismo",
+    v2Desc: "Tres novas capacidades intégrase cos cinco módulos e co agente PIRAGU AI para levar a plataforma ao seguinte nivel.",
+    v2Cards: [
+      { tag: "Directorio", title: "Organismos, clubs e escolas", desc: "Fichas de Galicia, España e internacional con busca, filtros, web e contacto.", cta: "Explorar directorio" },
+      { tag: "Galería", title: "Galería visual do piragüismo", desc: "Ilustracións das rías, embalses, ríos, clubs e competicións con visor accesible.", cta: "Abrir galería" },
+      { tag: "Balizas GPS", title: "Seguimento e zonas perigosas", desc: "Cada piragua en adestramento ou ocio, con avisos de proximidade a zonas de risco.", cta: "Ver balizas" },
+    ],
     agentAlways: "Sempre dispoñible na esquina ↘",
     agentAsk: "Pulsa o botón flotante para falar co axente agora mesmo.",
     profiles: [
@@ -45,7 +57,7 @@ const COPY = {
     ],
   },
   es: {
-    badge: "Plataforma agéntica · Demo v1.0",
+    badge: "Plataforma agéntica · Demo v2.0",
     heroDesc: "La plataforma oficial de innovación para la ",
     heroDesc2: " y ",
     heroDesc3: ". Cinco módulos estratégicos, un agente inteligente. Todo en gallego, español e inglés.",
@@ -63,7 +75,15 @@ const COPY = {
     seeDashboard: "Ver panel unificado",
     agentKicker: "Agente agéntico",
     agentTitle: "Un cerebro, cinco especialistas. ",
-    agentDesc: "El orquestador detecta tu intención y te conecta con el subagente adecuado: rendimiento, gestión de club, seguridad, inventario o turismo. Responde en gallego, español o inglés. Motor LLM con fallback gratuito (Groq → Gemini → OpenRouter → Grok).",
+    agentDesc: "El orquestador detecta tu intención y te conecta con el subagente adecuado: rendimiento, gestión de club, seguridad, inventario o turismo. Responde en gallego, español o inglés. Motor LLM con fallback gratuito (Groq → OpenRouter → Gemini → Grok).",
+    v2Kicker: "Novedades V2.0",
+    v2Title: "Conoce, descubre y protege el piragüismo",
+    v2Desc: "Tres nuevas capacidades se integran con los cinco módulos y con el agente PIRAGU AI para llevar la plataforma al siguiente nivel.",
+    v2Cards: [
+      { tag: "Directorio", title: "Organismos, clubes y escuelas", desc: "Fichas de Galicia, España e internacional con búsqueda, filtros, web y contacto.", cta: "Explorar directorio" },
+      { tag: "Galería", title: "Galería visual del piragüismo", desc: "Ilustraciones de las rías, embalses, ríos, clubes y competiciones con visor accesible.", cta: "Abrir galería" },
+      { tag: "Balizas GPS", title: "Seguimiento y zonas peligrosas", desc: "Cada piragua en entrenamiento u ocio, con avisos de proximidad a zonas de riesgo.", cta: "Ver balizas" },
+    ],
     agentAlways: "Siempre disponible en la esquina ↘",
     agentAsk: "Pulsa el botón flotante para hablar con el agente ahora mismo.",
     profiles: [
@@ -81,7 +101,7 @@ const COPY = {
     ],
   },
   en: {
-    badge: "Agentic platform · Demo v1.0",
+    badge: "Agentic platform · Demo v2.0",
     heroDesc: "The official innovation platform for the ",
     heroDesc2: " and ",
     heroDesc3: ". Five strategic modules, one intelligent agent. Available in Galician, Spanish and English.",
@@ -99,7 +119,15 @@ const COPY = {
     seeDashboard: "View unified dashboard",
     agentKicker: "Agentic assistant",
     agentTitle: "One brain, five specialists. ",
-    agentDesc: "The orchestrator detects your intent and connects you to the right sub-agent: performance, club ops, safety, inventory or tourism. Responds in Galician, Spanish or English. LLM engine with free fallback (Groq → Gemini → OpenRouter → Grok).",
+    agentDesc: "The orchestrator detects your intent and connects you to the right sub-agent: performance, club ops, safety, inventory or tourism. Responds in Galician, Spanish or English. LLM engine with free fallback (Groq → OpenRouter → Gemini → Grok).",
+    v2Kicker: "What's new in V2.0",
+    v2Title: "Discover and protect the paddling world",
+    v2Desc: "Three new capabilities join the five modules and the PIRAGU AI agent to take the platform to the next level.",
+    v2Cards: [
+      { tag: "Directory", title: "Organisations, clubs and schools", desc: "Profiles from Galicia, Spain and worldwide with search, filters, website and contact details.", cta: "Explore directory" },
+      { tag: "Gallery", title: "Canoeing visual gallery", desc: "Illustrations of estuaries, reservoirs, rivers, clubs and competitions with an accessible viewer.", cta: "Open gallery" },
+      { tag: "GPS beacons", title: "Tracking and hazard zones", desc: "Every training or leisure boat, with proximity alerts for dangerous areas.", cta: "View beacons" },
+    ],
     agentAlways: "Always available in the corner ↘",
     agentAsk: "Press the floating button to talk to the agent right now.",
     profiles: [
@@ -135,12 +163,61 @@ const profileMeta = [
 
 type ProfileId = (typeof profileMeta)[number]["id"];
 
+const V2_META: Record<Locale, { directory: (total: number, galicia: number) => string; gallery: (total: number) => string; beacons: (beacons: number, zones: number) => string }> = {
+  gl: {
+    directory: (total, galicia) => `${total} entidades · ${galicia} en Galicia`,
+    gallery: (total) => `${total} ilustracións · 6 categorías`,
+    beacons: (beacons, zones) => `${beacons} balizas · ${zones} zonas perigosas`,
+  },
+  es: {
+    directory: (total, galicia) => `${total} entidades · ${galicia} en Galicia`,
+    gallery: (total) => `${total} ilustraciones · 6 categorías`,
+    beacons: (beacons, zones) => `${beacons} balizas · ${zones} zonas peligrosas`,
+  },
+  en: {
+    directory: (total, galicia) => `${total} entities · ${galicia} in Galicia`,
+    gallery: (total) => `${total} illustrations · 6 categories`,
+    beacons: (beacons, zones) => `${beacons} beacons · ${zones} hazard zones`,
+  },
+};
+
 export default function HomePage() {
   const { settings } = useSettings();
   const t = COPY[settings.locale];
   const [profile, setProfile] = useState<ProfileId>("deportista");
   const selectedProfileMeta = profileMeta.find((p) => p.id === profile)!;
   const selectedProfile = t.profiles.find((p) => p.id === profile)!;
+
+  const v2Meta = V2_META[settings.locale];
+  const v2Cards = [
+    {
+      href: "/directorio",
+      icon: BookOpen,
+      image: "/galeria/rias-baixas.svg",
+      imageAlt: settings.locale === "en" ? "Ría de Arousa illustration" : settings.locale === "gl" ? "Ilustración da Ría de Arousa" : "Ilustración de la Ría de Arousa",
+      meta: v2Meta.directory(DIRECTORIO_STATS.total, DIRECTORIO_STATS.galicia),
+      accent: "text-cyan-electric",
+      ...t.v2Cards[0],
+    },
+    {
+      href: "/galeria",
+      icon: Images,
+      image: "/galeria/regata.svg",
+      imageAlt: settings.locale === "en" ? "Sprint regatta illustration" : settings.locale === "gl" ? "Ilustración dunha regata de velocidade" : "Ilustración de una regata de velocidad",
+      meta: v2Meta.gallery(GALERIA.length),
+      accent: "text-rose-300",
+      ...t.v2Cards[1],
+    },
+    {
+      href: "/balizas",
+      icon: Radio,
+      image: "/galeria/balizas-gps.svg",
+      imageAlt: settings.locale === "en" ? "GPS beacons map illustration" : settings.locale === "gl" ? "Ilustración do mapa de balizas GPS" : "Ilustración del mapa de balizas GPS",
+      meta: v2Meta.beacons(BALIZAS_INICIALES.length, ZONAS_PELIGROSAS.length),
+      accent: "text-emerald-300",
+      ...t.v2Cards[2],
+    },
+  ];
 
   return (
     <div className="bg-ocean-900">
@@ -253,13 +330,66 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="border-t border-white/10 bg-ocean-950/30">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+          <div className="mb-8 max-w-2xl">
+            <p className="mb-2 text-xs uppercase tracking-[0.2em] text-cyan-electric">{t.v2Kicker}</p>
+            <h2 className="text-3xl font-bold text-white sm:text-4xl">{t.v2Title}</h2>
+            <p className="mt-3 text-white/60">{t.v2Desc}</p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {v2Cards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <Link
+                  key={card.href}
+                  href={card.href}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-ocean-800/40 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-electric/40 hover:bg-ocean-800/70"
+                >
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <Image
+                      src={card.image}
+                      alt={card.imageAlt}
+                      width={1200}
+                      height={800}
+                      unoptimized
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#04101f]/70 via-transparent to-transparent" />
+                    <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-[#04101f]/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-100 backdrop-blur-sm">
+                      {card.tag}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className={cn("inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10", card.accent)}>
+                        <Icon size={19} />
+                      </span>
+                      <ArrowRight size={17} className="text-white/25 transition-all group-hover:translate-x-1 group-hover:text-cyan-electric" />
+                    </div>
+                    <h3 className="text-lg font-semibold leading-snug text-white">{card.title}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-white/60">{card.desc}</p>
+                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                      <span className="text-[11px] text-white/45">{card.meta}</span>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-electric">
+                        {card.cta} <ChevronRight size={13} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-white/10 bg-ocean-950/40">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 flex flex-col lg:flex-row items-center gap-8">
           <div className="flex-1">
             <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">{t.agentKicker}</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-white">{t.agentTitle}<span className="text-cyan-electric">PIRAGU AI.</span></h2>
             <p className="mt-3 text-white/65 max-w-2xl leading-relaxed">{t.agentDesc}</p>
-            <div className="mt-5 flex flex-wrap gap-2">{["🛶 Orquestador", "📈 Biomecánica", "🏛️ Club Ops", "🛟 Safety Guardian", "🔧 Fleet Manager", "🧭 Tourism"].map((tag) => (<span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">{tag}</span>))}</div>
+            <div className="mt-5 flex flex-wrap gap-2">{["🛶 Orquestador", "📈 Biomecánica", "🏛️ Club Ops", "🛟 Safety Guardian", "🔧 Fleet Manager", "🧭 Tourism", "📡 Balizas GPS", "🗺️ Directorio", "🖼️ Galería"].map((tag) => (<span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">{tag}</span>))}</div>
           </div>
           <div className="shrink-0 text-center lg:text-right">
             <div className="inline-flex flex-col items-center gap-3 rounded-2xl border border-cyan-electric/20 bg-cyan-electric/5 p-6">

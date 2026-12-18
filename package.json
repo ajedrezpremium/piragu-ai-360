@@ -1,13 +1,15 @@
 {
   "name": "piragu-ai-360",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "PIRAGU AI 360 - Plataforma agéntica para Fegapiraguismo / BFSport. Demo v1.0 gratuita.",
+  "description": "PIRAGU AI 360 - Plataforma agéntica para Fegapiraguismo / BFSport. Demo v2.0 con directorio, galería, balizas GPS e zonas peligrosas.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "battery": "node scripts/battery-50.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",

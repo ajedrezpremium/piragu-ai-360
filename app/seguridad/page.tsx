@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   Shield,
   AlertTriangle,
@@ -21,8 +22,8 @@ import { embarcacionesEnAgua as initialEmbarcaciones, riosEstado, type Embarcaci
 import { useSettings } from "@/components/SettingsProvider";
 
 const COPY = {
-  gl: { kicker:"Módulo 3 · Desafío BFSport", title:"Seguridade e control na auga", desc:"Control de saídas en tempo real, alertas meteorolóxicas e protocolo de emerxencia. A seguridade é a prioridade absoluta.", checkin:"Check-in / Check-out", sos:"Protocolo SOS", registerCheckin:"Rexistrar check-in", confirmCheckin:"Confirmar check-in", boatsInWater:"Embarcacións na auga", delays:"Atrasos detectados", weatherAlerts:"Alertas meteorolóxicas", activateSos:"Activar simulación SOS", deactivate:"Desactivar simulación", athlete:"{copy.athlete}", boat:"Embarcación (ID/nome)", type:"Tipo", zone:"Zona", eta:"{copy.eta}", fullName:"Nome completo", live:"EN VIVO", liveLog:"Rexistro en vivo de saídas activas", athleteCol:"Deportista", boatCol:"Embarcación", departure:"Saída", returnEta:"Regreso est.", status:"Estado", action:"Acción", closed:"Pechado", simCoords:"{copy.simCoords}" },
-  es: { kicker:"Módulo 3 · Desafío BFSport", title:"Seguridad y control en el agua", desc:"Control de salidas en tiempo real, alertas meteorológicas y protocolo de emergencia. La seguridad es la prioridad absoluta.", checkin:"Check-in / Check-out", sos:"Protocolo SOS", registerCheckin:"Registrar check-in", confirmCheckin:"Confirmar check-in", boatsInWater:"Embarcaciones en agua", delays:"Retrasos detectados", weatherAlerts:"Alertas meteorológicas", activateSos:"Activar simulación SOS", deactivate:"Desactivar simulación", athlete:"{copy.athlete}", boat:"{copy.boat}", type:"Tipo", zone:"Zona", eta:"{copy.eta}", fullName:"{copy.fullName}", live:"EN VIVO", liveLog:"{copy.liveLog}", athleteCol:"Deportista", boatCol:"Embarcación", departure:"Salida", returnEta:"Regreso est.", status:"Estado", action:"Acción", closed:"Cerrado", simCoords:"{copy.simCoords}" },
+  gl: { kicker:"Módulo 3 · Desafío BFSport", title:"Seguridade e control na auga", desc:"Control de saídas en tempo real, alertas meteorolóxicas e protocolo de emerxencia. A seguridade é a prioridade absoluta.", checkin:"Check-in / Check-out", sos:"Protocolo SOS", registerCheckin:"Rexistrar check-in", confirmCheckin:"Confirmar check-in", boatsInWater:"Embarcacións na auga", delays:"Atrasos detectados", weatherAlerts:"Alertas meteorolóxicas", activateSos:"Activar simulación SOS", deactivate:"Desactivar simulación", athlete:"Deportista / tripulación", boat:"Embarcación (ID/nome)", type:"Tipo", zone:"Zona", eta:"Hora de regreso estimada", fullName:"Nome completo", live:"EN VIVO", liveLog:"Rexistro en vivo de saídas activas", athleteCol:"Deportista", boatCol:"Embarcación", departure:"Saída", returnEta:"Regreso est.", status:"Estado", action:"Acción", closed:"Pechado", simCoords:"Coordenadas simuladas:" },
+  es: { kicker:"Módulo 3 · Desafío BFSport", title:"Seguridad y control en el agua", desc:"Control de salidas en tiempo real, alertas meteorológicas y protocolo de emergencia. La seguridad es la prioridad absoluta.", checkin:"Check-in / Check-out", sos:"Protocolo SOS", registerCheckin:"Registrar check-in", confirmCheckin:"Confirmar check-in", boatsInWater:"Embarcaciones en agua", delays:"Retrasos detectados", weatherAlerts:"Alertas meteorológicas", activateSos:"Activar simulación SOS", deactivate:"Desactivar simulación", athlete:"Deportista / tripulación", boat:"Embarcación (ID/nombre)", type:"Tipo", zone:"Zona", eta:"Hora de regreso estimada", fullName:"Nombre completo", live:"EN VIVO", liveLog:"Registro en vivo de salidas activas", athleteCol:"Deportista", boatCol:"Embarcación", departure:"Salida", returnEta:"Regreso est.", status:"Estado", action:"Acción", closed:"Cerrado", simCoords:"Coordenadas simuladas:" },
   en: { kicker:"Module 3 · BFSport Challenge", title:"Water safety and control", desc:"Real-time outing control, weather alerts and emergency protocol. Safety is the absolute priority.", checkin:"Check-in / Check-out", sos:"SOS protocol", registerCheckin:"Register check-in", confirmCheckin:"Confirm check-in", boatsInWater:"Boats on water", delays:"Delays detected", weatherAlerts:"Weather alerts", activateSos:"Activate SOS simulation", deactivate:"Deactivate simulation", athlete:"Athlete / crew", boat:"Boat (ID/name)", type:"Type", zone:"Zone", eta:"Estimated return time", fullName:"Full name", live:"LIVE", liveLog:"Live log of active outings", athleteCol:"Athlete", boatCol:"Boat", departure:"Departure", returnEta:"Est. return", status:"Status", action:"Action", closed:"Closed", simCoords:"Simulated coordinates:" },
 } as const;
 
@@ -101,6 +102,13 @@ export default function SeguridadPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link
+            href="/balizas"
+            className="inline-flex items-center gap-2 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-4 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-400/20"
+          >
+            <MapPin size={16} />
+            {settings.locale === "gl" ? "Balizas GPS e zonas perigosas" : settings.locale === "en" ? "GPS beacons & hazard zones" : "Balizas GPS y zonas peligrosas"}
+          </Link>
           <button
             onClick={() => setShowCheckin((v) => !v)}
             className="inline-flex items-center gap-2 rounded-lg bg-cyan-electric px-4 py-2.5 text-sm font-semibold text-ocean-950 hover:bg-cyan-glow transition"
@@ -263,7 +271,7 @@ export default function SeguridadPage() {
               <AlertTriangle size={18} className="text-amber-300" />
               <h2 className="font-semibold text-white">{copy.weatherAlerts}</h2>
             </div>
-            <p className="text-xs text-white/45 mb-4">Mock MeteoGalicia · Demo v1.0</p>
+            <p className="text-xs text-white/45 mb-4">Mock MeteoGalicia · Demo v2.0</p>
             <div className="space-y-3">
               {riosEstado.map((r) => (
                 <div key={r.nombre} className={cn(

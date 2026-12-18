@@ -11,8 +11,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   title: "PIRAGU AI 360 | Fegapiraguismo · BFSport",
   description:
-    "Plataforma agéntica oficial de innovación para a Federación Galega de Piragüismo e Business Factory Sport. Demo v1.0.",
-  keywords: ["piragüismo", "Galicia", "Fegapiraguismo", "BFSport", "IA", "agente", "kayak"],
+    "Plataforma agéntica de innovación para a Federación Galega de Piragüismo e Business Factory Sport. Demo v2.0: directorio, galería, balizas GPS e zonas perigosas.",
+  keywords: ["piragüismo", "Galicia", "Fegapiraguismo", "BFSport", "IA", "agente", "kayak", "directorio", "galería", "balizas GPS", "zonas perigosas"],
   icons: { icon: "/favicon.svg" },
 };
 

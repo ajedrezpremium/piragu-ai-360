@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#05162e"/><stop offset="0.55" stop-color="#0a2b4e"/><stop offset="1" stop-color="#0b3b63"/>
+  </linearGradient><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#00d4ff" stop-opacity="0.85"/><stop offset="1" stop-color="#00d4ff" stop-opacity="0"/></radialGradient><radialGradient id="o" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff7a3d" stop-opacity="0.85"/><stop offset="1" stop-color="#ff7a3d" stop-opacity="0"/></radialGradient></defs>
+
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <!-- grid -->
+  <g stroke="#4fd8ff" stroke-width="1.2" opacity="0.14">
+    <line x1="0" y1="0" x2="0" y2="800"/><line x1="100" y1="0" x2="100" y2="800"/><line x1="200" y1="0" x2="200" y2="800"/><line x1="300" y1="0" x2="300" y2="800"/><line x1="400" y1="0" x2="400" y2="800"/><line x1="500" y1="0" x2="500" y2="800"/><line x1="600" y1="0" x2="600" y2="800"/><line x1="700" y1="0" x2="700" y2="800"/><line x1="800" y1="0" x2="800" y2="800"/><line x1="900" y1="0" x2="900" y2="800"/><line x1="1000" y1="0" x2="1000" y2="800"/><line x1="1100" y1="0" x2="1100" y2="800"/><line x1="1200" y1="0" x2="1200" y2="800"/>
+    <line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="100" x2="1200" y2="100"/><line x1="0" y1="200" x2="1200" y2="200"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="400" x2="1200" y2="400"/><line x1="0" y1="500" x2="1200" y2="500"/><line x1="0" y1="600" x2="1200" y2="600"/><line x1="0" y1="700" x2="1200" y2="700"/><line x1="0" y1="800" x2="1200" y2="800"/>
+  </g>
+  <circle cx="600" cy="400" r="330" fill="url(#g)" opacity="0.35"/>
+  <!-- stylised galicia landmass -->
+  <path d="M250 140 L340 100 L460 70 L600 88 L720 66 L860 110 L940 180 L980 290 L930 400 L890 520 L790 620 L650 700 L500 700 L360 650 L250 560 L200 450 L140 380 L160 300 L120 230 L200 190 Z" fill="#123a5c" stroke="#4fd8ff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M250 180 L360 150 L480 130 L620 140 L760 130 L870 190 L900 300 L850 420 L800 520 L700 600 L560 640 L430 600 L320 530 L260 430 L230 340 L210 260 Z" fill="#0e2b49" opacity="0.85"/>
+  <!-- hex / tech dots -->
+  <g fill="#53e0ff" opacity="0.5"><circle cx="260" cy="170" r="4"/><circle cx="357" cy="301" r="2.2"/><circle cx="454" cy="432" r="2.2"/><circle cx="551" cy="563" r="2.2"/><circle cx="648" cy="274" r="4"/><circle cx="745" cy="405" r="2.2"/><circle cx="842" cy="536" r="2.2"/><circle cx="339" cy="247" r="2.2"/><circle cx="436" cy="378" r="4"/><circle cx="533" cy="509" r="2.2"/><circle cx="630" cy="220" r="2.2"/><circle cx="727" cy="351" r="2.2"/><circle cx="824" cy="482" r="4"/><circle cx="321" cy="193" r="2.2"/><circle cx="418" cy="324" r="2.2"/><circle cx="515" cy="455" r="2.2"/><circle cx="612" cy="586" r="4"/><circle cx="709" cy="297" r="2.2"/><circle cx="806" cy="428" r="2.2"/><circle cx="303" cy="559" r="2.2"/><circle cx="400" cy="270" r="4"/><circle cx="497" cy="401" r="2.2"/></g>
+  <!-- hazard zones -->
+  <g fill="#ff7a3d" opacity="0.18" stroke="#ff9d6b" stroke-width="3" stroke-dasharray="10 8">
+    <ellipse cx="260" cy="170" rx="105" ry="70"/><ellipse cx="480" cy="420" rx="88" ry="58"/><ellipse cx="620" cy="255" rx="72" ry="48"/>
+  </g>
+  <!-- routes -->
+  <path d="M300 560 C380 480 470 520 560 450 C650 380 700 320 800 260" fill="none" stroke="#53e0ff" stroke-width="5" stroke-dasharray="12 14" stroke-linecap="round" opacity="0.85"/>
+  <path d="M430 260 C500 330 540 410 560 520 C570 580 660 600 740 590" fill="none" stroke="#ffd166" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round" opacity="0.9"/>
+  <!-- beacons -->
+  <g transform="translate(300 560)">
+      <circle r="46" fill="none" stroke="#53e0ff" stroke-width="2" opacity="0.35"/>
+      <circle r="30" fill="none" stroke="#53e0ff" stroke-width="2" opacity="0.55"/>
+      <circle r="11" fill="#53e0ff"/><circle r="4" fill="#04162b"/>
+    </g><g transform="translate(560 450)">
+      <circle r="56" fill="none" stroke="#53e0ff" stroke-width="2" opacity="0.35"/>
+      <circle r="38" fill="none" stroke="#53e0ff" stroke-width="2" opacity="0.55"/>
+      <circle r="11" fill="#53e0ff"/><circle r="4" fill="#04162b"/>
+    </g><g transform="translate(800 260)">
+      <circle r="66" fill="none" stroke="#ff7a3d" stroke-width="2" opacity="0.35"/>
+      <circle r="30" fill="none" stroke="#ff7a3d" stroke-width="2" opacity="0.55"/>
+      <circle r="11" fill="#ff7a3d"/><circle r="4" fill="#04162b"/>
+    </g><g transform="translate(430 260)">
+      <circle r="46" fill="none" stroke="#53e0ff" stroke-width="2" opacity="0.35"/>
+      <circle r="38" fill="none" stroke="#53e0ff" stroke-width="2" opacity="0.55"/>
+      <circle r="11" fill="#53e0ff"/><circle r="4" fill="#04162b"/>
+    </g><g transform="translate(740 590)">
+      <circle r="56" fill="none" stroke="#ffd166" stroke-width="2" opacity="0.35"/>
+      <circle r="30" fill="none" stroke="#ffd166" stroke-width="2" opacity="0.55"/>
+      <circle r="11" fill="#ffd166"/><circle r="4" fill="#04162b"/>
+    </g><g transform="translate(640 610)">
+      <circle r="66" fill="none" stroke="#53e0ff" stroke-width="2" opacity="0.35"/>
+      <circle r="38" fill="none" stroke="#53e0ff" stroke-width="2" opacity="0.55"/>
+      <circle r="11" fill="#53e0ff"/><circle r="4" fill="#04162b"/>
+    </g>
+  <!-- kayak signal -->
+  <g transform="translate(600 370) rotate(24)">
+    <ellipse cx="0" cy="0" rx="72" ry="14" fill="#e8f9ff"/>
+    <path d="M-78 0 C-36 16 36 16 78 0 C36 8 -36 8 -78 0 Z" fill="#e8f9ff"/>
+    <circle cx="-2" cy="-4" r="9" fill="#0c2b4a"/>
+    <path d="M-8 -4 C-12 -24 -6 -36 4 -46 C11 -34 12 -18 10 -4 Z" fill="#0c2b4a"/>
+    <circle cx="6" cy="-54" r="8" fill="#0c2b4a"/>
+  </g>
+  <!-- radar sweep rings -->
+  <g transform="translate(1050 650)" fill="none" stroke="#53e0ff" opacity="0.55">
+    <circle r="90" stroke-width="2"/><circle r="60" stroke-width="2"/><circle r="30" stroke-width="2"/>
+    <path d="M0 0 L64 -64" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- decorative signal bars -->
+  <g transform="translate(70 670)" fill="#53e0ff" opacity="0.85">
+    <rect x="0" y="36" width="12" height="24" rx="3"/><rect x="22" y="22" width="12" height="38" rx="3"/><rect x="44" y="8" width="12" height="52" rx="3"/><rect x="66" y="-8" width="12" height="68" rx="3" opacity="0.4"/>
+  </g>
+</svg>

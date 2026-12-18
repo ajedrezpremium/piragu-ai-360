@@ -18,9 +18,13 @@ import {
   Users,
   ArrowUpRight,
   TrendingUp,
+  BookOpen,
+  Images,
+  MapPin,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { kpis, embarcacionesEnAgua, riosEstado, inventarioMaterial } from "@/lib/data/mock";
+import { BALIZAS_INICIALES, ZONAS_PELIGROSAS } from "@/lib/data/balizas";
 import { useSettings } from "@/components/SettingsProvider";
 
 const COPY = {
@@ -34,8 +38,11 @@ const navItems = [
   { href: "/rendimiento", label: "Rendimiento", icon: Activity },
   { href: "/clubes", label: "Clubes", icon: Landmark },
   { href: "/seguridad", label: "Seguridad", icon: Shield },
+  { href: "/balizas", label: "Balizas GPS", icon: MapPin },
   { href: "/inventario", label: "Inventario", icon: Wrench },
   { href: "/turismo", label: "Turismo", icon: Compass },
+  { href: "/directorio", label: "Directorio", icon: BookOpen },
+  { href: "/galeria", label: "Galería", icon: Images },
 ];
 
 export default function DashboardPage() {
@@ -45,6 +52,7 @@ export default function DashboardPage() {
 
   const alertas = riosEstado.filter((r) => r.estado !== "óptimo");
   const materialOperativo = inventarioMaterial.filter((m) => m.estado === "Operativo" || m.estado === "En uso").length;
+  const balizasActivas = BALIZAS_INICIALES.filter((b) => b.estado !== "sin_senal").length;
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-6">
@@ -113,7 +121,7 @@ export default function DashboardPage() {
           </div>
 
           {/* KPIs */}
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5 mb-6">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6 mb-6">
             <KpiCard
               label="Embarcaciones en agua"
               value={kpis.embarcacionesEnAgua}
@@ -123,7 +131,15 @@ export default function DashboardPage() {
               note="1 con retraso leve"
             />
             <KpiCard
-              label="{copy.weather}"
+              label="Balizas GPS activas"
+              value={`${balizasActivas}/${BALIZAS_INICIALES.length}`}
+              icon={<MapPin size={18} />}
+              tone="blue"
+              href="/balizas"
+              note={`${ZONAS_PELIGROSAS.length} zonas peligrosas`}
+            />
+            <KpiCard
+              label={copy.weather}
               value={kpis.alertasMeteorologicas}
               icon={<AlertTriangle size={18} />}
               tone="amber"
@@ -234,6 +250,9 @@ export default function DashboardPage() {
                     { href: "/clubes", label: "Gestionar licencias", icon: Landmark },
                     { href: "/seguridad", label: "Registrar salida", icon: Shield },
                     { href: "/turismo", label: "Reservar ruta", icon: Compass },
+                    { href: "/balizas", label: "Ver balizas GPS", icon: MapPin },
+                    { href: "/directorio", label: "Explorar directorio", icon: BookOpen },
+                    { href: "/galeria", label: "Abrir galería", icon: Images },
                   ].map((a) => {
                     const Icon = a.icon;
                     return (

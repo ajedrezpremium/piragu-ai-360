@@ -1,5 +1,7 @@
 -- PIRAGU AI 360 - Esquema base (Supabase / PostgreSQL)
--- Demo v1.0 - Fegapiraguismo / BFSport
+-- Demo v2.0 - Fegapiraguismo / BFSport
+-- Incluye módulos V1 (rendimiento, clubes, seguridad, inventario, turismo)
+-- y V2.0 (directorio, galería, balizas GPS + zonas peligrosas).
 
 create extension if not exists "uuid-ossp";
 
@@ -150,5 +152,166 @@ create policy "public read clubs" on public.clubs for select using (true);
 create policy "public read routes" on public.tour_routes for select using (true);
 create policy "public insert bookings" on public.tour_bookings for insert with check (true);
 
+-- ============================================================================
+-- V2.0 · Directorio de entidades, galería y balizas GPS con zonas peligrosas
+-- ============================================================================
+
+-- Directorio de organismos, federaciones, clubes, escuelas e instituciones
+create table if not exists public.directory_entities (
+  id text primary key,
+  name text not null,
+  type text check (type in ('Federación','Organismo','Club','Escuela','Institución')) not null,
+  scope text check (scope in ('Galicia','España','Internacional')) not null,
+  city text not null,
+  province text,
+  country text not null default 'España',
+  description_gl text,
+  description_es text,
+  description_en text,
+  website text,
+  email text,
+  phone text,
+  verified boolean not null default false,
+  tags text[] not null default '{}',
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+create index if not exists directory_entities_scope_idx on public.directory_entities(scope);
+create index if not exists directory_entities_type_idx on public.directory_entities(type);
+create index if not exists directory_entities_tags_idx on public.directory_entities using gin(tags);
+
+-- Sugerencias de alta/corrección de entidades desde la web
+create table if not exists public.directory_suggestions (
+  id uuid primary key default uuid_generate_v4(),
+  entity_name text not null,
+  entity_type text,
+  scope text,
+  city text,
+  website text,
+  contact_email text,
+  message text,
+  status text check (status in ('nueva','revisada','aceptada','rechazada')) default 'nueva',
+  created_at timestamptz default now()
+);
+
+-- Galería visual (metadatos; las ilustraciones SVG viven en /public/galeria)
+create table if not exists public.gallery_items (
+  id text primary key,
+  src text not null,
+  category text check (category in ('sprint','mar','naturaleza','slalom','clubes','eventos')) not null,
+  title_gl text not null,
+  title_es text not null,
+  title_en text not null,
+  description_gl text,
+  description_es text,
+  description_en text,
+  alt_gl text,
+  alt_es text,
+  alt_en text,
+  location text,
+  sort_order int not null default 0,
+  active boolean not null default true,
+  created_at timestamptz default now()
+);
+
+-- Zonas peligrosas de referencia (viento, oleaje, corriente, rocas, reserva, tráfico)
+create table if not exists public.hazard_zones (
+  id text primary key,
+  name_gl text not null,
+  name_es text not null,
+  name_en text not null,
+  kind text check (kind in ('viento','oleaje','corriente','rocas','reserva','trafico')) not null,
+  level text check (level in ('alto','medio')) not null,
+  center_lat double precision not null,
+  center_lon double precision not null,
+  radius_km numeric not null check (radius_km > 0),
+  recommendation_gl text,
+  recommendation_es text,
+  recommendation_en text,
+  active boolean not null default true,
+  updated_at timestamptz default now()
+);
+
+-- Balizas GPS embarcadas (una por piragua / dispositivo)
+create table if not exists public.gps_beacons (
+  id text primary key,
+  boat_name text not null,
+  athlete_name text not null,
+  club_id uuid references public.clubs(id) on delete set null,
+  club_name text,
+  boat_type text,
+  activity text check (activity in ('entrenamiento','ocio','competicion')) not null default 'ocio',
+  status text check (status in ('normal','atencion','sos','sin_senal')) not null default 'normal',
+  last_lat double precision,
+  last_lon double precision,
+  heading_deg numeric,
+  speed_knots numeric,
+  battery_pct int check (battery_pct between 0 and 100),
+  last_seen_at timestamptz,
+  zone_label text,
+  created_at timestamptz default now()
+);
+create index if not exists gps_beacons_activity_idx on public.gps_beacons(activity);
+create index if not exists gps_beacons_status_idx on public.gps_beacons(status);
+
+-- Histórico de posiciones (telemetría de las balizas)
+create table if not exists public.beacon_positions (
+  id bigserial primary key,
+  beacon_id text not null references public.gps_beacons(id) on delete cascade,
+  lat double precision not null,
+  lon double precision not null,
+  heading_deg numeric,
+  speed_knots numeric,
+  battery_pct int check (battery_pct between 0 and 100),
+  recorded_at timestamptz not null default now()
+);
+create index if not exists beacon_positions_beacon_time_idx on public.beacon_positions(beacon_id, recorded_at desc);
+
+-- Alertas de proximidad / intrusión en zonas peligrosas y eventos SOS
+create table if not exists public.beacon_alerts (
+  id uuid primary key default uuid_generate_v4(),
+  beacon_id text not null references public.gps_beacons(id) on delete cascade,
+  hazard_zone_id text references public.hazard_zones(id) on delete set null,
+  level text check (level in ('critico','atencion','vigilancia')) not null,
+  distance_km numeric,
+  inside boolean not null default false,
+  message text,
+  acknowledged_by uuid references auth.users(id) on delete set null,
+  acknowledged_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists beacon_alerts_beacon_time_idx on public.beacon_alerts(beacon_id, created_at desc);
+
+-- Columnas V2 en la auditoría del agente
+alter table public.agent_messages add column if not exists version text default '2.0.0';
+alter table public.agent_messages add column if not exists context_v2 text[] default '{}';
+alter table public.agent_messages add column if not exists latency_ms int;
+
+-- RLS de tablas V2.0
+alter table public.directory_entities enable row level security;
+alter table public.directory_suggestions enable row level security;
+alter table public.gallery_items enable row level security;
+alter table public.hazard_zones enable row level security;
+alter table public.gps_beacons enable row level security;
+alter table public.beacon_positions enable row level security;
+alter table public.beacon_alerts enable row level security;
+
+-- Políticas demo V2.0 (lectura pública de catálogos; inserción de sugerencias y telemetría)
+drop policy if exists "public read directory" on public.directory_entities;
+create policy "public read directory" on public.directory_entities for select using (true);
+drop policy if exists "public insert directory suggestions" on public.directory_suggestions;
+create policy "public insert directory suggestions" on public.directory_suggestions for insert with check (true);
+drop policy if exists "public read gallery" on public.gallery_items;
+create policy "public read gallery" on public.gallery_items for select using (true);
+drop policy if exists "public read hazard zones" on public.hazard_zones;
+create policy "public read hazard zones" on public.hazard_zones for select using (true);
+drop policy if exists "public read beacons" on public.gps_beacons;
+create policy "public read beacons" on public.gps_beacons for select using (true);
+drop policy if exists "public insert beacon positions" on public.beacon_positions;
+create policy "public insert beacon positions" on public.beacon_positions for insert with check (true);
+drop policy if exists "public read alerts" on public.beacon_alerts;
+create policy "public read alerts" on public.beacon_alerts for select using (true);
+
 -- Nota: para la demo no se fuerzan políticas estrictas en todas las tablas.
--- En producción, vincular filas a auth.uid() y roles de club/federación.
+-- En producción, vincular filas a auth.uid() y roles de club/federación,
+-- y restringir la lectura de posiciones/alertas a personal autorizado.

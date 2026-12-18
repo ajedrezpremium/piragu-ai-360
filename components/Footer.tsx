@@ -13,7 +13,7 @@ export function Footer() {
             </div>
             <p className="mt-3 text-sm text-white/60 leading-relaxed">
               Plataforma agéntica de innovación para a Federación Galega de Piragüismo
-              e o programa Business Factory Sport (BFSport). Demo v1.0.
+              e o programa Business Factory Sport (BFSport). Demo v2.0 con directorio, galería e balizas GPS.
             </p>
             <p className="mt-4 text-xs text-white/40">
               Galicia · Piragüismo · IA aplicada
@@ -28,6 +28,9 @@ export function Footer() {
               <li><Link href="/seguridad" className="hover:text-cyan-electric transition">Seguridad</Link></li>
               <li><Link href="/inventario" className="hover:text-cyan-electric transition">Inventario</Link></li>
               <li><Link href="/turismo" className="hover:text-cyan-electric transition">Turismo</Link></li>
+              <li><Link href="/balizas" className="hover:text-cyan-electric transition">Balizas GPS</Link></li>
+              <li><Link href="/directorio" className="hover:text-cyan-electric transition">Directorio</Link></li>
+              <li><Link href="/galeria" className="hover:text-cyan-electric transition">Galería</Link></li>
               <li><Link href="/contacto" className="hover:text-cyan-electric transition">Contacto</Link></li>
             </ul>
           </div>

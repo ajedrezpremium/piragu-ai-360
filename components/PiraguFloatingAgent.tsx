@@ -398,8 +398,8 @@ export function PiraguFloatingAgent() {
               </button>
             </form>
             <div className="mt-2 flex items-center justify-between px-1 text-[10px] text-white/30">
-              <span>Groq · Gemini · OpenRouter · Grok</span>
-              <span>{settings.locale.toUpperCase()} · v1.0</span>
+              <span>Groq · OpenRouter · Gemini · Grok</span>
+              <span>{settings.locale.toUpperCase()} · v2.0</span>
             </div>
           </div>
         </div>

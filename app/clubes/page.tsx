@@ -45,7 +45,7 @@ export default function ClubesPage() {
 Federación Galega de Piragüismo / Club (demo)
 Data: ${fecha}
 
-{copy.subject}: ${asunto}
+${copy.subject}: ${asunto}
 
 Estimados socios e deportistas:
 
@@ -60,14 +60,14 @@ Rógase confirmación de asistencia antes das 48 horas previas.
 
 Saúdos cordiais,
 A Directiva do Club
-(Documento xerado por PIRAGU AI 360 - Demo v1.0)`);
+(Documento xerado por PIRAGU AI 360 - Demo v2.0)`);
     } else {
       setGenerado(`ACTA DE REUNIÓN
 Club (demo) · Fegapiraguismo
 Data: ${fecha}
 Lugar: [sede do club / online]
 
-{copy.subject}: ${asunto}
+${copy.subject}: ${asunto}
 
 Asistentes:
 - [Nome e cargo]
@@ -87,7 +87,7 @@ Sen máis asuntos que tratar, levántase a sesión.
 
 A secretaría,
 [Nome]
-(Documento xerado por PIRAGU AI 360 - Demo v1.0)`);
+(Documento xerado por PIRAGU AI 360 - Demo v2.0)`);
     }
   }
 
@@ -156,7 +156,7 @@ A secretaría,
               </form>
             )}
             <div className="p-4 border-b border-white/10">
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="{copy.search}" className="w-full sm:max-w-sm rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50" />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={copy.search} className="w-full sm:max-w-sm rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50" />
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">

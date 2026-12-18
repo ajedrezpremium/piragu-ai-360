@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, Waves, Home, LayoutDashboard, Activity, Landmark, Shield, Package, Compass, Mail, Sun, Moon, Globe } from "lucide-react";
+import { Menu, X, Waves, Home, LayoutDashboard, Activity, Landmark, Shield, Package, Compass, Mail, Sun, Moon, Globe, BookOpen, Images, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSettings, type Locale } from "./SettingsProvider";
 
@@ -24,8 +24,11 @@ export function Navbar() {
     { href: "/rendimiento", label: t("performance"), icon: Activity },
     { href: "/clubes", label: t("clubs"), icon: Landmark },
     { href: "/seguridad", label: t("security"), icon: Shield },
+    { href: "/balizas", label: t("beacons"), icon: MapPin },
     { href: "/inventario", label: t("inventory"), icon: Package },
     { href: "/turismo", label: t("tourism"), icon: Compass },
+    { href: "/directorio", label: t("directory"), icon: BookOpen },
+    { href: "/galeria", label: t("gallery"), icon: Images },
     { href: "/contacto", label: settings.locale === "en" ? "Contact" : "Contacto", icon: Mail },
   ];
 
@@ -47,7 +50,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop icon nav */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Navegación principal">
           {links.map((l) => {
             const active = pathname === l.href;
             const Icon = l.icon;
@@ -58,7 +61,7 @@ export function Navbar() {
                 title={l.label}
                 aria-label={l.label}
                 className={cn(
-                  "group relative inline-flex h-10 w-10 items-center justify-center rounded-lg transition",
+                  "group relative inline-flex h-9 w-9 items-center justify-center rounded-lg transition",
                   active
                     ? "bg-cyan-electric/10 text-cyan-electric ring-1 ring-cyan-electric/20"
                     : "text-white/65 hover:text-white hover:bg-white/5"
@@ -102,7 +105,7 @@ export function Navbar() {
           </button>
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] text-emerald-300 ml-1">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            v1.0
+            v2.0
           </span>
         </div>
 

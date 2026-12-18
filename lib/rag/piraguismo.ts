@@ -93,6 +93,41 @@ export const PIRAGUISMO_KB: KBChunk[] = [
     content:
       "Zonas destacadas: Rías Baixas (Arousa, Pontevedra, Vigo) para rutas de iniciación y paisaje; Ribeira Sacra (Miño/Sil) para rutas de naturaleza y cañones; Costa da Morte para palistas expertos por exposición al Atlántico; Illas Atlánticas (Cíes, Ons, Sálvora, Cortegada) con permisos/regulación y valor natural alto. Recomendaciones: elegir ruta por nivel, revisar marea/viento, llevar chaleco, agua, protección solar, móvil estanco, y contratar club/guía local cuando no se conoce la zona.",
   },
+  {
+    id: "gestion-club",
+    title: "Gestión, marketing y administración de clubes",
+    tags: [
+      "club", "clubes", "licencia", "cuota", "socios", "ingresos", "negocio", "patrocinio",
+      "marketing", "redes", "instagram", "tiktok", "comunicado", "acta", "junta", "subvencion",
+      "subvención", "fiscal", "contabilidad", "iva", "impuesto", "presupuesto", "seguro",
+      "rgpd", "datos", "proteccion", "protección", "menores", "escuela", "inscripcion",
+      "inscripción", "financiacion", "financiación", "flota", "precio", "tarifa", "temporada",
+      "kpi", "fidelizacion", "fidelización", "documentacion", "documentación", "checklist",
+    ],
+    content:
+      "Modelo de ingresos de un club o escuela: cuotas de socios y licencias, alquiler de material, cursos y escuela de iniciación, campus y campamentos, eventos y regatas, patrocinios, subvenciones públicas (Xunta, diputaciones, concellos), turismo náutico y merchandising. Patrocinios locales: prepara un dossier con propuesta, audiencia, visibilidad de marca, contrapartidas, retorno (ROI) e impacto en medios, y ofrece paquetes con datos. Marketing digital de una escuela: redes sociales (Instagram, TikTok, YouTube) con contenido en vídeo y reels de sesiones y testimonios, SEO local y ficha de Google, web con reserva online, newsletter y colaboraciones con empresas, colegios y medios. KPIs: altas de socios, licencias activas, retención y renovación, ocupación de plazas, reservas, conversión, ingresos por actividad, cancelaciones y asistencia. Financiar una flota: subvenciones y ayudas públicas, patrocinios, crowdfunding y donaciones, cuotas de socios, cesión o alquiler de material, leasing o préstamo y convenios con empresas. Precio orientativo: ruta guiada de kayak de 2 h en Galicia, 20-30 € por persona según grupo, material y guía; en temporada baja, packs para empresas, grupos escolares, puentes y fines de semana, descuentos, newsletter y contenido en redes. Fidelización tras el primer curso: seguimiento por email, comunidad y quedadas, newsletter, descuento de continuidad, siguiente nivel formativo y captación como socio. Actas de junta directiva: fecha y lugar, asistentes, orden del día, acuerdos, votaciones y firma de presidente y secretario. Comunicado de regata: fecha, hora, lugar, categorías, plazo de inscripción, dorsal y contacto. Crear un club: acta de constitución, estatutos, socios fundadores, registro en el Rexistro de Asociacións de la Xunta o concello y alta federativa; licencia federativa (absoluta, menor, técnico, turística) con seguro deportivo. Contabilidad y fiscalidad de un club sin ánimo de lucro: libros de cuentas, presupuesto, memoria económica, obligaciones fiscales (impuestos, IVA, retenciones, AEAT/Hacienda) y auditoría si procede. Subvenciones: revisar convocatoria y plazo, presentar memoria, presupuesto y justificación en la sede electrónica. Seguros: responsabilidad civil del organizador, seguro deportivo y accidentes, autorización de tutores y consentimiento para menores. RGPD: consentimiento y finalidad, minimización, conservación, derechos, medidas de seguridad y encargado de tratamiento.",
+  },
+  {
+    id: "directorio-v2",
+    title: "Directorio V2.0 de entidades de piragüismo",
+    tags: ["directorio", "directory", "entidades", "entidade", "clubes", "escuelas", "escolas", "federaciones", "organismos", "instituciones", "contacto", "galicia", "espana", "internacional"],
+    content:
+      "El directorio V2.0 (/directorio) reúne 40 entidades de piragüismo: 21 en Galicia, 9 en España y 10 internacionales; por tipo, 17 federaciones, 6 organismos, 10 clubes, 6 escuelas y 1 institución. De ellas, 16 están marcadas como verificadas (apuntan a canales oficiales de referencia) y 24 son fichas orientativas demo que conviene confirmar antes de cualquier trámite, reserva o contacto. Cada ficha incluye nombre, tipo, ámbito, ciudad, provincia y país, descripción localizada (GL/ES/EN), etiquetas, web, correo y teléfono cuando existe. El directorio permite buscar por nombre, ciudad, provincia o etiqueta, filtrar por ámbito (Galicia/España/Internacional), por tipo y por solo verificadas, y muestra estadísticas agregadas. Para añadir o corregir una entidad se invita a escribir desde la página de contacto. Referencias oficiales: FEGAPI (fegapi.es, kayak-canoa@fegapi.org, +34 986 84 21 06), RFEP, ICF, federaciones autonómicas y clubes locales.",
+  },
+  {
+    id: "balizas-gps-v2",
+    title: "Balizas GPS y zonas peligrosas V2.0",
+    tags: ["baliza", "balizas", "beacon", "gps", "geolocalizacion", "seguimiento", "tracking", "zonas peligrosas", "peligro", "riesgo", "sos", "emergencia", "bateria", "haversine"],
+    content:
+      "El módulo V2.0 de balizas GPS (/balizas) hace seguimiento geolocalizado de cada piragua según su actividad: entrenamiento, ocio o competición. Cada baliza registra embarcación, deportista o tripulación, club, zona, coordenadas, rumbo, velocidad en nudos, batería y última señal; su estado puede ser normal, atención, SOS o sin señal. La demo incluye 10 balizas (3 de entrenamiento, 6 de ocio, 1 de competición) con posiciones simuladas que se mueven cada 4 segundos, y 6 zonas peligrosas de referencia: Costa da Morte · Muxía (oleaje, nivel alto, radio 16 km), Touriñán · Costa da Morte sur (viento, alto, 11 km), Bateas y canales · Arousa (tráfico, medio, 9 km), Bocana de la Ría de Vigo · Cíes (corriente, medio, 10 km), Miño · zona de presa y cepos (corriente, medio, 8 km) y Fisterra · Cabo y rocas (rocas, medio, 7 km). La distancia entre baliza y zona se calcula con la fórmula de Haversine: si la distancia es menor o igual al radio, la baliza está dentro de la zona y se marca riesgo crítico (nivel alto o SOS) o atención; si está hasta un 35% más allá del radio, queda cerca y en vigilancia. Recomendaciones: dentro de una zona peligrosa, activar protocolo de seguridad, valorar salir de la zona, mantener chaleco, avisar a tierra y llamar al 112 o Salvamento Marítimo 900 202 202. El botón SOS de la demo es simulado. La geolocalización del navegador ('Mi posición') se procesa localmente y no se envía ni se guarda.",
+  },
+  {
+    id: "galeria-v2",
+    title: "Galería visual del piragüismo V2.0",
+    tags: ["galeria", "gallery", "imagenes", "ilustraciones", "fotos", "categorias", "sprint", "mar", "naturaleza", "slalom", "clubes", "eventos"],
+    content:
+      "La galería V2.0 (/galeria) reúne 12 ilustraciones vectoriales SVG locales y accesibles, sin dependencias externas, organizadas en 6 categorías: sprint, kayak de mar, naturaleza, slalom, clubes y escuelas, y eventos. Escenas: Sprint al amanecer (Encoro de Verducido), Rías Baixas en calma (Ría de Arousa), Costa da Morte (Muxía · Fisterra), Cañones del Sil (Ribeira Sacra), Slalom en aguas bravas (río Miño), Travesía a las Cíes, Entrenamiento de base (Verducido), Regata de velocidad, Descenso del Miño (Tui · A Guarda), Dragón boat (O Grove), Balizas GPS en el agua y Ribeira Sacra. El visor permite filtrar por categoría, ampliar cada imagen y navegar con flechas del teclado, Escape o botones, con textos alternativos localizados GL/ES/EN.",
+  },
 ];
 
 function normalize(s: string) {
@@ -124,9 +159,13 @@ export function retrievePiraguismoContext(query: string, maxChunks = 4): { chunk
     if (/k1|k2|k4|c1|c2|embarc|kayak|canoa/.test(q) && (chunk.id === "embarcaciones" || chunk.id === "tecnica-palada-kayak")) score += 4;
     if (/entren|serie|plan|fuerza|cadencia|tecnica|palada/.test(q) && (chunk.id === "entrenamiento" || chunk.id === "tecnica-palada-kayak")) score += 4;
     if (/fegapi|feder|licen|club/.test(q) && chunk.id === "fegapi") score += 6;
+    if (/marketing|patrocin|acta|fiscal|contabil|subvencion|socio|cuota|ingreso|negocio|rgpd|financi|presupuesto|comunicado|seguro|checklist|kpi|fideliz|precio|tarifa|temporada|menor/.test(q) && chunk.id === "gestion-club") score += 7;
     if (/ruta|turis|cies|ons|sil|mino/.test(q) && chunk.id === "turismo-galicia") score += 5;
     if (/material|repar|manten|tim[oó]n|chaleco/.test(q) && chunk.id === "material-mantenimiento") score += 5;
     if (/regla|regata|competi|maraton|sprint/.test(q) && chunk.id === "competicion-reglamento") score += 4;
+    if (/directori|entidad|entidade|club|escola|escuela|school|federaci|organismo/.test(q) && chunk.id === "directorio-v2") score += 6;
+    if (/baliza|beacon|gps|geolocal|seguimiento|seguimento|zona peligrosa|zonas perigosas|zona perigosa|zonas peligrosas|hazard|riesgo|risco|sos/.test(q) && chunk.id === "balizas-gps-v2") score += 7;
+    if (/galeria|galería|gallery|imagen|imaxe|ilustraci|foto/.test(q) && chunk.id === "galeria-v2") score += 7;
     return { chunk, score };
   })
     .filter((x) => x.score > 0)
