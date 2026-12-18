@@ -176,6 +176,8 @@ export function demoSafetySummary(): string {
     "**Zonas peligrosas registradas:**",
     ...ZONAS_PELIGROSAS.map((zona) => `- **${zona.nombre.es}** (${zona.tipo}, nivel ${zona.nivel}, radio ${zona.radioKm} km): ${zona.recomendacion.es}`),
     "",
+    "**Cálculo de riesgo:** la distancia en km entre cada baliza y el centro de cada zona se calcula con la fórmula de Haversine (latitud/lonitud, radio terrestre 6371 km). Si la distancia ≤ radio de la zona, la baliza está DENTRO (riesgo crítico con nivel alto o SOS; atención con nivel medio); si está hasta un 35% por encima del radio, queda CERCA y en vigilancia.",
+    "",
     "⚠️ Ante riesgo: no salir, mantener chaleco, avisar a tierra y contactar **112** o Salvamento Marítimo **900 202 202**. Mapa, filtros, geolocalización y avisos en **/balizas**.",
   ].join("\n");
 }
