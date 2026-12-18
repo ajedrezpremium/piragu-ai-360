@@ -5,6 +5,15 @@
 import { BALIZAS_INICIALES, ZONAS_PELIGROSAS, distanceKm, type Baliza } from "@/lib/data/balizas";
 import { DIRECTORIO, DIRECTORIO_STATS } from "@/lib/data/directorio";
 import { GALERIA, GALERIA_CATEGORIAS, GALERIA_CATEGORIA_LABELS } from "@/lib/data/galeria";
+import {
+  ETIQUETAS_OFERTA,
+  OFERTA_TURISTICA,
+  OPERADORES,
+  TURISMO_STATS,
+  getOperador,
+  type OfertaTuristica,
+  type ZonaTurismo,
+} from "@/lib/data/turismo";
 
 function normalize(value: string) {
   return value
@@ -143,21 +152,105 @@ export function retrieveGalleryContext(query: string): string {
   return `GALERÍA V2.0 (/galeria): ${GALERIA.length} ilustraciones vectoriales locales en 6 categorías (${categories}). Incluye escenas de Galicia: Ría de Arousa, Costa da Morte, Cañóns do Sil, Cíes, Miño, Ribeira Sacra, regatas, dragon boat, entrenamiento y balizas GPS. El visor permite filtrar, ampliar y navegar con teclado.`;
 }
 
+function detectTurismoZona(q: string): ZonaTurismo | null {
+  if (/ribeira sacra|canon|canyon|canones|\bsil\b|monforte/.test(q)) return "Ribeira Sacra";
+  if (/costa da morte|fisterra|finisterre|muxia|tourinan/.test(q)) return "Costa da Morte";
+  if (/rias altas|ortigueira|ferrolterra/.test(q)) return "Rías Altas";
+  if (/\bmino\b|\btui\b|\bguarda\b/.test(q)) return "Miño";
+  if (/rias baixas|arousa|rianxo|vigo|cesantes|bouzas|aldan|cangas|grove|pontevedra|verducido|castrelo/.test(q)) return "Rías Baixas";
+  return null;
+}
+
+function detectTurismoSegmento(q: string): "puntual" | "regular" | null {
+  const regular = /regular|residente|mensual|curso|bono|adestramento|entrenamiento|tecnificacion|escuela de base/.test(q);
+  const puntual = /puntual|visitante|turista|ruta|travesia|travesia|alquiler|alquilar|excursion|experiencia|un dia/.test(q);
+  if (regular && !puntual) return "regular";
+  if (puntual && !regular) return "puntual";
+  return null;
+}
+
+function turismoPrecio(oferta: OfertaTuristica): string {
+  const unidad = oferta.unidadPrecio === "mes" ? "mes" : oferta.unidadPrecio === "hora" ? "hora" : "persona";
+  return `${oferta.precio} €/${unidad}`;
+}
+
+function turismoLinea(oferta: OfertaTuristica): string {
+  const operador = getOperador(oferta.operadorId);
+  const horarios = oferta.horarios.map((h) => h.es).join(", ");
+  const extra = oferta.frecuencia ? ` · ${oferta.frecuencia.es}` : oferta.distanciaKm ? ` · ${oferta.distanciaKm} km` : "";
+  return `- ${oferta.nombre} · ${oferta.segmento === "regular" ? "práctica regular" : "actividad puntual"} · ${oferta.zona} · nivel ${oferta.nivel} · ${oferta.duracionMin} min${extra} · ${turismoPrecio(oferta)} · ${operador?.nombre ?? oferta.operadorId} (${operador?.tipo ?? "operador"}) · horarios: ${horarios} · plazas/turno: ${oferta.plazasPorTurno} · etiquetas: ${oferta.etiquetas.map((e) => ETIQUETAS_OFERTA[e].es.toLowerCase()).join(", ")}`;
+}
+
+function seleccionarOfertas(q: string, max = 5): OfertaTuristica[] {
+  const zona = detectTurismoZona(q);
+  const segmento = detectTurismoSegmento(q);
+  const byOperador = OPERADORES.find((op) => q.includes(normalize(op.nombre)));
+  let items = OFERTA_TURISTICA.filter((o) => {
+    if (zona && o.zona !== zona) return false;
+    if (segmento && o.segmento !== segmento) return false;
+    if (byOperador && o.operadorId !== byOperador.id) return false;
+    return true;
+  });
+  if (items.length === 0) items = OFERTA_TURISTICA.filter((o) => o.destacada);
+  return [...items].sort((a, b) => Number(Boolean(b.destacada)) - Number(Boolean(a.destacada))).slice(0, max);
+}
+
+export function retrieveTurismoContext(query: string): string {
+  const q = normalize(query);
+  if (!/turismo|reserva|reservar|visitante|residente|practica|operador|operadores|alquiler|alquilar|bono|oferta|experiencia|ruta|rutes|travesia|escuela|escola|school/.test(q)) {
+    return "";
+  }
+  const zona = detectTurismoZona(q);
+  const ofertas = seleccionarOfertas(q, 5);
+  const operadores = (zona ? OPERADORES.filter((op) => op.zona === zona) : OPERADORES).slice(0, 5);
+  return [
+    `TURISMO Y PRÁCTICA V2.0 (/turismo): oferta actualizada (2026-12-18) con ${TURISMO_STATS.ofertas} ofertas — ${TURISMO_STATS.puntuales} experiencias puntuales para visitantes y ${TURISMO_STATS.regulares} programas de práctica regular para residentes — y ${TURISMO_STATS.operadores} operadores (${TURISMO_STATS.clubes} clubes, ${TURISMO_STATS.escuelas} escuelas, ${TURISMO_STATS.empresas} empresas de turismo activo) en ${TURISMO_STATS.zonas} zonas (Rías Baixas, Ribeira Sacra, Costa da Morte, Miño, Rías Altas).`,
+    "Ofertas relevantes para la consulta:",
+    ...ofertas.map(turismoLinea),
+    "Operadores relevantes:",
+    ...operadores.map((op) => `- ${op.nombre} · ${op.tipo} · ${op.ciudad} (${op.zona}) · ${op.verificada ? "verificada" : "ficha orientativa demo"}`),
+    "Reserva rápida: en /turismo se elige oferta, fecha, turno y plazas y se confirma en un paso; para residentes hay cursos mensuales, bonos y entrenamiento regular. Las solicitudes de la demo se guardan en 'Mis reservas' del navegador (no se envían); en producción se persisten en Supabase (tourism_bookings) y se notifica al operador. Precios y plazas son orientativos: confirmar disponibilidad y seguro con el operador; chaleco obligatorio y revisar MeteoGalicia/112.",
+  ].join("\n");
+}
+
+export type V2ContextSource = "directorio" | "balizas" | "galeria" | "turismo";
+
 export type V2ContextResult = {
   contextText: string;
-  sources: ("directorio" | "balizas" | "galeria")[];
+  sources: V2ContextSource[];
 };
 
 export function buildV2Context(message: string): V2ContextResult {
   const directorio = retrieveDirectorioContext(message);
   const balizas = retrieveBeaconContext(message);
   const galeria = retrieveGalleryContext(message);
+  const turismo = retrieveTurismoContext(message);
   const parts: string[] = [];
-  const sources: ("directorio" | "balizas" | "galeria")[] = [];
+  const sources: V2ContextSource[] = [];
   if (directorio) { parts.push(directorio); sources.push("directorio"); }
   if (balizas) { parts.push(balizas); sources.push("balizas"); }
   if (galeria) { parts.push(galeria); sources.push("galeria"); }
+  if (turismo) { parts.push(turismo); sources.push("turismo"); }
   return { contextText: parts.join("\n\n"), sources };
+}
+
+/** Resumen para el modo demo sin LLM: oferta de turismo/práctica y reserva rápida. */
+export function demoTurismoSummary(query = ""): string {
+  const ofertas = seleccionarOfertas(normalize(query), 6);
+  const operadores = OPERADORES.slice(0, 6);
+  return [
+    "🧭 **Acceso a la práctica y turismo náutico (demo)**",
+    "",
+    `Oferta actualizada con **${TURISMO_STATS.ofertas} ofertas**: ${TURISMO_STATS.puntuales} experiencias puntuales para visitantes y ${TURISMO_STATS.regulares} programas de práctica regular para residentes, con **${TURISMO_STATS.operadores} operadores** (${TURISMO_STATS.clubes} clubes, ${TURISMO_STATS.escuelas} escuelas y ${TURISMO_STATS.empresas} empresas de turismo activo).`,
+    "",
+    "**Ofertas destacadas:**",
+    ...ofertas.map(turismoLinea),
+    "",
+    "**Clubes, escuelas y operadores:**",
+    ...operadores.map((op) => `- ${op.nombre} · ${op.tipo} · ${op.ciudad} (${op.zona}).`),
+    "",
+    "**Reserva rápida:** en **/turismo** eliges oferta, fecha, turno y plazas y confirmas en un paso (queda en «Mis reservas» del navegador; en producción se guarda en Supabase y se avisa al operador). Para residentes hay cursos mensuales, bonos y entrenamiento regular. Precios orientativos: confirma disponibilidad y seguro con el operador; chaleco obligatorio y revisa MeteoGalicia/112.",
+  ].join("\n");
 }
 
 /** Resumen compacto para el modo demo sin LLM. */

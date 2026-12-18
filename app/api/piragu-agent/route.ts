@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AGENTS, AgentId, getAgent, routeIntent } from "@/lib/agents/prompts";
-import { buildV2Context, demoSafetySummary } from "@/lib/agents/v2-context";
+import { buildV2Context, demoSafetySummary, demoTurismoSummary } from "@/lib/agents/v2-context";
 import { DIRECTORIO, DIRECTORIO_STATS } from "@/lib/data/directorio";
 import { GALERIA } from "@/lib/data/galeria";
 import { generateWithFallback, getProviderStatus, type ChatMessage } from "@/lib/llm/engine";
@@ -70,6 +70,14 @@ function buildDemoReply(message: string, agentId: AgentId, ragChunks: KBChunk[])
   // V2.0: balizas GPS y zonas peligrosas
   if (/baliza|beacon|gps|geolocal|tracking|zona perigosa|zonas perigosas|zona peligrosa|zonas peligrosas|zonas de risco|zonas de riesgo|hazard/.test(t)) {
     return demoSafetySummary();
+  }
+
+  // V2.0: acceso a la práctica, turismo náutico y reserva rápida
+  if (
+    /turismo|reservar|reserva|visitante|residente|practica regular|practica puntual|actividad puntual|operador|operadores|alquiler|alquilar|\bbono\b|oferta turistica|oferta de turismo|experiencia de kayak/.test(t) &&
+    !/marketing|patrocin|acta|fiscal|subvencion|contabilidad|temporada baja|tempada baixa|temporada baixa|aumentar|fideliz|empaquetar|vender|precio|tarifa|\bkpi\b|presupuesto/.test(t)
+  ) {
+    return demoTurismoSummary(message);
   }
 
   // V2.0: directorio
@@ -179,7 +187,7 @@ function buildDemoReply(message: string, agentId: AgentId, ragChunks: KBChunk[])
     fleet_manager_agent:
       "🔧 **Fleet Manager (demo):** Puedo ayudarte a gestionar inventario, reportar incidencias y planificar mantenimiento. Indícame la embarcación y el problema. Ver módulo **/inventario**.",
     nautical_tourism_agent:
-      "🧭 **Nautical Tourism (demo):** Te recomiendo rutas por nivel en Rías Baixas, Ribeira Sacra, Costa da Morte o Miño, y te ayudo a encontrar clubes y escuelas en el directorio. Dime nivel, fecha y cuántas personas. Ver **/turismo**, **/directorio** y **/galeria**.",
+      "🧭 **Nautical Tourism (demo):** En **/turismo** tienes la oferta actualizada de clubes, escuelas y operadores: actividades puntuales para visitantes (rutas guiadas, travesías, alquiler, grupos) y programas de práctica regular para residentes (cursos mensuales, bonos y entrenamiento continuado), con reserva rápida en un paso. Dime zona, nivel, fecha y cuántas personas. Ver también **/directorio** y **/galeria**.",
   };
 
   // Sin coincidencia específica: respuesta del agente + base de conocimiento
@@ -203,7 +211,19 @@ export async function GET() {
     name: "PIRAGU AI Agent Engine",
     version: "2.0.0",
     providers: getProviderStatus(),
-    capabilities: ["rendimiento", "clubes", "seguridad", "inventario", "turismo", "directorio", "galeria", "balizas-gps", "zonas-peligrosas"],
+    capabilities: [
+      "rendimiento",
+      "clubes",
+      "seguridad",
+      "inventario",
+      "turismo",
+      "turismo-reserva-rapida",
+      "practica-regular",
+      "directorio",
+      "galeria",
+      "balizas-gps",
+      "zonas-peligrosas",
+    ],
     agents: Object.values(AGENTS).map((a) => ({
       id: a.id,
       name: a.name,

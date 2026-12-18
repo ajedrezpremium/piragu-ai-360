@@ -249,7 +249,7 @@ export default function DashboardPage() {
                     { href: "/rendimiento", label: "Analizar sesión", icon: Activity },
                     { href: "/clubes", label: "Gestionar licencias", icon: Landmark },
                     { href: "/seguridad", label: "Registrar salida", icon: Shield },
-                    { href: "/turismo", label: "Reservar ruta", icon: Compass },
+                    { href: "/turismo", label: "Reservar actividad", icon: Compass },
                     { href: "/balizas", label: "Ver balizas GPS", icon: MapPin },
                     { href: "/directorio", label: "Explorar directorio", icon: BookOpen },
                     { href: "/galeria", label: "Abrir galería", icon: Images },

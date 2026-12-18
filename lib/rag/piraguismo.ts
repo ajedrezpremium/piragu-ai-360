@@ -94,6 +94,13 @@ export const PIRAGUISMO_KB: KBChunk[] = [
       "Zonas destacadas: Rías Baixas (Arousa, Pontevedra, Vigo) para rutas de iniciación y paisaje; Ribeira Sacra (Miño/Sil) para rutas de naturaleza y cañones; Costa da Morte para palistas expertos por exposición al Atlántico; Illas Atlánticas (Cíes, Ons, Sálvora, Cortegada) con permisos/regulación y valor natural alto. Recomendaciones: elegir ruta por nivel, revisar marea/viento, llevar chaleco, agua, protección solar, móvil estanco, y contratar club/guía local cuando no se conoce la zona.",
   },
   {
+    id: "turismo-practica-v2",
+    title: "Acceso a la práctica y turismo náutico V2.0 (reserva rápida)",
+    tags: ["turismo", "reserva", "reserva rapida", "visitantes", "residentes", "practica regular", "actividad puntual", "operadores", "clubes", "escuelas", "empresas", "oferta", "alquiler", "bono", "mensual", "curso", "travesia", "experiencia", "alquiler", "kayak"],
+    content:
+      "El módulo /turismo V2.0 ofrece acceso a la práctica y turismo náutico con una oferta actualizada y reserva rápida, diferenciando dos públicos. Para visitantes (actividad puntual): 11 experiencias como Ruta dos Batuxos · Illa de Arousa (25 €/persona, 2 h, iniciación), Illas Cíes · Periplo completo (65 €, 5 h, avanzado), Ría de Aldán · Ruta familiar (20 €), Cañones del Sil (40 €, 3 h 30 min), Descenso do Miño · Tui–A Guarda (30 €), Faro de Fisterra · Costa da Morte (55 €, avanzado), Kayak ao solpor · Ría de Vigo (25 €, atardecer), Alquiler de kayak · Encoro de Castrelo (15 €/hora), Ruta en dragón boat · O Grove (22 €), Ría de Ortigueira · Día de ría (22 €) y Bautismo de kayak · Miño urbano en Ourense (18 €). Para residentes (práctica regular): 9 programas mensuales como Curso mensual de iniciación al kayak (45 €/mes, 1 día/semana), Grupo de base K1 en Verducido (50 €/mes, 2 días/semana), Escuela de kayak de mar · Progresión en Cesantes (60 €/mes), Piragüismo inclusivo · sesión semanal adaptada en Aldán (30 €/mes), Bono 8 salidas al mes · Kayak de mar (55 €/mes), Escuela de base · Descenso do Miño (35 €/mes), Grupo de tecnificación · Miño y Ribeira Sacra (55 €/mes), Club de río · sesión semanal en la Ribeira Sacra (38 €/mes) y Sábados de mar · grupo avanzado en Finisterre (45 €/mes). La oferta la prestan 16 operadores: 7 clubes, 6 escuelas y 3 empresas de turismo activo (Atlántico Kayak Tours, Ribeira Sacra Active, Rías Altas Kayak) en 5 zonas: Rías Baixas, Ribeira Sacra, Costa da Morte, Miño y Rías Altas. La reserva rápida se completa en un paso en /turismo: elegir oferta, fecha, turno y número de plazas, dejar nombre y teléfono, y confirmar; la solicitud queda guardada en «Mis reservas» del navegador (demo local, sin envío a servidor; en producción se persiste en Supabase en tourism_bookings y se notifica al operador). Filtros por segmento (visitantes/residentes), zona, categoría, nivel, operador y búsqueda libre; cada operador tiene ficha con tipo, zona, descripción y contacto. Precios y plazas son orientativos: confirmar disponibilidad, condiciones y seguro con el club, escuela u operador; en el agua, chaleco obligatorio y revisar MeteoGalicia (112).",
+  },
+  {
     id: "gestion-club",
     title: "Gestión, marketing y administración de clubes",
     tags: [
@@ -160,7 +167,13 @@ export function retrievePiraguismoContext(query: string, maxChunks = 4): { chunk
     if (/entren|serie|plan|fuerza|cadencia|tecnica|palada/.test(q) && (chunk.id === "entrenamiento" || chunk.id === "tecnica-palada-kayak")) score += 4;
     if (/fegapi|feder|licen|club/.test(q) && chunk.id === "fegapi") score += 6;
     if (/marketing|patrocin|acta|fiscal|contabil|subvencion|socio|cuota|ingreso|negocio|rgpd|financi|presupuesto|comunicado|seguro|checklist|kpi|fideliz|precio|tarifa|temporada|menor/.test(q) && chunk.id === "gestion-club") score += 7;
+    if (/comer|comida|nutric|hidrat|beber|desayun|energia|recuperac|dieta|proteina|carbohidrat|electrolit/.test(q) && chunk.id === "nutricion-hidratacion") score += 8;
     if (/ruta|turis|cies|ons|sil|mino/.test(q) && chunk.id === "turismo-galicia") score += 5;
+    const consultaTurismo = /turismo|reserv|visitante|residente|practica|operador|oferta|alquiler|\bbonos?\b|\bmensual|experiencia|travesia|\bcursos?\b/.test(q);
+    if (consultaTurismo && chunk.id === "turismo-practica-v2") score += 7;
+    // El bloque V2 de turismo es muy largo: solo se recupera si la consulta es de turismo/práctica,
+    // para no desplazar al bloque correcto (nutrición, técnica, etc.) en consultas ajenas.
+    if (!consultaTurismo && chunk.id === "turismo-practica-v2") score = 0;
     if (/material|repar|manten|tim[oó]n|chaleco/.test(q) && chunk.id === "material-mantenimiento") score += 5;
     if (/regla|regata|competi|maraton|sprint/.test(q) && chunk.id === "competicion-reglamento") score += 4;
     if (/directori|entidad|entidade|club|escola|escuela|school|federaci|organismo/.test(q) && chunk.id === "directorio-v2") score += 6;

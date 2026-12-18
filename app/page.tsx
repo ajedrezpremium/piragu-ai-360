@@ -45,7 +45,7 @@ const COPY = {
     profiles: [
       { id: "deportista", label: "Deportista / Adestrador", note: "Mide a túa palada e mellora o teu rendemento." },
       { id: "club", label: "Club / Directiva", note: "Xestiona licenzas, cotas e comunicación." },
-      { id: "turista", label: "Turista Náutico", note: "Descubre rutas seguras polas rías galegas." },
+      { id: "turista", label: "Turista Náutico", note: "Descubre rutas seguras ou reserva un curso para practicar todo o ano." },
       { id: "federacion", label: "Federación", note: "Visión global operativa e KPIs en tempo real." },
     ],
     modules: [
@@ -53,7 +53,7 @@ const COPY = {
       { tag: "Desafío BFSport 2", title: "Xestión dixital de entidades náuticas", desc: "Licenzas, cotas, calendario de regatas e xerador de comunicados e actas." },
       { tag: "Desafío BFSport 3", title: "Seguridade e control na auga", desc: "Control de saídas en tempo real, alertas meteorolóxicas e protocolo SOS." },
       { tag: "Desafío BFSport 4", title: "Inventario e xestión do material", desc: "Catálogo de flota, estados, ficha QR por embarcación e historial de incidencias." },
-      { tag: "Desafío BFSport 5", title: "Acceso á práctica e turismo náutico", desc: "Rutas por Galicia, dificultade, mareas óptimas e reservas con clubs locais." },
+      { tag: "Desafío BFSport 5", title: "Acceso á práctica e turismo náutico", desc: "Oferta actualizada de clubs, escolas e operadores con reserva rápida para visitantes e práctica regular para residentes." },
     ],
   },
   es: {
@@ -89,7 +89,7 @@ const COPY = {
     profiles: [
       { id: "deportista", label: "Deportista / Entrenador", note: "Mide tu palada y mejora tu rendimiento." },
       { id: "club", label: "Club / Directiva", note: "Gestiona licencias, cuotas y comunicación." },
-      { id: "turista", label: "Turista Náutico", note: "Descubre rutas seguras por las rías gallegas." },
+      { id: "turista", label: "Turista Náutico", note: "Descubre rutas seguras o reserva un curso para practicar todo el año." },
       { id: "federacion", label: "Federación", note: "Visión global operativa y KPIs en tiempo real." },
     ],
     modules: [
@@ -97,7 +97,7 @@ const COPY = {
       { tag: "Desafío BFSport 2", title: "Gestión digital de entidades náuticas", desc: "Licencias, cuotas, calendario de regatas y generador de comunicados y actas." },
       { tag: "Desafío BFSport 3", title: "Seguridad y control en el agua", desc: "Control de salidas en tiempo real, alertas meteorológicas y protocolo SOS." },
       { tag: "Desafío BFSport 4", title: "Inventario y gestión del material", desc: "Catálogo de flota, estados, ficha QR por embarcación e historial de incidencias." },
-      { tag: "Desafío BFSport 5", title: "Acceso a la práctica y turismo náutico", desc: "Rutas por Galicia, dificultad, mareas óptimas y reservas con clubes locales." },
+      { tag: "Desafío BFSport 5", title: "Acceso a la práctica y turismo náutico", desc: "Oferta actualizada de clubes, escuelas y operadores con reserva rápida para visitantes y práctica regular para residentes." },
     ],
   },
   en: {
@@ -133,7 +133,7 @@ const COPY = {
     profiles: [
       { id: "deportista", label: "Athlete / Coach", note: "Measure your stroke and improve performance." },
       { id: "club", label: "Club / Board", note: "Manage licenses, fees and communications." },
-      { id: "turista", label: "Nautical Tourist", note: "Discover safe routes across Galician rias." },
+      { id: "turista", label: "Nautical Tourist", note: "Discover safe routes or book a course to paddle all year round." },
       { id: "federacion", label: "Federation", note: "Global operational view and real-time KPIs." },
     ],
     modules: [
@@ -141,7 +141,7 @@ const COPY = {
       { tag: "BFSport Challenge 2", title: "Digital club management", desc: "Licenses, fees, regatta calendar and quick announcements/minutes generator." },
       { tag: "BFSport Challenge 3", title: "Water safety and control", desc: "Real-time outing control, weather alerts and SOS protocol." },
       { tag: "BFSport Challenge 4", title: "Equipment inventory management", desc: "Fleet catalog, states, QR sheet per boat and incident history." },
-      { tag: "BFSport Challenge 5", title: "Access to practice and nautical tourism", desc: "Routes across Galicia, difficulty, optimal tides and direct club bookings." },
+      { tag: "BFSport Challenge 5", title: "Access to practice and nautical tourism", desc: "Updated offer from clubs, schools and operators with quick booking for visitors and regular practice for residents." },
     ],
   },
 } as const;

@@ -282,6 +282,78 @@ create table if not exists public.beacon_alerts (
 );
 create index if not exists beacon_alerts_beacon_time_idx on public.beacon_alerts(beacon_id, created_at desc);
 
+-- Turismo y acceso a la práctica (V2.0 · Módulo 5): operadores, oferta y reservas rápidas
+create table if not exists public.tourism_operators (
+  id text primary key,
+  directory_entity_id text references public.directory_entities(id) on delete set null,
+  name text not null,
+  kind text check (kind in ('Club','Escuela','Operador')) not null,
+  zone text not null,
+  city text,
+  description_gl text,
+  description_es text,
+  description_en text,
+  web text,
+  email text,
+  phone text,
+  verified boolean not null default false,
+  active boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.tourism_offers (
+  id text primary key,
+  operator_id text not null references public.tourism_operators(id) on delete cascade,
+  name text not null,
+  segment text check (segment in ('puntual','regular')) not null,
+  category text check (category in ('ruta','travesia','alquiler','curso','entrenamiento','grupo')) not null,
+  zone text not null,
+  level text check (level in ('iniciacion','intermedio','avanzado')) not null,
+  duration_min int not null,
+  distance_km numeric,
+  frequency_gl text,
+  frequency_es text,
+  frequency_en text,
+  price numeric(8,2) not null,
+  price_unit text check (price_unit in ('persona','mes','hora')) not null,
+  places_per_slot int not null default 8,
+  slots jsonb not null default '[]'::jsonb,
+  description_gl text,
+  description_es text,
+  description_en text,
+  tags text[] not null default '{}',
+  featured boolean not null default false,
+  is_new boolean not null default false,
+  active boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+create index if not exists tourism_offers_segment_idx on public.tourism_offers(segment);
+create index if not exists tourism_offers_operator_idx on public.tourism_offers(operator_id);
+create index if not exists tourism_offers_zone_idx on public.tourism_offers(zone);
+
+-- Reservas rápidas (visitantes) y solicitudes de plaza en programas regulares (residentes)
+create table if not exists public.tourism_bookings (
+  id uuid primary key default uuid_generate_v4(),
+  reference text unique not null,
+  offer_id text references public.tourism_offers(id) on delete set null,
+  offer_name text not null,
+  operator_id text references public.tourism_operators(id) on delete set null,
+  operator_name text,
+  segment text check (segment in ('puntual','regular')) not null,
+  booking_date date not null,
+  slot text,
+  people int not null check (people between 1 and 40),
+  estimated_total numeric(10,2),
+  price_unit text check (price_unit in ('persona','mes','hora')),
+  customer_name text not null,
+  customer_phone text not null,
+  locale text check (locale in ('gl','es','en')) default 'gl',
+  status text check (status in ('solicitada','confirmada','cancelada')) not null default 'solicitada',
+  created_at timestamptz not null default now()
+);
+create index if not exists tourism_bookings_operator_date_idx on public.tourism_bookings(operator_id, booking_date);
+create index if not exists tourism_bookings_created_idx on public.tourism_bookings(created_at desc);
+
 -- Columnas V2 en la auditoría del agente
 alter table public.agent_messages add column if not exists version text default '2.0.0';
 alter table public.agent_messages add column if not exists context_v2 text[] default '{}';
@@ -295,6 +367,9 @@ alter table public.hazard_zones enable row level security;
 alter table public.gps_beacons enable row level security;
 alter table public.beacon_positions enable row level security;
 alter table public.beacon_alerts enable row level security;
+alter table public.tourism_operators enable row level security;
+alter table public.tourism_offers enable row level security;
+alter table public.tourism_bookings enable row level security;
 
 -- Políticas demo V2.0 (lectura pública de catálogos; inserción de sugerencias y telemetría)
 drop policy if exists "public read directory" on public.directory_entities;
@@ -311,6 +386,12 @@ drop policy if exists "public insert beacon positions" on public.beacon_position
 create policy "public insert beacon positions" on public.beacon_positions for insert with check (true);
 drop policy if exists "public read alerts" on public.beacon_alerts;
 create policy "public read alerts" on public.beacon_alerts for select using (true);
+drop policy if exists "public read tourism operators" on public.tourism_operators;
+create policy "public read tourism operators" on public.tourism_operators for select using (true);
+drop policy if exists "public read tourism offers" on public.tourism_offers;
+create policy "public read tourism offers" on public.tourism_offers for select using (true);
+drop policy if exists "public insert tourism bookings" on public.tourism_bookings;
+create policy "public insert tourism bookings" on public.tourism_bookings for insert with check (true);
 
 -- Nota: para la demo no se fuerzan políticas estrictas en todas las tablas.
 -- En producción, vincular filas a auth.uid() y roles de club/federación,
