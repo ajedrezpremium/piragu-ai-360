@@ -65,6 +65,10 @@ const I18N: Record<Locale, Record<string, string>> = {
     theme: "Tema",
     language: "Idioma",
     fontSize: "Tamaño letra",
+    clearChat: "Borrar conversación",
+    clearChatConfirm: "¿Borrar toda a conversación?",
+    clearChatYes: "Borrar",
+    clearChatNo: "Cancelar",
     welcome: "Ola! Son **PIRAGU AI**, o asistente agéntico de Fegapiraguismo. Podo axudarche con rendemento, clubes, seguridade na auga, inventario, turismo náutico, directorio, galería e balizas GPS. En que che podo axudar?",
   },
   es: {
@@ -96,6 +100,10 @@ const I18N: Record<Locale, Record<string, string>> = {
     theme: "Tema",
     language: "Idioma",
     fontSize: "Tamaño letra",
+    clearChat: "Borrar conversación",
+    clearChatConfirm: "¿Borrar toda la conversación?",
+    clearChatYes: "Borrar",
+    clearChatNo: "Cancelar",
     welcome: "¡Hola! Soy **PIRAGU AI**, el asistente agéntico de Fegapiraguismo. Puedo ayudarte con rendimiento, clubes, seguridad en el agua, inventario, turismo náutico, directorio, galería y balizas GPS. ¿En qué puedo ayudarte?",
   },
   en: {
@@ -127,6 +135,10 @@ const I18N: Record<Locale, Record<string, string>> = {
     theme: "Theme",
     language: "Language",
     fontSize: "Font size",
+    clearChat: "Delete conversation",
+    clearChatConfirm: "Delete the whole conversation?",
+    clearChatYes: "Delete",
+    clearChatNo: "Cancel",
     welcome: "Hi! I'm **PIRAGU AI**, the agentic assistant for Fegapiraguismo. I can help with performance, clubs, water safety, inventory, nautical tourism, directory, gallery and GPS beacons. How can I help you?",
   },
 };

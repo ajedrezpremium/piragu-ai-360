@@ -12,7 +12,18 @@ type Msg = {
   agentName?: string;
   provider?: string;
   mode?: string;
+  ts?: number;
 };
+
+function formatMsgTime(ts: number | undefined, locale: string) {
+  if (!ts) return "";
+  const lang = locale === "gl" ? "gl-ES" : locale === "es" ? "es-ES" : "en-GB";
+  try {
+    return new Date(ts).toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" });
+  } catch {
+    return "";
+  }
+}
 
 const AGENT_ICONS: Record<AgentId, React.ReactNode> = {
   orchestrator: <Bot size={14} />,
@@ -82,11 +93,13 @@ export function PiraguFloatingAgent() {
   const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
   const [linkCopied, setLinkCopied] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [clearConfirm, setClearConfirm] = useState(false);
+  const [welcomeTs, setWelcomeTs] = useState<number>(() => Date.now());
   const listRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   const selectedAgent = AGENT_LIST.find((a) => a.id === agentId) ?? AGENT_LIST[0];
-  const welcome: Msg = { role: "assistant", content: t("welcome"), agentName: "PIRAGU AI", mode: "demo" };
+  const welcome: Msg = { role: "assistant", content: t("welcome"), agentName: "PIRAGU AI", mode: "demo", ts: welcomeTs };
 
   // Load persisted chat
   useEffect(() => {
@@ -187,7 +200,7 @@ export function PiraguFloatingAgent() {
     const msg = (text ?? input).trim();
     if (!msg || loading) return;
     setInput("");
-    const nextMessages: Msg[] = [...messages, { role: "user", content: msg }];
+    const nextMessages: Msg[] = [...messages, { role: "user", content: msg, ts: Date.now() }];
     setMessages(nextMessages);
     setLoading(true);
 
@@ -203,7 +216,7 @@ export function PiraguFloatingAgent() {
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Error");
-      const replyMsg: Msg = { role: "assistant", content: data.reply, agentName: data.agent?.name || "PIRAGU AI", provider: data.provider, mode: data.mode };
+      const replyMsg: Msg = { role: "assistant", content: data.reply, agentName: data.agent?.name || "PIRAGU AI", provider: data.provider, mode: data.mode, ts: Date.now() };
       setMessages((prev) => [...prev, replyMsg]);
       if (settings.ttsEnabled) {
         // speak the new message (index = nextMessages.length)
@@ -211,7 +224,7 @@ export function PiraguFloatingAgent() {
       }
     } catch (err) {
       const msgErr = err instanceof Error ? err.message : "Error";
-      setMessages((prev) => [...prev, { role: "assistant", content: `⚠️ ${msgErr}`, agentName: "PIRAGU AI", mode: "error" }]);
+      setMessages((prev) => [...prev, { role: "assistant", content: `⚠️ ${msgErr}`, agentName: "PIRAGU AI", mode: "error", ts: Date.now() }]);
     } finally {
       setLoading(false);
     }
@@ -228,7 +241,10 @@ export function PiraguFloatingAgent() {
   function clearChat() {
     window.speechSynthesis?.cancel();
     setSpeakingIdx(null);
-    setMessages([welcome]);
+    try { localStorage.removeItem("piragu-chat"); } catch {}
+    setWelcomeTs(Date.now());
+    setMessages([{ ...welcome, ts: Date.now() }]);
+    setClearConfirm(false);
   }
 
   function toggleFullscreen() {
@@ -278,10 +294,20 @@ export function PiraguFloatingAgent() {
               <button onClick={toggleFullscreen} className="rounded-md p-1.5 text-white/50 hover:bg-white/10 hover:text-white" title={isFullscreen ? "Salir de pantalla completa" : "Pantalla completa"} aria-label="Pantalla completa">
                 {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
               </button>
-              <button onClick={clearChat} className="rounded-md p-1.5 text-white/50 hover:bg-white/10 hover:text-white" title="Limpiar chat" aria-label="Limpiar chat"><Trash2 size={15} /></button>
+              <button onClick={() => setClearConfirm((v) => !v)} className={cn("rounded-md p-1.5 hover:bg-white/10 hover:text-white", clearConfirm ? "bg-rescue/20 text-rescue" : "text-white/50")} title={t("clearChat")} aria-label={t("clearChat")}><Trash2 size={15} /></button>
               <button onClick={() => setOpen(false)} className="rounded-md p-1.5 text-white/60 hover:bg-white/10 hover:text-white" aria-label={t("closeAgent")}><X size={18} /></button>
             </div>
           </div>
+
+          {clearConfirm && (
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-rescue/10 px-3 py-2">
+              <span className="text-[11px] text-white/80">{t("clearChatConfirm")}</span>
+              <div className="flex items-center gap-1.5">
+                <button onClick={clearChat} className="rounded-md bg-rescue px-2.5 py-1 text-[11px] font-medium text-white hover:opacity-90">{t("clearChatYes")}</button>
+                <button onClick={() => setClearConfirm(false)} className="rounded-md border border-white/15 px-2.5 py-1 text-[11px] text-white/60 hover:text-white">{t("clearChatNo")}</button>
+              </div>
+            </div>
+          )}
 
           {/* Agent selector + voice controls */}
           <div className="border-b border-white/10 px-3 py-2 bg-ocean-950/40 space-y-2">
@@ -341,6 +367,9 @@ export function PiraguFloatingAgent() {
                     </div>
                   )}
                   <MessageContent content={m.content} />
+                  {m.role === "user" && m.ts && (
+                    <div className="mt-1 text-right text-[9px] text-ocean-950/50">{formatMsgTime(m.ts, settings.locale)}</div>
+                  )}
                   {m.role === "assistant" && (
                     <div className="mt-2 flex items-center gap-2 pt-1 border-t border-white/5">
                       <button onClick={() => copyText(m.content, i)} className="inline-flex items-center gap-1 text-[10px] text-white/40 hover:text-cyan-electric transition" title={t("copy")}>
@@ -349,6 +378,7 @@ export function PiraguFloatingAgent() {
                       <button onClick={() => speak(m.content, i)} className="inline-flex items-center gap-1 text-[10px] text-white/40 hover:text-cyan-electric transition" title={t("listen")}>
                         {speakingIdx === i ? <VolumeX size={11} /> : <Volume2 size={11} />} {speakingIdx === i ? t("stop") : t("listen")}
                       </button>
+                      {m.ts && <span className="ml-auto text-[9px] text-white/30">{formatMsgTime(m.ts, settings.locale)}</span>}
                     </div>
                   )}
                 </div>
