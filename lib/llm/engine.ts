@@ -1,7 +1,7 @@
 // Motor LLM multi-proveedor con fallback automático.
-// Orden: Groq -> Gemini -> OpenRouter -> Grok.
-// Cada proveedor tiene lista de modelos free para alternar al mejor disponible.
-// Si no hay claves, devuelve null para que la capa superior use modo demo.
+// Orden pedido: Groq -> OpenRouter -> Gemini -> Grok.
+// Cada proveedor prueba varios modelos FREE en orden hasta encontrar uno disponible.
+// Soporta override por env: GROQ_MODEL / GROQ_MODELS (coma-separado), etc.
 
 export type ChatMessage = {
   role: "system" | "user" | "assistant";
@@ -20,7 +20,8 @@ type ProviderConfig = {
   name: string;
   envKey: string;
   baseUrl: string;
-  modelEnv: string;
+  modelEnv: string;      // single model override
+  modelsEnv: string;     // comma-separated list override
   defaultModels: string[];
   extraHeaders?: Record<string, string>;
 };
@@ -32,26 +33,14 @@ const PROVIDERS: ProviderConfig[] = [
     envKey: "GROQ_API_KEY",
     baseUrl: "https://api.groq.com/openai/v1/chat/completions",
     modelEnv: "GROQ_MODEL",
+    modelsEnv: "GROQ_MODELS",
+    // Modelos free Groq (orden: mejor calidad -> más ligero). Se alternan si uno falla.
     defaultModels: [
+      "openai/gpt-oss-120b",
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-20b",
       "llama-3.3-70b-versatile",
       "llama-3.1-8b-instant",
-      "llama3-70b-8192",
-      "mixtral-8x7b-32768",
-      "gemma2-9b-it",
-    ],
-  },
-  {
-    id: "gemini",
-    name: "Google Gemini",
-    envKey: "GEMINI_API_KEY",
-    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-    modelEnv: "GEMINI_MODEL",
-    defaultModels: [
-      "gemini-2.0-flash",
-      "gemini-2.0-flash-lite",
-      "gemini-1.5-flash",
-      "gemini-1.5-flash-8b",
-      "gemini-2.5-flash-preview-05-20",
     ],
   },
   {
@@ -60,13 +49,16 @@ const PROVIDERS: ProviderConfig[] = [
     envKey: "OPENROUTER_API_KEY",
     baseUrl: "https://openrouter.ai/api/v1/chat/completions",
     modelEnv: "OPENROUTER_MODEL",
+    modelsEnv: "OPENROUTER_MODELS",
+    // Modelos :free de OpenRouter (alternan por disponibilidad)
     defaultModels: [
+      "google/gemma-4-31b-it:free",
+      "google/gemma-4-26b-a4b-it:free",
+      "nvidia/nemotron-3.5-lightning:free",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "meta-llama/llama-3.3-70b-instruct:free",
       "meta-llama/llama-3.1-8b-instruct:free",
-      "google/gemma-3-12b-it:free",
-      "google/gemma-2-9b-it:free",
-      "qwen/qwen-2.5-72b-instruct:free",
-      "mistralai/mistral-7b-instruct:free",
     ],
     extraHeaders: {
       "HTTP-Referer": "https://piragu-ai-360.vercel.app",
@@ -74,12 +66,31 @@ const PROVIDERS: ProviderConfig[] = [
     },
   },
   {
+    id: "gemini",
+    name: "Google Gemini",
+    envKey: "GEMINI_API_KEY",
+    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    modelEnv: "GEMINI_MODEL",
+    modelsEnv: "GEMINI_MODELS",
+    // Modelos free Gemini (endpoint OpenAI-compatible)
+    defaultModels: [
+      "gemini-2.5-flash",
+      "gemini-flash-latest",
+      "gemini-2.5-flash-lite",
+      "gemini-flash-lite-latest",
+      "gemini-3-flash-preview",
+      "gemini-2.5-pro",
+    ],
+  },
+  {
     id: "grok",
     name: "Grok (xAI)",
     envKey: "GROK_API_KEY",
     baseUrl: "https://api.x.ai/v1/chat/completions",
     modelEnv: "GROK_MODEL",
-    defaultModels: ["grok-2-latest", "grok-beta", "grok-2-1212"],
+    modelsEnv: "GROK_MODELS",
+    // Grok (normalmente de pago; se prueba por si hay crédito/disponibilidad)
+    defaultModels: ["grok-2-latest", "grok-2-1212", "grok-beta"],
   },
 ];
 
@@ -95,16 +106,37 @@ export function getProviderStatus(): ProviderStatus[] {
     id: p.id,
     name: p.name,
     configured: Boolean(process.env[p.envKey]),
-    model: process.env[p.modelEnv] || p.defaultModels[0],
+    model: resolveModels(p)[0] || p.defaultModels[0],
   }));
 }
 
+function parseModelsEnv(raw: string | undefined): string[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function resolveModels(p: ProviderConfig): string[] {
+  // Priority: MODELS list env > single MODEL env > defaults. Dedupe preserving order.
+  const fromList = parseModelsEnv(process.env[p.modelsEnv]);
+  const single = (process.env[p.modelEnv] || "").trim();
+  const combined = [...fromList, ...(single ? [single] : []), ...p.defaultModels];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const m of combined) {
+    if (!seen.has(m)) { seen.add(m); out.push(m); }
+  }
+  return out;
+}
+
 function getConfiguredProviders(): (ProviderConfig & { apiKey: string; models: string[] })[] {
-  return PROVIDERS.filter((p) => Boolean(process.env[p.envKey])).map((p) => {
-    const envModel = process.env[p.modelEnv]?.trim();
-    const models = envModel ? [envModel, ...p.defaultModels.filter((m) => m !== envModel)] : p.defaultModels;
-    return { ...p, apiKey: process.env[p.envKey] as string, models };
-  });
+  return PROVIDERS.filter((p) => Boolean(process.env[p.envKey])).map((p) => ({
+    ...p,
+    apiKey: process.env[p.envKey] as string,
+    models: resolveModels(p),
+  }));
 }
 
 async function callProvider(
@@ -160,9 +192,9 @@ export type EngineResult =
   | { ok: false; error: string; tried: string[] };
 
 /**
- * Genera una respuesta usando el primer proveedor/modelo disponible.
- * Fallback automático: Groq -> Gemini -> OpenRouter -> Grok.
- * Dentro de cada proveedor prueba varios modelos free en orden.
+ * Genera una respuesta usando el primer proveedor/modelo FREE disponible.
+ * Orden: Groq -> OpenRouter -> Gemini -> Grok.
+ * Dentro de cada proveedor prueba varios modelos en orden (alternancia/fallback).
  */
 export async function generateWithFallback(
   messages: ChatMessage[],
@@ -187,14 +219,15 @@ export async function generateWithFallback(
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         errors.push(`[${label}] ${msg}`);
-        // continue to next model/provider
+        // sigue con el siguiente modelo/proveedor (alternancia al mejor disponible)
       }
     }
   }
 
   return {
     ok: false,
-    error: `Todos los proveedores/modelos fallaron:\n${errors.slice(-8).join("\n")}`,
+    error: `Todos los proveedores/modelos fallaron:
+${errors.slice(-8).join("\n")}`,
     tried,
   };
 }
