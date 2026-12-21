@@ -197,9 +197,11 @@ export function PiraguFloatingAgent() {
   }
 
   async function send(text?: string) {
-    const msg = (text ?? input).trim();
-    if (!msg || loading) return;
+    const raw = (text ?? input).trim();
+    if (!raw || loading) return;
+    const msg = raw.slice(0, 2000);
     setInput("");
+    const history = messages.filter((m) => m.role === "user" || m.role === "assistant").slice(-8).map((m) => ({ role: m.role, content: m.content.slice(0, 4000) }));
     const nextMessages: Msg[] = [...messages, { role: "user", content: msg, ts: Date.now() }];
     setMessages(nextMessages);
     setLoading(true);
@@ -209,13 +211,25 @@ export function PiraguFloatingAgent() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          message: `[Idioma preferido: ${settings.locale.toUpperCase()}] ${msg}`,
+          message: `[Idioma preferido: ${settings.locale.toUpperCase()}] ${msg}`.slice(0, 2000),
           agentId,
-          history: nextMessages.filter((m) => m.role === "user" || m.role === "assistant").slice(-8).map((m) => ({ role: m.role, content: m.content })),
+          history,
         }),
       });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || "Error");
+      const data = await res.json().catch(() => null);
+      if (res.status === 429) {
+        const retry = Number(res.headers.get("Retry-After") || "15");
+        const seconds = Number.isFinite(retry) && retry > 0 ? Math.ceil(retry) : 15;
+        const rateMsg =
+          settings.locale === "en"
+            ? `Too many questions in a row. Wait about ${seconds} s and try again.`
+            : settings.locale === "gl"
+            ? `Demasiadas consultas seguidas. Espera uns ${seconds} s e téntao de novo.`
+            : `Demasiadas consultas seguidas. Espera unos ${seconds} s e inténtalo de nuevo.`;
+        setMessages((prev) => [...prev, { role: "assistant", content: `⚠️ ${rateMsg}`, agentName: "PIRAGU AI", mode: "error", ts: Date.now() }]);
+        return;
+      }
+      if (!res.ok || !data?.ok) throw new Error(data?.error || "Error");
       const replyMsg: Msg = { role: "assistant", content: data.reply, agentName: data.agent?.name || "PIRAGU AI", provider: data.provider, mode: data.mode, ts: Date.now() };
       setMessages((prev) => [...prev, replyMsg]);
       if (settings.ttsEnabled) {
@@ -223,7 +237,16 @@ export function PiraguFloatingAgent() {
         setTimeout(() => speak(replyMsg.content, nextMessages.length), 100);
       }
     } catch (err) {
-      const msgErr = err instanceof Error ? err.message : "Error";
+      const msgErr =
+        err instanceof TypeError
+          ? settings.locale === "en"
+            ? "No connection with the assistant. Check your network and try again."
+            : settings.locale === "gl"
+            ? "Sen conexión co asistente. Comproba a rede e téntao de novo."
+            : "Sin conexión con el asistente. Comprueba la red e inténtalo de nuevo."
+          : err instanceof Error && err.message
+          ? err.message
+          : "Error";
       setMessages((prev) => [...prev, { role: "assistant", content: `⚠️ ${msgErr}`, agentName: "PIRAGU AI", mode: "error", ts: Date.now() }]);
     } finally {
       setLoading(false);
@@ -308,6 +331,12 @@ export function PiraguFloatingAgent() {
               </div>
             </div>
           )}
+
+          {/* AI transparency notice */}
+          <div className="flex items-start gap-1.5 border-b border-white/5 bg-ocean-950/50 px-3 py-1.5 text-[10px] leading-snug text-white/45" data-testid="ai-notice">
+            <Shield size={11} className="mt-0.5 shrink-0 text-amber-300/70" />
+            <span>{t("aiNotice")}</span>
+          </div>
 
           {/* Agent selector + voice controls */}
           <div className="border-b border-white/10 px-3 py-2 bg-ocean-950/40 space-y-2">
@@ -410,10 +439,12 @@ export function PiraguFloatingAgent() {
               <div className="flex-1 relative">
                 <textarea
                   value={input}
-                  onChange={(e) => setInput(e.target.value)}
+                  onChange={(e) => setInput(e.target.value.slice(0, 2000))}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}
                   placeholder={t("writeToPiragu")}
                   rows={1}
+                  maxLength={2000}
+                  aria-label={t("writeToPiragu")}
                   className="min-h-[42px] max-h-28 w-full resize-none rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 pr-20 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50 focus:ring-1 focus:ring-cyan-electric/30"
                 />
                 <div className="absolute right-1.5 bottom-1.5 flex items-center gap-1">
@@ -429,7 +460,7 @@ export function PiraguFloatingAgent() {
             </form>
             <div className="mt-2 flex items-center justify-between px-1 text-[10px] text-white/30">
               <span>Groq · OpenRouter · Gemini · Grok</span>
-              <span>{settings.locale.toUpperCase()} · v2.0</span>
+              <span>{input.length > 1800 ? `${input.length}/2000 · ` : ""}{settings.locale.toUpperCase()} · v3.0</span>
             </div>
           </div>
         </div>

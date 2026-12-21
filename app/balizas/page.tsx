@@ -24,6 +24,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { IpsBoard } from "@/components/IpsBoard";
 import { cn } from "@/lib/utils";
 import {
   BALIZAS_INICIALES,
@@ -676,6 +677,9 @@ export default function BalizasPage() {
         <Kpi label={copy.kpiZones} value={ZONAS_PELIGROSAS.length} icon={<Shield size={15} />} tone="rose" />
       </section>
 
+      {/* IPS real (compacto) */}
+      <IpsBoard variant="compact" className="mb-6" />
+
       {/* Filters */}
       <section className="mb-6 rounded-2xl border border-white/10 bg-ocean-800/40 p-4 sm:p-5" aria-label={copy.filterTitle}>
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
@@ -892,9 +896,8 @@ export default function BalizasPage() {
                       }}
                       style={{ cursor: "pointer", outline: "none" }}
                     >
-                      <title>
-                        {beacon.embarcacion} · {beacon.deportista} · {RISK_LABEL[level][locale]}
-                      </title>
+                      {/* Un solo nodo de texto: varios hijos adyacentes rompen la hidratación dentro de <title> SVG. */}
+                      <title>{`${beacon.embarcacion} · ${beacon.deportista} · ${RISK_LABEL[level][locale]}`}</title>
                       <circle r="22" fill="transparent" />
                       {isSelected && (
                         <>

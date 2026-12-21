@@ -105,8 +105,14 @@ export function Navbar() {
           </button>
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] text-emerald-300 ml-1">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            v2.0
+            v3.0
           </span>
+          <Link
+            href="/login"
+            className="inline-flex h-10 items-center rounded-lg border border-white/10 bg-white/5 px-3 text-xs font-semibold text-white/75 transition hover:border-cyan-electric/30 hover:text-cyan-electric"
+          >
+            {settings.locale === "en" ? "Sign in" : "Acceso"}
+          </Link>
         </div>
 
         <button

@@ -30,6 +30,7 @@ import {
   Waves,
   X,
 } from "lucide-react";
+import { IpsBoard } from "@/components/IpsBoard";
 import { cn } from "@/lib/utils";
 import { useSettings, type Locale } from "@/components/SettingsProvider";
 import {
@@ -121,14 +122,18 @@ const COPY = {
     submitPuntual: "Confirmar reserva rápida",
     submitRegular: "Solicitar praza",
     cancel: "Cancelar",
-    demoNote: "Demo: a reserva gárdase só neste navegador e non se envía a ningún servidor. En produción conectarase con Supabase e notificará ao operador.",
-    successTitle: "Reserva rexistrada (demo)",
-    successTitleRegular: "Solicitude de praza rexistrada (demo)",
+    demoNote: "A reserva gárdase no servidor e rexístrase para o operador. O pago concrétase co operador ou mediante Stripe se está configurado. Se non hai conexión non se rexistra: téntao de novo.",
+    successTitle: "Reserva rexistrada",
+    successTitleRegular: "Solicitude de praza rexistrada",
     successBody: "Referencia {ref} · {offer} · {operator} · {date} {slot} · {n} {unit}",
     successFollow: "O operador contactará contigo para confirmar dispoñibilidade e pago. Garda a referencia.",
+    sending: "Enviando…",
+    errorGeneric: "Non se puido enviar a solicitude. Comproba a conexión e téntao de novo.",
+    cancelError: "Non se puido cancelar a reserva.",
+    cancelOffline: "Sen conexión: non se puido cancelar a reserva.",
     close: "Pechar",
     myTitle: "As miñas reservas",
-    myDesc: "Gardadas localmente neste navegador. Podes cancelalas antes de que o operador as confirme.",
+    myDesc: "Gardadas neste navegador e rexistradas no servidor. Podes cancelalas antes de que o operador as confirme.",
     myStatus: "Solicitude enviada · pendente de confirmar",
     myDelete: "Cancelar",
     myRef: "Ref.",
@@ -206,14 +211,18 @@ const COPY = {
     submitPuntual: "Confirmar reserva rápida",
     submitRegular: "Solicitar plaza",
     cancel: "Cancelar",
-    demoNote: "Demo: la reserva se guarda solo en este navegador y no se envía a ningún servidor. En producción se conectará con Supabase y notificará al operador.",
-    successTitle: "Reserva registrada (demo)",
-    successTitleRegular: "Solicitud de plaza registrada (demo)",
+    demoNote: "La reserva se guarda en el servidor y se registra para el operador. El pago se concreta con el operador o mediante Stripe si está configurado. Si no hay conexión no se registra: inténtalo de nuevo.",
+    successTitle: "Reserva registrada",
+    successTitleRegular: "Solicitud de plaza registrada",
     successBody: "Referencia {ref} · {offer} · {operator} · {date} {slot} · {n} {unit}",
     successFollow: "El operador contactará contigo para confirmar disponibilidad y pago. Guarda la referencia.",
+    sending: "Enviando…",
+    errorGeneric: "No se pudo enviar la solicitud. Comprueba la conexión e inténtalo de nuevo.",
+    cancelError: "No se pudo cancelar la reserva.",
+    cancelOffline: "Sin conexión: no se pudo cancelar la reserva.",
     close: "Cerrar",
     myTitle: "Mis reservas",
-    myDesc: "Guardadas localmente en este navegador. Puedes cancelarlas antes de que el operador las confirme.",
+    myDesc: "Guardadas en este navegador y registradas en el servidor. Puedes cancelarlas antes de que el operador las confirme.",
     myStatus: "Solicitud enviada · pendiente de confirmar",
     myDelete: "Cancelar",
     myRef: "Ref.",
@@ -291,14 +300,18 @@ const COPY = {
     submitPuntual: "Confirm quick booking",
     submitRegular: "Request a place",
     cancel: "Cancel",
-    demoNote: "Demo: the booking is stored only in this browser and is not sent to any server. In production it will connect to Supabase and notify the operator.",
-    successTitle: "Booking recorded (demo)",
-    successTitleRegular: "Place request recorded (demo)",
+    demoNote: "The booking is saved on the server and registered for the operator. Payment is arranged with the operator or via Stripe if configured. If you are offline it is not registered: please try again.",
+    successTitle: "Booking registered",
+    successTitleRegular: "Place request registered",
     successBody: "Reference {ref} · {offer} · {operator} · {date} {slot} · {n} {unit}",
     successFollow: "The operator will contact you to confirm availability and payment. Keep the reference.",
+    sending: "Sending…",
+    errorGeneric: "The request could not be sent. Check your connection and try again.",
+    cancelError: "The booking could not be cancelled.",
+    cancelOffline: "Offline: the booking could not be cancelled.",
     close: "Close",
     myTitle: "My bookings",
-    myDesc: "Stored locally in this browser. You can cancel them before the operator confirms.",
+    myDesc: "Stored in this browser and registered on the server. You can cancel them before the operator confirms.",
     myStatus: "Request sent · awaiting confirmation",
     myDelete: "Cancel",
     myRef: "Ref.",
@@ -327,6 +340,9 @@ type Reserva = {
   nombre: string;
   telefono: string;
   createdAt: string;
+  cancelToken?: string;
+  status?: "solicitada" | "confirmada" | "cancelada";
+  paymentStatus?: string;
 };
 
 type FormState = {
@@ -401,6 +417,8 @@ export default function TurismoPage() {
   const [loaded, setLoaded] = useState(false);
   const [confirmed, setConfirmed] = useState<Reserva | null>(null);
   const [today, setToday] = useState<Date | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
 
   useEffect(() => {
     setToday(new Date());
@@ -483,6 +501,7 @@ export default function TurismoPage() {
 
   function openBooking(oferta: OfertaTuristica) {
     const firstIso = dateOptions[0]?.iso || (today ? toIso(addDays(today, 1)) : "");
+    setBookingError(null);
     setForm({
       fecha: firstIso,
       horario: oferta.horarios[0][locale],
@@ -509,35 +528,109 @@ export default function TurismoPage() {
     return oferta.precio * personas;
   }
 
-  function submitBooking(e: React.FormEvent) {
+  async function submitBooking(e: React.FormEvent) {
     e.preventDefault();
-    if (!selected) return;
+    if (!selected || submitting) return;
+    setBookingError(null);
     const operador = getOperador(selected.operadorId);
-    const fechaLabel = dateOptions.find((d) => d.iso === form.fecha)?.label || form.fecha;
-    const ref = `TUR-${selected.segmento === "regular" ? "R" : "V"}-${Date.now().toString(36).toUpperCase().slice(-5)}`;
-    const reserva: Reserva = {
-      ref,
-      ofertaId: selected.id,
-      ofertaNombre: selected.nombre,
-      operadorNombre: operador?.nombre ?? selected.operadorId,
-      segmento: selected.segmento,
-      fecha: form.fecha,
-      fechaLabel,
-      horario: form.horario,
-      personas: form.personas,
-      total: totalEstimado(selected, form.personas),
-      unidad: selected.unidadPrecio,
-      nombre: form.nombre.trim(),
-      telefono: form.telefono.trim(),
-      createdAt: new Date().toISOString(),
-    };
-    setBookings((prev) => [reserva, ...prev]);
-    setConfirmed(reserva);
-    setSelected(null);
-    window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 60);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          offerId: selected.id,
+          segment: selected.segmento,
+          date: form.fecha,
+          slot: form.horario,
+          people: form.personas,
+          name: form.nombre.trim(),
+          phone: form.telefono.trim(),
+          locale,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as
+        | {
+            ok?: boolean;
+            error?: string;
+            booking?: {
+              reference: string;
+              status: "solicitada" | "confirmada";
+              paymentStatus: string;
+              checkoutUrl: string | null;
+              cancelToken: string;
+              estimatedTotal: number;
+            };
+          }
+        | null;
+      if (!res.ok || !data?.ok || !data.booking) {
+        setBookingError(
+          res.status === 429
+            ? locale === "gl"
+              ? "Demasiadas peticións. Espera uns segundos e téntao de novo."
+              : locale === "en"
+              ? "Too many requests. Wait a few seconds and try again."
+              : "Demasiadas peticiones. Espera unos segundos e inténtalo de nuevo."
+            : data?.error || copy.errorGeneric
+        );
+        return;
+      }
+      const b = data.booking;
+      const fechaLabel = dateOptions.find((d) => d.iso === form.fecha)?.label || form.fecha;
+      const reserva: Reserva = {
+        ref: b.reference,
+        ofertaId: selected.id,
+        ofertaNombre: selected.nombre,
+        operadorNombre: operador?.nombre ?? selected.operadorId,
+        segmento: selected.segmento,
+        fecha: form.fecha,
+        fechaLabel,
+        horario: form.horario,
+        personas: form.personas,
+        total: typeof b.estimatedTotal === "number" ? b.estimatedTotal : totalEstimado(selected, form.personas),
+        unidad: selected.unidadPrecio,
+        nombre: form.nombre.trim(),
+        telefono: form.telefono.trim(),
+        createdAt: new Date().toISOString(),
+        cancelToken: b.cancelToken,
+        status: b.status,
+        paymentStatus: b.paymentStatus,
+      };
+      setBookings((prev) => [reserva, ...prev]);
+      setConfirmed(reserva);
+      setSelected(null);
+      if (b.checkoutUrl && /^https:\/\/checkout\.stripe\.com\//.test(b.checkoutUrl)) {
+        window.location.assign(b.checkoutUrl);
+        return;
+      }
+      window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 60);
+    } catch {
+      setBookingError(copy.errorGeneric);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
-  function deleteBooking(ref: string) {
+  async function deleteBooking(ref: string) {
+    const target = bookings.find((b) => b.ref === ref);
+    if (target?.cancelToken) {
+      try {
+        const res = await fetch("/api/bookings", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reference: ref, cancelToken: target.cancelToken }),
+        });
+        if (!res.ok && res.status !== 404) {
+          const data = (await res.json().catch(() => null)) as { error?: string } | null;
+          setBookingError(data?.error || copy.cancelError);
+          return;
+        }
+      } catch {
+        setBookingError(copy.cancelOffline);
+        return;
+      }
+    }
+    setBookingError(null);
     setBookings((prev) => prev.filter((b) => b.ref !== ref));
     setConfirmed((prev) => (prev && prev.ref === ref ? null : prev));
   }
@@ -569,6 +662,9 @@ export default function TurismoPage() {
         </h1>
         <p className="mt-2 text-white/60 max-w-3xl leading-relaxed">{copy.desc}</p>
       </div>
+
+      {/* IPS compacto para actividades en auga */}
+      <IpsBoard variant="compact" zoneIds={["arosa", "vigo", "pontevedra", "bocana-vigo", "costa-morte", "fisterra"]} className="mb-6" />
 
       {/* Confirmation banner */}
       {confirmed && (
@@ -642,6 +738,11 @@ export default function TurismoPage() {
             </div>
             <p className="text-xs text-white/50">{copy.myDesc}</p>
           </div>
+          {bookingError && (
+            <p className="mb-3 rounded-lg border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-100" role="alert">
+              {bookingError}
+            </p>
+          )}
           <div className="grid gap-3 md:grid-cols-2">
             {bookings.map((b) => (
               <div key={b.ref} className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
@@ -1216,6 +1317,12 @@ export default function TurismoPage() {
                 </p>
               </div>
 
+              {bookingError && (
+                <p className="rounded-lg border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-100" role="alert" data-testid="booking-error">
+                  {bookingError}
+                </p>
+              )}
+
               <div className="flex flex-col-reverse sm:flex-row gap-2">
                 <button
                   type="button"
@@ -1226,12 +1333,14 @@ export default function TurismoPage() {
                 </button>
                 <button
                   type="submit"
+                  disabled={submitting}
+                  data-testid="booking-submit"
                   className={cn(
-                    "w-full flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-ocean-950 transition",
+                    "w-full flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-ocean-950 transition disabled:cursor-not-allowed disabled:opacity-60",
                     selected.segmento === "regular" ? "bg-violet-300 hover:bg-violet-200" : "bg-cyan-electric hover:bg-cyan-glow"
                   )}
                 >
-                  {selected.segmento === "regular" ? copy.submitRegular : copy.submitPuntual}
+                  {submitting ? copy.sending : selected.segmento === "regular" ? copy.submitRegular : copy.submitPuntual}
                 </button>
               </div>
               <p className="text-[10px] text-white/35 text-center leading-relaxed">{copy.demoNote}</p>
