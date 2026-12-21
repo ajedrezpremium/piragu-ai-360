@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Activity, Landmark, Shield, Wrench, Compass, ArrowRight, Wind, Thermometer, AlertTriangle, Waves, MapPin, ChevronRight, User, Users, Ship, Building2, BookOpen, Images, Radio } from "lucide-react";
+import { Activity, Landmark, Shield, ShieldCheck, Wrench, Compass, ArrowRight, Wind, Thermometer, AlertTriangle, Waves, MapPin, ChevronRight, User, Users, Ship, Building2, BookOpen, Images } from "lucide-react";
 import { riosEstado, kpis } from "@/lib/data/mock";
 import { DIRECTORIO_STATS } from "@/lib/data/directorio";
 import { GALERIA } from "@/lib/data/galeria";
@@ -13,7 +13,7 @@ import { useSettings, type Locale } from "@/components/SettingsProvider";
 
 const COPY = {
   gl: {
-    badge: "Plataforma axéntica · Demo v2.0",
+    badge: "Plataforma axéntica · v3.0",
     heroDesc: "A plataforma oficial de innovación para a ",
     heroDesc2: " e ",
     heroDesc3: ". Cinco módulos estratéxicos, un axente intelixente. Todo en galego, español e inglés.",
@@ -21,7 +21,7 @@ const COPY = {
     enterAsBtn: "Entrar como",
     stats: ["Clubs federados", "Licenzas activas", "Embarcacións na auga", "Reservas hoxe"],
     live: "Estado en vivo · Rías de Galicia",
-    liveSub: "Datos demo · Conecta MeteoGalicia en produción",
+    liveSub: "Datos orientativos · IPS real en /seguridad",
     liveTag: "EN VIVO",
     alertTitle: "Alerta Costa da Morte:",
     alertText: "vento 28 km/h e ondada 1.4 m. Recoméndase non saír ao mar. Consulta MeteoGalicia.",
@@ -32,13 +32,13 @@ const COPY = {
     agentKicker: "Axente axéntico",
     agentTitle: "Un cerebro, cinco especialistas. ",
     agentDesc: "O orquestrador detecta a túa intención e conéctate co subaxente axeitado: rendemento, xestión de club, seguridade, inventario ou turismo. Responde en galego, español ou inglés. Motor LLM con fallback gratuíto (Groq → OpenRouter → Gemini → Grok).",
-    v2Kicker: "Novidades V2.0",
-    v2Title: "Coñece, descubre e protexe o piragüismo",
-    v2Desc: "Tres novas capacidades intégrase cos cinco módulos e co agente PIRAGU AI para levar a plataforma ao seguinte nivel.",
+    v2Kicker: "Novidades V3.0",
+    v2Title: "Seguridade real na auga, reservas e app instalable",
+    v2Desc: "IPS con meteoroloxía real (Open-Meteo), check-in/out e SOS persistidos, reservas reais e PWA offline, xunto co directorio, a galería e as balizas GPS.",
     v2Cards: [
       { tag: "Directorio", title: "Organismos, clubs e escolas", desc: "Fichas de Galicia, España e internacional con busca, filtros, web e contacto.", cta: "Explorar directorio" },
       { tag: "Galería", title: "Galería visual do piragüismo", desc: "Ilustracións das rías, embalses, ríos, clubs e competicións con visor accesible.", cta: "Abrir galería" },
-      { tag: "Balizas GPS", title: "Seguimento e zonas perigosas", desc: "Cada piragua en adestramento ou ocio, con avisos de proximidade a zonas de risco.", cta: "Ver balizas" },
+      { tag: "IPS + Balizas GPS", title: "Seguridade real e zonas perigosas", desc: "IPS con meteoroloxía real, check-in/out, SOS e seguimento de balizas con avisos de proximidade.", cta: "Ver seguridade" },
     ],
     agentAlways: "Sempre dispoñible na esquina ↘",
     agentAsk: "Pulsa o botón flotante para falar co axente agora mesmo.",
@@ -57,7 +57,7 @@ const COPY = {
     ],
   },
   es: {
-    badge: "Plataforma agéntica · Demo v2.0",
+    badge: "Plataforma agéntica · v3.0",
     heroDesc: "La plataforma oficial de innovación para la ",
     heroDesc2: " y ",
     heroDesc3: ". Cinco módulos estratégicos, un agente inteligente. Todo en gallego, español e inglés.",
@@ -65,7 +65,7 @@ const COPY = {
     enterAsBtn: "Entrar como",
     stats: ["Clubes federados", "Licencias activas", "Embarcaciones en agua", "Reservas hoy"],
     live: "Estado en vivo · Rías de Galicia",
-    liveSub: "Datos demo · Conecta MeteoGalicia en producción",
+    liveSub: "Datos orientativos · IPS real en /seguridad",
     liveTag: "EN VIVO",
     alertTitle: "Alerta Costa da Morte:",
     alertText: "viento 28 km/h y oleaje 1.4 m. Se recomienda no salir al mar. Consulta MeteoGalicia.",
@@ -76,13 +76,13 @@ const COPY = {
     agentKicker: "Agente agéntico",
     agentTitle: "Un cerebro, cinco especialistas. ",
     agentDesc: "El orquestador detecta tu intención y te conecta con el subagente adecuado: rendimiento, gestión de club, seguridad, inventario o turismo. Responde en gallego, español o inglés. Motor LLM con fallback gratuito (Groq → OpenRouter → Gemini → Grok).",
-    v2Kicker: "Novedades V2.0",
-    v2Title: "Conoce, descubre y protege el piragüismo",
-    v2Desc: "Tres nuevas capacidades se integran con los cinco módulos y con el agente PIRAGU AI para llevar la plataforma al siguiente nivel.",
+    v2Kicker: "Novedades V3.0",
+    v2Title: "Seguridad real en el agua, reservas y app instalable",
+    v2Desc: "IPS con meteorología real (Open-Meteo), check-in/out y SOS persistidos, reservas reales y PWA offline, junto con el directorio, la galería y las balizas GPS.",
     v2Cards: [
       { tag: "Directorio", title: "Organismos, clubes y escuelas", desc: "Fichas de Galicia, España e internacional con búsqueda, filtros, web y contacto.", cta: "Explorar directorio" },
       { tag: "Galería", title: "Galería visual del piragüismo", desc: "Ilustraciones de las rías, embalses, ríos, clubes y competiciones con visor accesible.", cta: "Abrir galería" },
-      { tag: "Balizas GPS", title: "Seguimiento y zonas peligrosas", desc: "Cada piragua en entrenamiento u ocio, con avisos de proximidad a zonas de riesgo.", cta: "Ver balizas" },
+      { tag: "IPS + Balizas GPS", title: "Seguridad real y zonas peligrosas", desc: "IPS con meteorología real, check-in/out, SOS y seguimiento de balizas con avisos de proximidad.", cta: "Ver seguridad" },
     ],
     agentAlways: "Siempre disponible en la esquina ↘",
     agentAsk: "Pulsa el botón flotante para hablar con el agente ahora mismo.",
@@ -101,7 +101,7 @@ const COPY = {
     ],
   },
   en: {
-    badge: "Agentic platform · Demo v2.0",
+    badge: "Agentic platform · v3.0",
     heroDesc: "The official innovation platform for the ",
     heroDesc2: " and ",
     heroDesc3: ". Five strategic modules, one intelligent agent. Available in Galician, Spanish and English.",
@@ -109,7 +109,7 @@ const COPY = {
     enterAsBtn: "Enter as",
     stats: ["Federated clubs", "Active licenses", "Boats on water", "Bookings today"],
     live: "Live status · Galician Rias",
-    liveSub: "Demo data · Connect MeteoGalicia in production",
+    liveSub: "Indicative data · Live IPS at /seguridad",
     liveTag: "LIVE",
     alertTitle: "Costa da Morte alert:",
     alertText: "wind 28 km/h and 1.4 m waves. Going out to sea is not recommended. Check MeteoGalicia.",
@@ -120,13 +120,13 @@ const COPY = {
     agentKicker: "Agentic assistant",
     agentTitle: "One brain, five specialists. ",
     agentDesc: "The orchestrator detects your intent and connects you to the right sub-agent: performance, club ops, safety, inventory or tourism. Responds in Galician, Spanish or English. LLM engine with free fallback (Groq → OpenRouter → Gemini → Grok).",
-    v2Kicker: "What's new in V2.0",
-    v2Title: "Discover and protect the paddling world",
-    v2Desc: "Three new capabilities join the five modules and the PIRAGU AI agent to take the platform to the next level.",
+    v2Kicker: "What's new in V3.0",
+    v2Title: "Real water safety, bookings and an installable app",
+    v2Desc: "IPS with real weather (Open-Meteo), persisted check-in/out and SOS, real bookings and an offline PWA, alongside the directory, gallery and GPS beacons.",
     v2Cards: [
       { tag: "Directory", title: "Organisations, clubs and schools", desc: "Profiles from Galicia, Spain and worldwide with search, filters, website and contact details.", cta: "Explore directory" },
       { tag: "Gallery", title: "Canoeing visual gallery", desc: "Illustrations of estuaries, reservoirs, rivers, clubs and competitions with an accessible viewer.", cta: "Open gallery" },
-      { tag: "GPS beacons", title: "Tracking and hazard zones", desc: "Every training or leisure boat, with proximity alerts for dangerous areas.", cta: "View beacons" },
+      { tag: "IPS + GPS beacons", title: "Real safety and hazard zones", desc: "IPS with real weather, check-in/out, SOS and beacon tracking with proximity alerts.", cta: "View safety" },
     ],
     agentAlways: "Always available in the corner ↘",
     agentAsk: "Press the floating button to talk to the agent right now.",
@@ -209,8 +209,8 @@ export default function HomePage() {
       ...t.v2Cards[1],
     },
     {
-      href: "/balizas",
-      icon: Radio,
+      href: "/seguridad",
+      icon: ShieldCheck,
       image: "/galeria/balizas-gps.svg",
       imageAlt: settings.locale === "en" ? "GPS beacons map illustration" : settings.locale === "gl" ? "Ilustración do mapa de balizas GPS" : "Ilustración del mapa de balizas GPS",
       meta: v2Meta.beacons(BALIZAS_INICIALES.length, ZONAS_PELIGROSAS.length),
