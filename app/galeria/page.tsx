@@ -14,7 +14,7 @@ import { useSettings, type Locale } from "@/components/SettingsProvider";
 
 const COPY = {
   gl: {
-    kicker: "V2.0 · Galería visual",
+    kicker: "V3.0 · Galería visual",
     title: "Galería do piragüismo galego",
     desc: "Un percorrido visual polas rías, embalses, ríos e clubs de Galicia: sprint, kayak de mar, slalom, natureza, base e eventos. Ilustracións vectoriais lixeiras e accesibles.",
     all: "Todas",
@@ -29,7 +29,7 @@ const COPY = {
     note: "Ilustracións vectoriais orixinais creadas para a demo de PIRAGU AI 360. As imaxes cárganse localmente e non dependen de servizos externos.",
   },
   es: {
-    kicker: "V2.0 · Galería visual",
+    kicker: "V3.0 · Galería visual",
     title: "Galería del piragüismo gallego",
     desc: "Un recorrido visual por las rías, embalses, ríos y clubes de Galicia: sprint, kayak de mar, slalom, naturaleza, base y eventos. Ilustraciones vectoriales ligeras y accesibles.",
     all: "Todas",
@@ -44,7 +44,7 @@ const COPY = {
     note: "Ilustraciones vectoriales originales creadas para la demo de PIRAGU AI 360. Las imágenes se cargan localmente y no dependen de servicios externos.",
   },
   en: {
-    kicker: "V2.0 · Visual gallery",
+    kicker: "V3.0 · Visual gallery",
     title: "Galician canoeing gallery",
     desc: "A visual journey through Galicia's estuaries, reservoirs, rivers and clubs: sprint, sea kayaking, slalom, nature, grassroots and events. Lightweight, accessible vector illustrations.",
     all: "All",

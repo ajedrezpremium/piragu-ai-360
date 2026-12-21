@@ -60,7 +60,7 @@ Rógase confirmación de asistencia antes das 48 horas previas.
 
 Saúdos cordiais,
 A Directiva do Club
-(Documento xerado por PIRAGU AI 360 - Demo v2.0)`);
+(Documento xerado por PIRAGU AI 360 - v3.0)`);
     } else {
       setGenerado(`ACTA DE REUNIÓN
 Club (demo) · Fegapiraguismo
@@ -87,7 +87,7 @@ Sen máis asuntos que tratar, levántase a sesión.
 
 A secretaría,
 [Nome]
-(Documento xerado por PIRAGU AI 360 - Demo v2.0)`);
+(Documento xerado por PIRAGU AI 360 - v3.0)`);
     }
   }
 

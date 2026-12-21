@@ -31,7 +31,7 @@ import { useSettings, type Locale } from "@/components/SettingsProvider";
 
 const COPY = {
   gl: {
-    kicker: "V2.0 · Rede de piragüismo",
+    kicker: "V3.0 · Rede de piragüismo",
     title: "Directorio de organismos, clubes e escolas",
     desc: "Atopa federacións, organismos, clubs e escolas de piragüismo en Galicia, España e no ámbito internacional. Fichas con contacto, web e etiquetas para orientar a túa práctica ou xestión.",
     searchLabel: "Buscar no directorio",
@@ -59,7 +59,7 @@ const COPY = {
     cta: "Suxerir unha entidade",
   },
   es: {
-    kicker: "V2.0 · Red de piragüismo",
+    kicker: "V3.0 · Red de piragüismo",
     title: "Directorio de organismos, clubes y escuelas",
     desc: "Encuentra federaciones, organismos, clubes y escuelas de piragüismo en Galicia, España y el ámbito internacional. Fichas con contacto, web y etiquetas para orientar tu práctica o gestión.",
     searchLabel: "Buscar en el directorio",
@@ -87,7 +87,7 @@ const COPY = {
     cta: "Sugerir una entidad",
   },
   en: {
-    kicker: "V2.0 · Canoeing network",
+    kicker: "V3.0 · Canoeing network",
     title: "Directory of organisations, clubs and schools",
     desc: "Find canoeing federations, organisations, clubs and schools in Galicia, Spain and worldwide. Profiles include contact details, website and tags to guide your paddling or club management.",
     searchLabel: "Search the directory",

@@ -66,7 +66,7 @@ type GeoState =
 
 const COPY = {
   gl: {
-    kicker: "V2.0 · Seguridade intelixente",
+    kicker: "V3.0 · Seguridade intelixente",
     title: "Balizas GPS e zonas perigosas",
     desc: "Seguimento xeolocalizado de cada piragua —adestramento, ocio e competición— cun mapa de zonas perigosas e avisos de proximidade. Demo con posicións simuladas e cálculo real de distancias.",
     live: "EN VIVO",
@@ -148,7 +148,7 @@ const COPY = {
     demoNote: "Demo: as posicións das balizas son simuladas e as distancias a zonas perigosas calcúlanse con Haversine. Nunha contorna real, as balizas enviarían telemetría a Supabase e as alertas ao responsable de seguridade.",
   },
   es: {
-    kicker: "V2.0 · Seguridad inteligente",
+    kicker: "V3.0 · Seguridad inteligente",
     title: "Balizas GPS y zonas peligrosas",
     desc: "Seguimiento geolocalizado de cada piragua —entrenamiento, ocio y competición— con un mapa de zonas peligrosas y avisos de proximidad. Demo con posiciones simuladas y cálculo real de distancias.",
     live: "EN VIVO",
@@ -230,7 +230,7 @@ const COPY = {
     demoNote: "Demo: las posiciones de las balizas son simuladas y las distancias a zonas peligrosas se calculan con Haversine. En un entorno real, las balizas enviarían telemetría a Supabase y las alertas al responsable de seguridad.",
   },
   en: {
-    kicker: "V2.0 · Smart safety",
+    kicker: "V3.0 · Smart safety",
     title: "GPS beacons and hazard zones",
     desc: "Geolocated tracking for every boat —training, leisure and competition— with a hazard-zone map and proximity warnings. Demo with simulated positions and real distance calculations.",
     live: "LIVE",
