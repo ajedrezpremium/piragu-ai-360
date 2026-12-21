@@ -209,7 +209,7 @@ export function retrieveTurismoContext(query: string): string {
     ...ofertas.map(turismoLinea),
     "Operadores relevantes:",
     ...operadores.map((op) => `- ${op.nombre} · ${op.tipo} · ${op.ciudad} (${op.zona}) · ${op.verificada ? "verificada" : "ficha orientativa demo"}`),
-    "Reserva rápida: en /turismo se elige oferta, fecha, turno y plazas y se confirma en un paso; para residentes hay cursos mensuales, bonos y entrenamiento regular. Las solicitudes de la demo se guardan en 'Mis reservas' del navegador (no se envían); en producción se persisten en Supabase (tourism_bookings) y se notifica al operador. Precios y plazas son orientativos: confirmar disponibilidad y seguro con el operador; chaleco obligatorio y revisar MeteoGalicia/112.",
+    "Reserva rápida (v3.0): en /turismo se elige oferta, fecha, turno y plazas y se confirma en un paso; la solicitud se envía a POST /api/bookings y se persiste en Supabase (tourism_bookings) con una referencia TUR-V-… o TUR-R-… y un token de cancelación. Si Stripe está configurado se ofrece pago con Checkout; sin claves queda como solicitud (paymentStatus no_requerido). Para residentes hay cursos mensuales, bonos y entrenamiento regular. Precios y plazas son orientativos: confirmar disponibilidad y seguro con el operador; chaleco obligatorio y revisar MeteoGalicia/112.",
   ].join("\n");
 }
 
@@ -249,7 +249,7 @@ export function demoTurismoSummary(query = ""): string {
     "**Clubes, escuelas y operadores:**",
     ...operadores.map((op) => `- ${op.nombre} · ${op.tipo} · ${op.ciudad} (${op.zona}).`),
     "",
-    "**Reserva rápida:** en **/turismo** eliges oferta, fecha, turno y plazas y confirmas en un paso (queda en «Mis reservas» del navegador; en producción se guarda en Supabase y se avisa al operador). Para residentes hay cursos mensuales, bonos y entrenamiento regular. Precios orientativos: confirma disponibilidad y seguro con el operador; chaleco obligatorio y revisa MeteoGalicia/112.",
+    "**Reserva rápida (v3.0):** en **/turismo** eliges oferta, fecha, turno y plazas y confirmas en un paso; la solicitud se envía a `/api/bookings` y se persiste en Supabase (con referencia `TUR-V-…` o `TUR-R-…` y token de cancelación). Si Stripe está configurado se ofrece pago con Checkout; sin claves queda como solicitud. Para residentes hay cursos mensuales, bonos y entrenamiento regular. Precios orientativos: confirma disponibilidad y seguro con el operador; chaleco obligatorio y revisa MeteoGalicia/112.",
   ].join("\n");
 }
 
