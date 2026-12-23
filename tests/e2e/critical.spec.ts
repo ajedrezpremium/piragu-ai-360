@@ -416,6 +416,16 @@ test.describe("PIRAGU AI 360 · v3.0 crítico", () => {
     expect(extra.status()).toBe(400);
   });
 
+  test("API admin seed: solo POST y protegido por token (nunca siembra sin autorización)", async ({ request }) => {
+    const get = await request.get("/api/admin/seed");
+    expect(get.status()).toBe(405);
+    expect((await get.json()).ok).toBe(false);
+    const post = await request.post("/api/admin/seed");
+    // 401 si hay ADMIN_TOKEN configurado, 503 si no; nunca 2xx sin token.
+    expect([401, 503]).toContain(post.status());
+    expect((await post.json()).ok).toBe(false);
+  });
+
   test("UI seguridad: check-in real, IPS en directo (fixture), check-out y aviso SOS con protocolo", async ({
     page,
     request,

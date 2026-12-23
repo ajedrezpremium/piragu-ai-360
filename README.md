@@ -48,6 +48,7 @@ Motor multi-proveedor (`lib/llm/engine.ts`): **Groq → OpenRouter → Gemini �
 |---|---|---|
 | `GET` | `/api/safety/ips` | IPS de las 12 zonas con meteo real y anulaciones activas (`Cache-Control: no-store`). |
 | `GET` / `POST` | `/api/safety/overrides` | Lista activas / crea anulación (cabecera `x-admin-token`, motivo, caducidad ≤ 6 h). |
+| `POST` | `/api/admin/seed` | Siembra idempotente del catálogo de `lib/data/*` en Supabase (cabecera `x-admin-token` = `ADMIN_TOKEN`). Devuelve recuento por tabla. |
 | `GET` / `POST` / `PATCH` | `/api/checkins` | Listado público sin PII sensible / alta (201 + `closeToken`) / check-out con token. |
 | `POST` / `PATCH` | `/api/sos` | Alta de aviso SOS (201 + protocolo) / cancelación con token. |
 | `POST` / `DELETE` | `/api/bookings` | Crear solicitud de reserva / cancelar con token. |
