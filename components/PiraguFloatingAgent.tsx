@@ -274,9 +274,8 @@ export function PiraguFloatingAgent() {
     setIsFullscreen((v) => !v);
   }
 
-  useEffect(() => {
-    if (!open) setIsFullscreen(false);
-  }, [open]);
+  // Derivado: en pantalla completa solo mientras el widget está abierto (sin efecto de reset).
+  const effectiveFullscreen = open && isFullscreen;
 
   async function shareApp() {
     const url = typeof window !== "undefined" ? window.location.href : "https://piragu-ai-360.vercel.app";
@@ -295,11 +294,13 @@ export function PiraguFloatingAgent() {
   const quickActions = QUICK_ACTIONS[settings.locale] || QUICK_ACTIONS.es;
 
   return (
-    <div className={cn("fixed z-50", isFullscreen && open ? "inset-3 sm:inset-4" : "bottom-5 right-5")}>
+    <div className={cn("fixed z-50", effectiveFullscreen ? "inset-3 sm:inset-4" : "bottom-5 right-5")}>
       {open && (
         <div className={cn(
           "mb-4 flex flex-col overflow-hidden rounded-2xl border border-cyan-electric/20 bg-ocean-900/95 shadow-2xl shadow-black/40 backdrop-blur-xl",
-          isFullscreen ? "h-full w-full mb-0" : "h-[min(720px,calc(100vh-7rem))] w-[min(430px,calc(100vw-2rem))]"
+          isFullscreen && open
+            ? "h-full w-full mb-0"
+            : "h-[min(720px,calc(100vh-7rem))] w-[min(430px,calc(100vw-2rem))]"
         )}>
           {/* Header */}
           <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-ocean-800 to-ocean-900 px-4 py-3">
@@ -318,7 +319,7 @@ export function PiraguFloatingAgent() {
                 {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
               </button>
               <button onClick={() => setClearConfirm((v) => !v)} className={cn("rounded-md p-1.5 hover:bg-white/10 hover:text-white", clearConfirm ? "bg-rescue/20 text-rescue" : "text-white/50")} title={t("clearChat")} aria-label={t("clearChat")}><Trash2 size={15} /></button>
-              <button onClick={() => setOpen(false)} className="rounded-md p-1.5 text-white/60 hover:bg-white/10 hover:text-white" aria-label={t("closeAgent")}><X size={18} /></button>
+              <button onClick={() => { setOpen(false); setIsFullscreen(false); }} className="rounded-md p-1.5 text-white/60 hover:bg-white/10 hover:text-white" aria-label={t("closeAgent")}><X size={18} /></button>
             </div>
           </div>
 

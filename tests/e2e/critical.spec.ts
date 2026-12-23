@@ -1,8 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { OFERTA_TURISTICA } from "../../lib/data/turismo";
 
-const json = { "Content-Type": "application/json" };
-
 function futureMadridDate(daysAhead: number): string {
   const d = new Date(Date.now() + daysAhead * 24 * 60 * 60 * 1000);
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(d);

@@ -34,7 +34,7 @@ export async function createAuthServerClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anonKey) return null;
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   return createSsrServerClient(url, anonKey, {
     cookies: {
       getAll() {

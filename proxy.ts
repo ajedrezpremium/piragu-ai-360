@@ -57,7 +57,7 @@ function applySecurityHeaders(response: NextResponse, csp: string, isHttps: bool
  *  - Refresco de la sesión de Supabase solo si hay cookie de sesión.
  *  - Cabeceras de seguridad también en local (no dependen solo de Vercel).
  */
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (PROTECTED_FILE_RE.test(pathname)) return NextResponse.next();
 

@@ -112,8 +112,8 @@ const JSON_LD = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const nonce = headers().get("x-nonce") ?? undefined;
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="gl" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans antialiased bg-ocean-900 text-foam`}>
@@ -129,7 +129,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           // El navegador oculta el atributo nonce (valor vacío al leerlo), por lo que
           // React vería un desajuste de hidratación falso. Es un script de datos, no ejecutable.
           suppressHydrationWarning
-          // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         <SettingsProvider>

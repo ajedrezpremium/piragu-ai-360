@@ -1,7 +1,7 @@
 # PIRAGU AI 360
 
 > Plataforma agéntica de innovación para la **Federación Galega de Piragüismo** (@fegapiraguismo) y el programa **Business Factory Sport (BFSport)**.
-> **v3.0 (bloque 1)** — Next.js 14 + Supabase + Vercel + motor LLM multi-proveedor con fallback gratuito.
+> **v3.0 (bloque 1)** — Next.js 16 + React 19 + Supabase + Vercel + motor LLM multi-proveedor con fallback gratuito.
 
 ![Stack](https://img.shields.io/badge/Next.js-14-black) ![Supabase](https://img.shields.io/badge/Supabase-ready-3ECF8E) ![Vercel](https://img.shields.io/badge/Vercel-ready-black) ![Version](https://img.shields.io/badge/release-v3.0-0ea5e9) ![License](https://img.shields.io/badge/license-MIT-blue)
 
