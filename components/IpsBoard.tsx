@@ -46,6 +46,9 @@ type Copy = {
   compactDetail: string;
   none: string;
   officialPending: string;
+  officialTitle: string;
+  officialNone: string;
+  officialUntil: string;
 };
 
 const COPY: Record<IpsLocale, Copy> = {
@@ -68,7 +71,10 @@ const COPY: Record<IpsLocale, Copy> = {
     retry: "Reintentar",
     compactDetail: "Ver detalle por zona",
     none: "Sen zonas para mostrar",
-    officialPending: "Avisos oficiais AEMET/MeteoGalicia aínda non integrados",
+    officialPending: "Avisos oficiais non dispoñibles agora mesmo",
+    officialTitle: "Avisos oficiais AEMET",
+    officialNone: "Sen avisos oficiais activos para Galicia",
+    officialUntil: "ata",
   },
   es: {
     title: "Índice de Peligrosidad de Salida (IPS)",
@@ -89,7 +95,10 @@ const COPY: Record<IpsLocale, Copy> = {
     retry: "Reintentar",
     compactDetail: "Ver detalle por zona",
     none: "No hay zonas para mostrar",
-    officialPending: "Avisos oficiales AEMET/MeteoGalicia aún no integrados",
+    officialPending: "Avisos oficiales no disponibles ahora mismo",
+    officialTitle: "Avisos oficiales AEMET",
+    officialNone: "Sin avisos oficiales activos para Galicia",
+    officialUntil: "hasta",
   },
   en: {
     title: "Departure Hazard Index (IPS)",
@@ -110,7 +119,10 @@ const COPY: Record<IpsLocale, Copy> = {
     retry: "Retry",
     compactDetail: "See per-zone detail",
     none: "No zones to display",
-    officialPending: "Official AEMET/MeteoGalicia warnings not yet integrated",
+    officialPending: "Official warnings unavailable right now",
+    officialTitle: "Official AEMET warnings",
+    officialNone: "No active official warnings for Galicia",
+    officialUntil: "until",
   },
 };
 
@@ -131,6 +143,30 @@ const LEVEL_BADGE: Record<IpsLevel, string> = {
   2: "border-orange-400/40 bg-orange-500/20 text-orange-200",
   3: "border-rose-400/50 bg-rose-500/25 text-rose-100",
 };
+
+const SEVERITY_CHIP: Record<"amarilla" | "naranja" | "roja", string> = {
+  amarilla: "border-amber-400/40 bg-amber-400/15 text-amber-200",
+  naranja: "border-orange-400/40 bg-orange-500/20 text-orange-200",
+  roja: "border-rose-400/50 bg-rose-500/25 text-rose-100",
+};
+
+/** Traduce el evento CAP de Meteoalarm a una etiqueta corta localizada. */
+export function officialEventLabel(event: string, locale: IpsLocale): string {
+  const e = event.toLowerCase();
+  const table: Array<[RegExp, [string, string, string]]> = [
+    [/coast/, ["Aviso costeiro", "Aviso costero", "Coastal warning"]],
+    [/wind/, ["Aviso por vento", "Aviso por viento", "Wind warning"]],
+    [/fog/, ["Aviso por néboa", "Aviso por niebla", "Fog warning"]],
+    [/rain/, ["Aviso por choiva", "Aviso por lluvia", "Rain warning"]],
+    [/snow/, ["Aviso por neve", "Aviso por nieve", "Snow warning"]],
+    [/thunder/, ["Aviso por trebón", "Aviso por tormenta", "Thunderstorm warning"]],
+    [/high temperature|heat/, ["Aviso por calor", "Aviso por calor", "Heat warning"]],
+    [/low temperature|cold/, ["Aviso por frío", "Aviso por frío", "Cold warning"]],
+    [/avalanche/, ["Aviso por aludes", "Aviso por aludes", "Avalanche warning"]],
+  ];
+  for (const [re, labels] of table) if (re.test(e)) return locale === "gl" ? labels[0] : locale === "en" ? labels[2] : labels[1];
+  return event;
+}
 
 export function formatIpsTime(iso: string | null | undefined, locale: IpsLocale): string {
   if (!iso) return "—";
@@ -163,6 +199,7 @@ export function IpsBoardView({ ips, variant = "full", zoneIds, className, headin
   const [openZone, setOpenZone] = useState<string | null>(null);
 
   const zones: ZoneIpsPayload[] = (ips.data?.zones ?? []).filter((z) => !zoneIds || zoneIds.includes(z.zone.id));
+  const notes = ips.data?.notes;
 
   const updatedLabel = ips.data
     ? `${copy.updated} ${formatIpsTime(ips.data.fetchedAt, locale)} · ${copy.provider}: ${ips.data.source}`
@@ -426,9 +463,37 @@ export function IpsBoardView({ ips, variant = "full", zoneIds, className, headin
 
       <div className="mt-4 flex flex-col gap-1 border-t border-white/5 pt-3 text-[11px] text-white/45">
         <p>{IPS_LEGEND[locale]}</p>
-        <p className="flex items-center gap-1.5">
-          <AlertTriangle size={11} className="text-amber-300/80" /> {copy.officialPending}.
-        </p>
+        <div data-testid="official-alerts">
+          <p className="flex flex-wrap items-center gap-1.5">
+            <AlertTriangle size={11} className="text-amber-300/80" />
+            <span className="text-white/60">{copy.officialTitle}</span>
+            {notes?.officialAlertsIntegrated && notes.officialAlertsSource && (
+              <span className="text-white/35">· {notes.officialAlertsSource}</span>
+            )}
+          </p>
+          {notes?.officialAlertsIntegrated ? (
+            notes.officialAlerts && notes.officialAlerts.length > 0 ? (
+              <ul className="mt-1 space-y-1">
+                {notes.officialAlerts.map((a, i) => (
+                  <li key={`${a.area}-${i}`} className="flex flex-wrap items-center gap-1.5">
+                    <span className={cn("rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase", SEVERITY_CHIP[a.severity])}>
+                      {a.severity}
+                    </span>
+                    <span className="text-white/70">{officialEventLabel(a.event, locale)}</span>
+                    <span className="text-white/40">
+                      · {a.area}
+                      {a.expires ? ` · ${copy.officialUntil} ${formatIpsTime(a.expires, locale)}` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-1 text-emerald-300/70">{copy.officialNone}</p>
+            )
+          ) : (
+            <p className="mt-1">{copy.officialPending}</p>
+          )}
+        </div>
       </div>
     </section>
   );

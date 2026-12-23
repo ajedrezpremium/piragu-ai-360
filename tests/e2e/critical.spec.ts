@@ -189,7 +189,10 @@ test.describe("PIRAGU AI 360 · v3.0 crítico", () => {
     const data = (await res.json()) as {
       ok: boolean;
       zones: Array<{ zoneId: string; level: number; incomplete: boolean; factors: Array<{ code: string }> }>;
-      notes?: { officialAlertsIntegrated: boolean };
+      notes?: {
+        officialAlertsIntegrated: boolean;
+        officialAlerts?: Array<{ area: string; event: string; severity: string }>;
+      };
     };
     expect(data.ok).toBe(true);
     expect(data.zones.length).toBe(12);
@@ -201,7 +204,17 @@ test.describe("PIRAGU AI 360 · v3.0 crítico", () => {
     const bocana = data.zones.find((z) => z.zoneId === "bocana-vigo");
     expect(bocana).toBeTruthy();
     if (bocana?.incomplete) expect(bocana.level).toBeGreaterThanOrEqual(2);
-    expect(data.notes?.officialAlertsIntegrated).toBe(false);
+    // Avisos oficiales: si la fuente responde se validan; si no hay red, se marca no integrado.
+    expect(typeof data.notes?.officialAlertsIntegrated).toBe("boolean");
+    if (data.notes?.officialAlertsIntegrated) {
+      expect(Array.isArray(data.notes.officialAlerts)).toBe(true);
+      for (const a of data.notes.officialAlerts ?? []) {
+        expect(a.area.length).toBeGreaterThan(0);
+        expect(["amarilla", "naranja", "roja"]).toContain(a.severity);
+      }
+    } else {
+      expect(data.notes?.officialAlerts ?? []).toEqual([]);
+    }
   });
 
   test("API check-in/out: crear, listar sin token, rechazar token incorrecto y cerrar con el correcto", async ({

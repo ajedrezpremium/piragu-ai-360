@@ -11,7 +11,19 @@ export type IpsApiResponse = {
   cacheTtlSec: number;
   zones: ZoneIpsPayload[];
   errors?: string[];
-  notes?: { officialAlertsIntegrated: boolean; disclaimer: string };
+  notes?: {
+    officialAlertsIntegrated: boolean;
+    officialAlertsSource?: string | null;
+    officialAlertsFetchedAt?: string | null;
+    officialAlerts?: Array<{
+      area: string;
+      event: string;
+      severity: "amarilla" | "naranja" | "roja";
+      onset: string | null;
+      expires: string | null;
+    }>;
+    disclaimer: string;
+  };
 };
 
 export type IpsState = {
