@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { kpis, embarcacionesEnAgua, riosEstado, inventarioMaterial } from "@/lib/data/mock";
 import { BALIZAS_INICIALES, ZONAS_PELIGROSAS } from "@/lib/data/balizas";
 import { useSettings } from "@/components/SettingsProvider";
+import { RealKpiPanel } from "@/components/RealKpiPanel";
 
 const COPY = {
   gl: { kicker:"Centro de mando", title:"Panel unificado", desc:"Visión operativa en tempo real · Fegapiraguismo / BFSport", water:"Control na auga", weather:"Alertas meteorolóxicas", quick:"Accesos rápidos", see:"Ver", seeMod:"Ver módulo" },
@@ -118,6 +119,10 @@ export default function DashboardPage() {
             <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-1">{copy.kicker}</p>
             <h1 className="text-2xl sm:text-3xl font-bold text-white">{copy.title}</h1>
             <p className="mt-1 text-sm text-white/55">{copy.desc}</p>
+          </div>
+
+          <div className="mb-6">
+            <RealKpiPanel />
           </div>
 
           {/* KPIs */}

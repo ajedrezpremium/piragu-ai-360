@@ -426,6 +426,54 @@ test.describe("PIRAGU AI 360 · v3.0 crítico", () => {
     expect((await post.json()).ok).toBe(false);
   });
 
+  test("API panel: agrega salidas, reservas y SOS reales del almacén sin PII", async ({ request }) => {
+    const create = await request.post("/api/checkins", {
+      data: {
+        athleteName: "Uxía Panel",
+        boatName: "K1-PANEL-1",
+        boatType: "K1",
+        zone: "Ría de Arousa",
+        etaReturnAt: etaIn(2 * 60 * 60 * 1000),
+      },
+    });
+    expect(create.status()).toBe(201);
+
+    const res = await request.get("/api/panel");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["cache-control"]).toContain("no-store");
+    const data = (await res.json()) as {
+      ok: boolean;
+      persistence: string;
+      checkins: { active: number; delayed: number; returned24h: number; total24h: number };
+      bookings: { requested: number; confirmed: number; cancelled: number; estimatedRevenue: number; upcoming7d: number };
+      sos: { active: number; last24h: number };
+      beacons: { total: number; byStatus: Record<string, number> };
+    };
+    expect(data.ok).toBe(true);
+    expect(data.persistence).toBe("memory");
+    expect(data.checkins.active).toBeGreaterThanOrEqual(1);
+    expect(data.checkins.total24h).toBeGreaterThanOrEqual(1);
+    expect(data.checkins.delayed).toBeGreaterThanOrEqual(0);
+    expect(data.bookings.estimatedRevenue).toBeGreaterThanOrEqual(0);
+    expect(data.sos.active).toBeGreaterThanOrEqual(0);
+    expect(data.beacons.total).toBeGreaterThanOrEqual(0);
+    // Sin PII ni tokens en la respuesta agregada.
+    const raw = JSON.stringify(data);
+    expect(raw).not.toContain("Uxía Panel");
+    expect(raw).not.toContain("K1-PANEL-1");
+  });
+
+  test("UI dashboard: el panel de KPIs reales muestra la persistencia del entorno", async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem("piragu-settings", JSON.stringify({ locale: "es", theme: "dark" }));
+    });
+    await page.goto("/dashboard");
+    const panel = page.getByTestId("real-kpi-panel");
+    await expect(panel).toBeVisible();
+    await expect(page.getByTestId("panel-persistence")).toContainText("Memoria");
+    await expect(panel).toContainText("Salidas en el agua");
+  });
+
   test("UI seguridad: check-in real, IPS en directo (fixture), check-out y aviso SOS con protocolo", async ({
     page,
     request,
