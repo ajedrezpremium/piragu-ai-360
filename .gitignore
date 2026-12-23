@@ -41,3 +41,6 @@ next-env.d.ts
 # local secrets
 .env.txt
 .env*.txt
+
+# backups locales (pueden contener datos personales: nunca a git)
+/backups

@@ -94,6 +94,7 @@ npm test              # Tests unitarios (Vitest): IPS, validación, seguridad
 npm run build         # Build de producción
 npm run test:e2e      # E2E (Playwright) contra build de producción en modo memoria
 npm run battery       # Batería de 50 preguntas contra el agente (opcional)
+node scripts/backup-supabase.mjs  # Backup lógico de Supabase a backups/ (ignorado por git)
 ```
 
 Los E2E usan `playwright.config.ts`: arrancan `next start` en el puerto 3100 con `PIRAGU_FORCE_MEMORY=1`, sin tocar Supabase ni necesitar claves externas. La primera vez: `npx playwright install chromium`.
