@@ -16,7 +16,7 @@ export function Footer() {
               e o programa Business Factory Sport (BFSport). v3.0 con seguridade real na auga (IPS, check-in/out,
               SOS), reservas de turismo náutico, directorio, galería e balizas GPS.
             </p>
-            <p className="mt-4 text-xs text-white/40">
+            <p className="mt-4 text-xs text-white/55">
               Galicia · Piragüismo · IA aplicada
             </p>
           </div>
@@ -57,10 +57,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40">
+        <div className="mt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55">
           <div>
             <p>© {new Date().getFullYear()} PIRAGU AI 360 · Federación Galega de Piragüismo (FEGAPI) / BFSport. Todos los derechos reservados.</p>
-            <p className="mt-1 text-white/35">Desarrollado por <span className="text-cyan-electric/80 font-medium">CHESS AI AGENCY</span></p>
+            <p className="mt-1 text-white/55">Desarrollado por <span className="text-cyan-electric/80 font-medium">CHESS AI AGENCY</span></p>
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-2">
             <Link href="/legal" className="hover:text-white/70 transition">Términos legales</Link>

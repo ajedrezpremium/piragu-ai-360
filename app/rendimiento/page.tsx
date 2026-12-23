@@ -76,18 +76,18 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
           {/* Upload area */}
           <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-5">
             <h2 className="font-semibold text-white mb-1 flex items-center gap-2"><Upload size={18} className="text-cyan-electric" /> {copy.upload}</h2>
-            <p className="text-xs text-white/45 mb-4">{copy.uploadDesc}</p>
+            <p className="text-xs text-white/55 mb-4">{copy.uploadDesc}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-white/[0.02] px-4 py-8 text-center hover:border-cyan-electric/40 hover:bg-cyan-electric/5 transition">
                 <Video size={28} className="text-cyan-electric/70" />
                 <span className="text-sm text-white/80">{copy.upVideo}</span>
-                <span className="text-[11px] text-white/40">MP4, MOV · máx 500MB</span>
+                <span className="text-[11px] text-white/55">MP4, MOV · máx 500MB</span>
                 <input type="file" accept="video/*" className="hidden" onChange={(e) => setFileName(e.target.files?.[0]?.name || null)} />
               </label>
               <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-white/[0.02] px-4 py-8 text-center hover:border-cyan-electric/40 hover:bg-cyan-electric/5 transition">
                 <FileUp size={28} className="text-cyan-electric/70" />
                 <span className="text-sm text-white/80">{copy.upGpx}</span>
-                <span className="text-[11px] text-white/40">GPX, TCX, FIT</span>
+                <span className="text-[11px] text-white/55">GPX, TCX, FIT</span>
                 <input type="file" accept=".gpx,.tcx,.fit,.csv" className="hidden" onChange={(e) => setFileName(e.target.files?.[0]?.name || null)} />
               </label>
             </div>
@@ -101,7 +101,7 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
                 <h2 className="font-semibold text-white flex items-center gap-2"><Gauge size={18} className="text-cyan-electric" /> {copy.metrics}</h2>
-                <p className="text-xs text-white/45 mt-0.5">{copy.metricsDesc}</p>
+                <p className="text-xs text-white/55 mt-0.5">{copy.metricsDesc}</p>
               </div>
               <select
                 value={selected.deportista + selected.fecha}
@@ -132,7 +132,7 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
               <p className="text-xs text-white/50 mb-3">Comparativa rápida (sesiones recientes)</p>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs">
-                  <thead className="text-white/40">
+                  <thead className="text-white/55">
                     <tr>
                       <th className="text-left py-1.5 pr-3 font-medium">Deportista</th>
                       <th className="text-left py-1.5 pr-3 font-medium">SPM</th>
@@ -181,7 +181,7 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
 
             <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 min-h-[220px] text-sm text-white/80 whitespace-pre-wrap leading-relaxed">
               {feedback || (
-                <div className="text-white/45">
+                <div className="text-white/55">
                   <p className="font-medium text-white/70 mb-2">{copy.appear}</p>
                   <p>Consejo demo rápido para <span className="text-white/70">{selected.deportista}</span>:</p>
                   <ul className="list-disc pl-5 mt-2 space-y-1">
@@ -192,7 +192,7 @@ Dame 3 puntos fuertes, 2 mejoras prioritarias y 2 drills concretos.`;
                 </div>
               )}
             </div>
-            <p className="mt-3 text-[10px] text-white/35">
+            <p className="mt-3 text-[10px] text-white/55">
               Modo live usa el motor LLM con fallback (Groq/Gemini/OpenRouter/Grok). Sin clave, responde en modo demo.
             </p>
           </div>
@@ -219,9 +219,9 @@ function MetricCard({ icon, label, value, unit, hint, tone }: { icon: React.Reac
       </div>
       <div className="flex items-baseline gap-1">
         <span className="text-2xl font-bold text-white">{value}</span>
-        <span className="text-sm text-white/45">{unit}</span>
+        <span className="text-sm text-white/55">{unit}</span>
       </div>
-      <p className="mt-1 text-[11px] text-white/40">{hint}</p>
+      <p className="mt-1 text-[11px] text-white/55">{hint}</p>
     </div>
   );
 }

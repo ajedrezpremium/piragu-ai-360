@@ -172,7 +172,7 @@ export default function GaleriaPage() {
             {GALERIA_CATEGORIA_LABELS[c][locale]}
           </button>
         ))}
-        <span className="ml-auto text-xs text-white/45" aria-live="polite">
+        <span className="ml-auto text-xs text-white/55" aria-live="polite">
           {copy.results(items.length)}
         </span>
       </div>
@@ -183,7 +183,6 @@ export default function GaleriaPage() {
             key={item.id}
             type="button"
             onClick={() => setSelectedId(item.id)}
-            aria-label={`${copy.open}: ${item.titulo[locale]}`}
             className="group relative block aspect-[3/2] w-full overflow-hidden rounded-2xl border border-white/10 bg-ocean-800/50 text-left transition hover:border-cyan-electric/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-electric/70"
           >
             <Image
@@ -215,7 +214,7 @@ export default function GaleriaPage() {
         ))}
       </div>
 
-      <p className="mt-8 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs leading-relaxed text-white/45">
+      <p className="mt-8 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs leading-relaxed text-white/55">
         {copy.note}
       </p>
 

@@ -79,7 +79,7 @@ export function Navbar() {
         {/* Right controls */}
         <div className="hidden lg:flex items-center gap-2">
           <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1">
-            <Globe size={14} className="text-white/40 mr-1" />
+            <Globe size={14} className="text-white/55 mr-1" />
             {LOCALES.map((l) => (
               <button
                 key={l.id}

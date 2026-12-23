@@ -216,10 +216,10 @@ export function IpsBoardView({ ips, variant = "full", zoneIds, className, headin
           <div className="flex items-center gap-2">
             <CloudSun size={16} className="text-cyan-electric" />
             <h2 className="text-sm font-semibold text-white">{copy.title}</h2>
-            {ips.loading && <span className="text-[11px] text-white/45">{copy.refreshing}</span>}
+            {ips.loading && <span className="text-[11px] text-white/55">{copy.refreshing}</span>}
           </div>
           <div className="flex items-center gap-2">
-            {updatedLabel && <span className="hidden text-[11px] text-white/45 sm:inline">{updatedLabel}</span>}
+            {updatedLabel && <span className="hidden text-[11px] text-white/55 sm:inline">{updatedLabel}</span>}
             <button
               type="button"
               onClick={ips.reload}
@@ -297,7 +297,7 @@ export function IpsBoardView({ ips, variant = "full", zoneIds, className, headin
             {ips.refreshing ? copy.refreshing : copy.refresh}
           </button>
           {updatedLabel && (
-            <span className="text-[11px] text-white/45" data-testid="ips-updated">
+            <span className="text-[11px] text-white/55" data-testid="ips-updated">
               {updatedLabel}
             </span>
           )}
@@ -389,38 +389,43 @@ export function IpsBoardView({ ips, variant = "full", zoneIds, className, headin
                 </div>
 
                 <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-white/70">
-                  <div className="flex items-center gap-1.5">
-                    <Wind size={12} className="shrink-0 text-cyan-electric/75" />
+                  <div>
                     <dt className="sr-only">Wind</dt>
-                    <dd>
+                    <dd className="flex items-center gap-1.5">
+                      <Wind size={12} className="shrink-0 text-cyan-electric/75" />
                       {num(obs.windKn)} kn{obs.gustKn != null ? ` · ${num(obs.gustKn)} rachas` : ""}
                     </dd>
                   </div>
                   {z.zone.marine && (
-                    <div className="flex items-center gap-1.5">
-                      <Waves size={12} className="shrink-0 text-cyan-electric/75" />
+                    <div>
                       <dt className="sr-only">Waves</dt>
-                      <dd>
+                      <dd className="flex items-center gap-1.5">
+                        <Waves size={12} className="shrink-0 text-cyan-electric/75" />
                         {num(obs.waveM, 1)} m{obs.wavePeriodS != null ? ` · ${num(obs.wavePeriodS, 0)} s` : ""}
                       </dd>
                     </div>
                   )}
-                  <div className="flex items-center gap-1.5">
-                    <Eye size={12} className="shrink-0 text-cyan-electric/75" />
+                  <div>
                     <dt className="sr-only">Visibility</dt>
-                    <dd>{obs.visibilityM != null ? `${(obs.visibilityM / 1000).toFixed(1)} km` : "—"}</dd>
+                    <dd className="flex items-center gap-1.5">
+                      <Eye size={12} className="shrink-0 text-cyan-electric/75" />
+                      {obs.visibilityM != null ? `${(obs.visibilityM / 1000).toFixed(1)} km` : "—"}
+                    </dd>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <Thermometer size={12} className="shrink-0 text-cyan-electric/75" />
+                  <div>
                     <dt className="sr-only">Temperature</dt>
-                    <dd>
+                    <dd className="flex items-center gap-1.5">
+                      <Thermometer size={12} className="shrink-0 text-cyan-electric/75" />
                       {num(obs.airTempC)}°C
                       {obs.waterTempC != null ? ` · auga ${num(obs.waterTempC)}°C` : ""}
                     </dd>
                   </div>
-                  <div className="col-span-2 flex items-center gap-1.5 text-white/55">
-                    <Droplets size={12} className="shrink-0 text-cyan-electric/60" />
-                    <dd>{weatherCodeLabel(obs.weatherCode, locale)}</dd>
+                  <div className="col-span-2">
+                    <dt className="sr-only">Weather</dt>
+                    <dd className="flex items-center gap-1.5 text-white/55">
+                      <Droplets size={12} className="shrink-0 text-cyan-electric/60" />
+                      {weatherCodeLabel(obs.weatherCode, locale)}
+                    </dd>
                   </div>
                 </dl>
 
@@ -449,7 +454,7 @@ export function IpsBoardView({ ips, variant = "full", zoneIds, className, headin
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-2 border-t border-white/5 pt-1.5 text-[10px] text-white/40">
+                    <p className="mt-2 border-t border-white/5 pt-1.5 text-[10px] text-white/55">
                       {copy.updated} {formatIpsTime(obs.observedAt ?? z.calculatedAt, locale)}
                       {obs.source ? ` · ${obs.source}` : ""}
                     </p>
@@ -461,14 +466,14 @@ export function IpsBoardView({ ips, variant = "full", zoneIds, className, headin
         </div>
       )}
 
-      <div className="mt-4 flex flex-col gap-1 border-t border-white/5 pt-3 text-[11px] text-white/45">
+      <div className="mt-4 flex flex-col gap-1 border-t border-white/5 pt-3 text-[11px] text-white/55">
         <p>{IPS_LEGEND[locale]}</p>
         <div data-testid="official-alerts">
           <p className="flex flex-wrap items-center gap-1.5">
             <AlertTriangle size={11} className="text-amber-300/80" />
             <span className="text-white/60">{copy.officialTitle}</span>
             {notes?.officialAlertsIntegrated && notes.officialAlertsSource && (
-              <span className="text-white/35">· {notes.officialAlertsSource}</span>
+              <span className="text-white/55">· {notes.officialAlertsSource}</span>
             )}
           </p>
           {notes?.officialAlertsIntegrated ? (
@@ -480,7 +485,7 @@ export function IpsBoardView({ ips, variant = "full", zoneIds, className, headin
                       {a.severity}
                     </span>
                     <span className="text-white/70">{officialEventLabel(a.event, locale)}</span>
-                    <span className="text-white/40">
+                    <span className="text-white/55">
                       · {a.area}
                       {a.expires ? ` · ${copy.officialUntil} ${formatIpsTime(a.expires, locale)}` : ""}
                     </span>

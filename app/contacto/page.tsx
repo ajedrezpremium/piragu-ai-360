@@ -92,7 +92,7 @@ export default function ContactoPage() {
 
           <div className="rounded-2xl border border-white/10 bg-ocean-800/40 overflow-hidden">
             <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
-              <div><h2 className="font-semibold text-white">{t.location}</h2><p className="text-xs text-white/45">{t.locationSub}</p></div>
+              <div><h2 className="font-semibold text-white">{t.location}</h2><p className="text-xs text-white/55">{t.locationSub}</p></div>
               <a href="https://www.google.com/maps/search/?api=1&query=Federaci%C3%B3n+Galega+de+Pirag%C3%BCismo+Verducido+Pontevedra" target="_blank" rel="noreferrer" className="text-xs text-cyan-electric hover:underline inline-flex items-center gap-1">{t.openMaps} <ExternalLink size={12} /></a>
             </div>
             <iframe title={t.location} src="https://www.google.com/maps?q=Federaci%C3%B3n+Galega+de+Pirag%C3%BCismo+R%C3%BAa+Gavi%C3%A1n+Verducido+Pontevedra&output=embed" className="w-full h-[320px] border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

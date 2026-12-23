@@ -162,7 +162,7 @@ export function PwaRegistrar() {
             type="button"
             onClick={() => setInstallDismissed(true)}
             aria-label={copy.installDismiss}
-            className="rounded-md p-1 text-white/45 hover:bg-white/10 hover:text-white"
+            className="rounded-md p-1 text-white/55 hover:bg-white/10 hover:text-white"
           >
             <X size={14} />
           </button>

@@ -333,7 +333,7 @@ export function PiraguFloatingAgent() {
           )}
 
           {/* AI transparency notice */}
-          <div className="flex items-start gap-1.5 border-b border-white/5 bg-ocean-950/50 px-3 py-1.5 text-[10px] leading-snug text-white/45" data-testid="ai-notice">
+          <div className="flex items-start gap-1.5 border-b border-white/5 bg-ocean-950/50 px-3 py-1.5 text-[10px] leading-snug text-white/55" data-testid="ai-notice">
             <Shield size={11} className="mt-0.5 shrink-0 text-amber-300/70" />
             <span>{t("aiNotice")}</span>
           </div>
@@ -345,7 +345,7 @@ export function PiraguFloatingAgent() {
                 <span className="flex items-center gap-2">
                   <span className="text-cyan-electric">{AGENT_ICONS[agentId]}</span>
                   <span className="font-medium text-white/90">{selectedAgent.shortName}</span>
-                  <span className="text-white/40 hidden sm:inline">· {selectedAgent.department}</span>
+                  <span className="text-white/55 hidden sm:inline">· {selectedAgent.department}</span>
                 </span>
                 <ChevronDown size={14} className={cn("transition", showAgents && "rotate-180")} />
               </button>
@@ -356,7 +356,7 @@ export function PiraguFloatingAgent() {
                       <span className="mt-0.5 text-cyan-electric">{AGENT_ICONS[a.id]}</span>
                       <span>
                         <span className="block font-medium text-white/90">{a.name}</span>
-                        <span className="block text-white/45">{a.department}</span>
+                        <span className="block text-white/55">{a.department}</span>
                       </span>
                     </button>
                   ))}
@@ -365,7 +365,7 @@ export function PiraguFloatingAgent() {
             </div>
             <div className="flex items-center justify-between gap-2 text-[11px]">
               <div className="flex items-center gap-1">
-                <span className="text-white/40 mr-1">{t("voice")}:</span>
+                <span className="text-white/55 mr-1">{t("voice")}:</span>
                 <button onClick={() => setVoiceGender("female")} className={cn("rounded px-2 py-1 border", settings.voiceGender === "female" ? "border-cyan-electric/40 bg-cyan-electric/10 text-cyan-electric" : "border-white/10 text-white/50 hover:text-white")}>♀</button>
                 <button onClick={() => setVoiceGender("male")} className={cn("rounded px-2 py-1 border", settings.voiceGender === "male" ? "border-cyan-electric/40 bg-cyan-electric/10 text-cyan-electric" : "border-white/10 text-white/50 hover:text-white")}>♂</button>
               </div>
@@ -391,7 +391,7 @@ export function PiraguFloatingAgent() {
                     <div className="mb-1.5 flex items-center gap-2 text-[10px] uppercase tracking-wider text-cyan-electric/80">
                       <Sparkles size={10} />
                       <span>{m.agentName}</span>
-                      {m.mode === "demo" && <span className="text-white/30">· demo</span>}
+                      {m.mode === "demo" && <span className="text-white/55">· demo</span>}
                       {m.mode === "live" && m.provider && <span className="text-emerald-400/70">· {m.provider}</span>}
                     </div>
                   )}
@@ -401,13 +401,13 @@ export function PiraguFloatingAgent() {
                   )}
                   {m.role === "assistant" && (
                     <div className="mt-2 flex items-center gap-2 pt-1 border-t border-white/5">
-                      <button onClick={() => copyText(m.content, i)} className="inline-flex items-center gap-1 text-[10px] text-white/40 hover:text-cyan-electric transition" title={t("copy")}>
+                      <button onClick={() => copyText(m.content, i)} className="inline-flex items-center gap-1 text-[10px] text-white/55 hover:text-cyan-electric transition" title={t("copy")}>
                         {copiedIdx === i ? <Check size={11} /> : <Copy size={11} />} {copiedIdx === i ? t("copied") : t("copy")}
                       </button>
-                      <button onClick={() => speak(m.content, i)} className="inline-flex items-center gap-1 text-[10px] text-white/40 hover:text-cyan-electric transition" title={t("listen")}>
+                      <button onClick={() => speak(m.content, i)} className="inline-flex items-center gap-1 text-[10px] text-white/55 hover:text-cyan-electric transition" title={t("listen")}>
                         {speakingIdx === i ? <VolumeX size={11} /> : <Volume2 size={11} />} {speakingIdx === i ? t("stop") : t("listen")}
                       </button>
-                      {m.ts && <span className="ml-auto text-[9px] text-white/30">{formatMsgTime(m.ts, settings.locale)}</span>}
+                      {m.ts && <span className="ml-auto text-[9px] text-white/55">{formatMsgTime(m.ts, settings.locale)}</span>}
                     </div>
                   )}
                 </div>
@@ -445,11 +445,11 @@ export function PiraguFloatingAgent() {
                   rows={1}
                   maxLength={2000}
                   aria-label={t("writeToPiragu")}
-                  className="min-h-[42px] max-h-28 w-full resize-none rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 pr-20 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50 focus:ring-1 focus:ring-cyan-electric/30"
+                  className="min-h-[42px] max-h-28 w-full resize-none rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 pr-20 text-sm text-white placeholder:text-white/55 outline-none focus:border-cyan-electric/50 focus:ring-1 focus:ring-cyan-electric/30"
                 />
                 <div className="absolute right-1.5 bottom-1.5 flex items-center gap-1">
-                  <button type="button" onClick={pasteFromClipboard} className="inline-flex h-7 w-7 items-center justify-center rounded-md text-white/40 hover:bg-white/10 hover:text-cyan-electric" title={t("paste")} aria-label={t("paste")}><ClipboardPaste size={14} /></button>
-                  <button type="button" onClick={toggleMic} className={cn("inline-flex h-7 w-7 items-center justify-center rounded-md transition", listening ? "bg-rescue/20 text-rescue" : "text-white/40 hover:bg-white/10 hover:text-cyan-electric")} title={t("mic")} aria-label={t("mic")}>
+                  <button type="button" onClick={pasteFromClipboard} className="inline-flex h-7 w-7 items-center justify-center rounded-md text-white/55 hover:bg-white/10 hover:text-cyan-electric" title={t("paste")} aria-label={t("paste")}><ClipboardPaste size={14} /></button>
+                  <button type="button" onClick={toggleMic} className={cn("inline-flex h-7 w-7 items-center justify-center rounded-md transition", listening ? "bg-rescue/20 text-rescue" : "text-white/55 hover:bg-white/10 hover:text-cyan-electric")} title={t("mic")} aria-label={t("mic")}>
                     {listening ? <MicOff size={14} /> : <Mic size={14} />}
                   </button>
                 </div>
@@ -458,7 +458,7 @@ export function PiraguFloatingAgent() {
                 <Send size={16} />
               </button>
             </form>
-            <div className="mt-2 flex items-center justify-between px-1 text-[10px] text-white/30">
+            <div className="mt-2 flex items-center justify-between px-1 text-[10px] text-white/55">
               <span>Groq · OpenRouter · Gemini · Grok</span>
               <span>{input.length > 1800 ? `${input.length}/2000 · ` : ""}{settings.locale.toUpperCase()} · v3.0</span>
             </div>

@@ -272,7 +272,7 @@ export default function HomePage() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <div className="flex items-center gap-2"><Waves className="text-cyan-electric" size={18} /><h2 className="font-semibold text-white">{t.live}</h2></div>
-                  <p className="text-xs text-white/45 mt-1">{t.liveSub}</p>
+                  <p className="text-xs text-white/55 mt-1">{t.liveSub}</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-1 text-[10px] text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />{t.liveTag}</span>
               </div>
@@ -281,11 +281,11 @@ export default function HomePage() {
                   <div key={r.nombre} className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2.5 hover:bg-white/[0.06] transition">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2"><span className="font-medium text-sm text-white truncate">{r.nombre}</span><StatusPill estado={r.estado} /></div>
-                      <div className="flex items-center gap-1 text-[11px] text-white/45 mt-0.5"><MapPin size={10} /><span>{r.zona}</span><span className="text-white/20">·</span><span>{r.oleaje}</span></div>
+                      <div className="flex items-center gap-1 text-[11px] text-white/55 mt-0.5"><MapPin size={10} /><span>{r.zona}</span><span className="text-white/55">·</span><span>{r.oleaje}</span></div>
                     </div>
                     <div className="flex items-center gap-4 text-xs text-white/70 shrink-0">
-                      <span className="inline-flex items-center gap-1"><Wind size={13} className="text-cyan-electric/70" />{r.viento} <span className="text-white/40">km/h</span></span>
-                      <span className="inline-flex items-center gap-1"><Thermometer size={13} className="text-cyan-electric/70" />{r.tempAgua}<span className="text-white/40">°C</span></span>
+                      <span className="inline-flex items-center gap-1"><Wind size={13} className="text-cyan-electric/70" />{r.viento} <span className="text-white/55">km/h</span></span>
+                      <span className="inline-flex items-center gap-1"><Thermometer size={13} className="text-cyan-electric/70" />{r.tempAgua}<span className="text-white/55">°C</span></span>
                     </div>
                   </div>
                 ))}
@@ -318,9 +318,9 @@ export default function HomePage() {
                 <div className="relative">
                   <div className="flex items-center justify-between mb-4">
                     <div className={cn("inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10", m.accent)}><Icon size={20} /></div>
-                    <ArrowRight size={16} className="text-white/20 group-hover:text-cyan-electric group-hover:translate-x-1 transition-all" />
+                    <ArrowRight size={16} className="text-white/55 group-hover:text-cyan-electric group-hover:translate-x-1 transition-all" />
                   </div>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-white/40 mb-2">{tm.tag}</p>
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-white/55 mb-2">{tm.tag}</p>
                   <h3 className="font-semibold text-white leading-snug mb-2">{tm.title}</h3>
                   <p className="text-sm text-white/55 leading-relaxed">{tm.desc}</p>
                 </div>
@@ -365,12 +365,12 @@ export default function HomePage() {
                       <span className={cn("inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10", card.accent)}>
                         <Icon size={19} />
                       </span>
-                      <ArrowRight size={17} className="text-white/25 transition-all group-hover:translate-x-1 group-hover:text-cyan-electric" />
+                      <ArrowRight size={17} className="text-white/55 transition-all group-hover:translate-x-1 group-hover:text-cyan-electric" />
                     </div>
                     <h3 className="text-lg font-semibold leading-snug text-white">{card.title}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-white/60">{card.desc}</p>
                     <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
-                      <span className="text-[11px] text-white/45">{card.meta}</span>
+                      <span className="text-[11px] text-white/55">{card.meta}</span>
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-electric">
                         {card.cta} <ChevronRight size={13} />
                       </span>

@@ -195,7 +195,7 @@ export default function DashboardPage() {
                   <div key={e.id} className="flex items-center justify-between gap-3 rounded-lg bg-white/[0.03] border border-white/5 px-3 py-2.5 text-sm">
                     <div className="min-w-0">
                       <p className="text-white font-medium truncate">{e.deportista}</p>
-                      <p className="text-[11px] text-white/45 truncate">{e.embarcacion} · {e.zona}</p>
+                      <p className="text-[11px] text-white/55 truncate">{e.embarcacion} · {e.zona}</p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
                       <span className="text-[11px] text-white/50">{e.salida} → {e.regresoEstimado}</span>
@@ -305,7 +305,7 @@ function KpiCard({
         <div>
           <p className="text-xs text-white/55 leading-tight">{label}</p>
           <p className="mt-2 text-2xl font-bold text-white">{value}</p>
-          <p className="mt-1 text-[11px] text-white/40">{note}</p>
+          <p className="mt-1 text-[11px] text-white/55">{note}</p>
         </div>
         <div className={cn("inline-flex h-9 w-9 items-center justify-center rounded-lg ring-1", tones[tone])}>
           {icon}

@@ -902,7 +902,7 @@ export default function SeguridadPage() {
           <button
             type="button"
             onClick={openSos}
-            className="inline-flex items-center gap-2 rounded-lg bg-rescue/90 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(255,107,0,0.25)] transition hover:bg-rescue"
+            className="inline-flex items-center gap-2 rounded-lg bg-rescue px-4 py-2.5 text-sm font-semibold text-ocean-950 shadow-[0_0_20px_rgba(255,107,0,0.25)] transition hover:brightness-110"
           >
             <Siren size={16} />
             {copy.btnSos}
@@ -958,21 +958,21 @@ export default function SeguridadPage() {
         <div className="rounded-xl border border-white/10 bg-ocean-800/40 p-4">
           <p className="text-xs text-white/50">{copy.kpiInWater}</p>
           <p className="mt-1 text-2xl font-bold text-white" data-testid="kpi-in-water">{enAgua}</p>
-          <p className="mt-1 text-[11px] text-white/40">{enAgua > 0 ? copy.kpiInWaterNote : copy.kpiInWaterNoteEmpty}</p>
+          <p className="mt-1 text-[11px] text-white/55">{enAgua > 0 ? copy.kpiInWaterNote : copy.kpiInWaterNoteEmpty}</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-ocean-800/40 p-4">
           <p className="text-xs text-white/50">{copy.kpiDelays}</p>
           <p className={cn("mt-1 text-2xl font-bold", retrasos > 0 ? "text-orange-300" : "text-emerald-300")} data-testid="kpi-delays">
             {retrasos}
           </p>
-          <p className="mt-1 text-[11px] text-white/40">{retrasos > 0 ? copy.kpiDelaysWarn : copy.kpiDelaysOk}</p>
+          <p className="mt-1 text-[11px] text-white/55">{retrasos > 0 ? copy.kpiDelaysWarn : copy.kpiDelaysOk}</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-ocean-800/40 p-4">
           <p className="text-xs text-white/50">{copy.kpiZones}</p>
-          <p className={cn("mt-1 text-2xl font-bold", ips.data ? (riskyZones > 0 ? "text-orange-300" : "text-emerald-300") : "text-white/40")} data-testid="kpi-zones">
+          <p className={cn("mt-1 text-2xl font-bold", ips.data ? (riskyZones > 0 ? "text-orange-300" : "text-emerald-300") : "text-white/55")} data-testid="kpi-zones">
             {ips.data ? riskyZones : "—"}
           </p>
-          <p className="mt-1 text-[11px] text-white/40">
+          <p className="mt-1 text-[11px] text-white/55">
             {ips.data ? tpl(copy.kpiZonesNote, { total: ipsZones.length }) : copy.kpiZonesNoData}
           </p>
         </div>
@@ -981,7 +981,7 @@ export default function SeguridadPage() {
           <p className={cn("mt-1 text-2xl font-bold", sosEvent ? "text-rescue" : "text-emerald-300")} data-testid="kpi-sos">
             {sosEvent ? copy.kpiSosActive : copy.kpiSosReady}
           </p>
-          <p className="mt-1 text-[11px] text-white/40">{copy.kpiSosNote}</p>
+          <p className="mt-1 text-[11px] text-white/55">{copy.kpiSosNote}</p>
         </div>
       </div>
 
@@ -1002,7 +1002,7 @@ export default function SeguridadPage() {
                 <button
                   type="button"
                   onClick={() => setShowCheckin(false)}
-                  className="text-white/40 hover:text-white"
+                  className="text-white/55 hover:text-white"
                   aria-label={copy.formCancel}
                 >
                   <X size={18} />
@@ -1075,7 +1075,7 @@ export default function SeguridadPage() {
                     className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white outline-none focus:border-cyan-electric/50"
                     required
                   />
-                  <span className="mt-1 block text-[11px] text-white/40">{copy.formEtaHint}</span>
+                  <span className="mt-1 block text-[11px] text-white/55">{copy.formEtaHint}</span>
                 </label>
                 <label className="text-sm">
                   <span className="text-white/70">{copy.formContact}</span>
@@ -1145,7 +1145,7 @@ export default function SeguridadPage() {
                   </button>
                 </div>
               </form>
-              <p className="mt-3 text-[11px] text-white/40">{copy.formNote}</p>
+              <p className="mt-3 text-[11px] text-white/55">{copy.formNote}</p>
             </div>
           )}
 
@@ -1155,7 +1155,7 @@ export default function SeguridadPage() {
                 <h2 className="flex items-center gap-2 font-semibold text-white">
                   <Radio size={18} className="text-emerald-300" /> {copy.tableTitle}
                 </h2>
-                <p className="mt-0.5 text-xs text-white/45">{copy.tableDesc}</p>
+                <p className="mt-0.5 text-xs text-white/55">{copy.tableDesc}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {persistence && (
@@ -1225,12 +1225,12 @@ export default function SeguridadPage() {
                           <div className="font-medium text-white">{r.athleteName}</div>
                         </td>
                         <td className="px-4 py-3 text-white/80">
-                          {r.boatName} {r.boatType && <span className="text-white/40">({r.boatType})</span>}
+                          {r.boatName} {r.boatType && <span className="text-white/55">({r.boatType})</span>}
                         </td>
                         <td className="px-4 py-3 text-white/70">{r.zone}</td>
                         <td className="px-4 py-3 text-white/70">
                           <span className="inline-flex items-center gap-1" title={formatDayClock(r.departureAt, locale)}>
-                            <Clock size={12} className="text-white/40" />
+                            <Clock size={12} className="text-white/55" />
                             {formatClock(r.departureAt, locale)}
                           </span>
                         </td>
@@ -1253,14 +1253,14 @@ export default function SeguridadPage() {
                               </button>
                             ) : (
                               <span
-                                className="inline-flex items-center gap-1 text-[11px] text-white/35"
+                                className="inline-flex items-center gap-1 text-[11px] text-white/55"
                                 title={copy.checkoutOther}
                               >
                                 <Lock size={11} /> {copy.checkoutOther}
                               </span>
                             )
                           ) : (
-                            <span className="text-[11px] text-white/35">{copy.closed}</span>
+                            <span className="text-[11px] text-white/55">{copy.closed}</span>
                           )}
                         </td>
                       </tr>
@@ -1270,7 +1270,7 @@ export default function SeguridadPage() {
               </table>
             </div>
             {lastUpdated && (
-              <p className="border-t border-white/5 px-5 py-2 text-[11px] text-white/35">
+              <p className="border-t border-white/5 px-5 py-2 text-[11px] text-white/55">
                 {copy.tableDesc} · {formatClock(lastUpdated, locale)}
               </p>
             )}
@@ -1376,7 +1376,7 @@ export default function SeguridadPage() {
                     onClick={() => void activateSos()}
                     disabled={sosBusy}
                     data-testid="sos-confirm-btn"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-rescue px-3 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-rescue px-3 py-2.5 text-sm font-semibold text-ocean-950 transition hover:brightness-110 disabled:opacity-50"
                   >
                     {sosBusy && <Loader2 size={14} className="animate-spin" />}
                     {copy.sosConfirmBtn}
@@ -1394,7 +1394,7 @@ export default function SeguridadPage() {
             ) : (
               <div className="space-y-3 text-sm text-white/60">
                 <p className="text-xs leading-relaxed">{copy.sosDesc}</p>
-                <ul className="list-disc space-y-1 pl-4 text-xs text-white/45">
+                <ul className="list-disc space-y-1 pl-4 text-xs text-white/55">
                   <li>{copy.sosProtocol1}</li>
                   <li>{copy.sosProtocol2}</li>
                   <li>{copy.sosProtocol3}</li>
@@ -1408,7 +1408,7 @@ export default function SeguridadPage() {
                   type="button"
                   onClick={openSos}
                   data-testid="sos-open-btn"
-                  className="w-full rounded-lg bg-rescue/80 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-rescue"
+                  className="w-full rounded-lg bg-rescue px-3 py-2.5 text-sm font-semibold text-ocean-950 transition hover:brightness-110"
                 >
                   {copy.sosBtn}
                 </button>

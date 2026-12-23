@@ -172,7 +172,7 @@ export default function LoginPage() {
             <label className="block text-sm">
               <span className="text-white/70">{copy.email}</span>
               <div className="relative mt-1">
-                <Mail size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/35" />
+                <Mail size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/55" />
                 <input
                   type="email"
                   name="email"
@@ -207,7 +207,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-white/45">
+          <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-white/55">
             <ShieldCheck size={14} className="mt-0.5 shrink-0 text-emerald-300/80" />
             {copy.roleNote}
           </p>

@@ -206,7 +206,7 @@ function EntityCard({ entity, locale }: { entity: EntidadDirectorio; locale: Loc
             <Globe2 size={13} /> {copy.web} <ExternalLink size={11} />
           </a>
         ) : (
-          <span className="text-[11px] text-white/35">{copy.noWeb}</span>
+          <span className="text-[11px] text-white/55">{copy.noWeb}</span>
         )}
         {entity.email && (
           <a
@@ -313,19 +313,19 @@ export default function DirectorioPage() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <label className="relative flex-1">
             <span className="sr-only">{copy.searchLabel}</span>
-            <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+            <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/55" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={copy.searchPlaceholder}
-              className="w-full rounded-lg border border-white/10 bg-white/5 py-2.5 pl-9 pr-9 text-sm text-white outline-none placeholder:text-white/35 focus:border-cyan-electric/50"
+              className="w-full rounded-lg border border-white/10 bg-white/5 py-2.5 pl-9 pr-9 text-sm text-white outline-none placeholder:text-white/55 focus:border-cyan-electric/50"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-white/40 hover:text-white"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-white/55 hover:text-white"
                 aria-label={copy.clear}
               >
                 <X size={14} />
@@ -400,7 +400,7 @@ export default function DirectorioPage() {
               {SCOPE_LABEL[s][locale]}
             </button>
           ))}
-          <span className="ml-auto text-xs text-white/45" aria-live="polite">
+          <span className="ml-auto text-xs text-white/55" aria-live="polite">
             {copy.results(filtered.length)}
           </span>
         </div>
@@ -414,7 +414,7 @@ export default function DirectorioPage() {
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-white/15 bg-ocean-800/30 px-6 py-14 text-center">
-          <Search size={26} className="mx-auto mb-3 text-white/35" />
+          <Search size={26} className="mx-auto mb-3 text-white/55" />
           <h2 className="font-semibold text-white">{copy.emptyTitle}</h2>
           <p className="mx-auto mt-1 max-w-md text-sm text-white/55">{copy.emptyDesc}</p>
           <button

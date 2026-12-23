@@ -183,7 +183,7 @@ export function RealKpiPanel() {
             </span>
           )}
           {data && (
-            <span className="text-[11px] text-white/45">
+            <span className="text-[11px] text-white/55">
               {copy.updated} {time}
             </span>
           )}
@@ -222,7 +222,7 @@ export function RealKpiPanel() {
                   {c.label}
                 </div>
                 <div className="mt-1 text-xl font-bold text-white">{c.value}</div>
-                <div className="text-[10px] text-white/40">{c.note}</div>
+                <div className="text-[10px] text-white/55">{c.note}</div>
               </div>
             );
           })}

@@ -705,24 +705,24 @@ export default function TurismoPage() {
       {/* Stats strip */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 mb-6">
         <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-4">
-          <p className="text-[11px] uppercase tracking-wider text-white/45">{copy.statPuntual}</p>
+          <p className="text-[11px] uppercase tracking-wider text-white/55">{copy.statPuntual}</p>
           <p className="mt-1 text-2xl font-bold text-white">{TURISMO_STATS.puntuales}</p>
           <p className="mt-1 text-xs text-white/50">{copy.tabPuntual}</p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-4">
-          <p className="text-[11px] uppercase tracking-wider text-white/45">{copy.statRegular}</p>
+          <p className="text-[11px] uppercase tracking-wider text-white/55">{copy.statRegular}</p>
           <p className="mt-1 text-2xl font-bold text-white">{TURISMO_STATS.regulares}</p>
           <p className="mt-1 text-xs text-white/50">{copy.tabRegular}</p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-4">
-          <p className="text-[11px] uppercase tracking-wider text-white/45">{copy.statOperadores}</p>
+          <p className="text-[11px] uppercase tracking-wider text-white/55">{copy.statOperadores}</p>
           <p className="mt-1 text-2xl font-bold text-white">{TURISMO_STATS.operadores}</p>
           <p className="mt-1 text-xs text-white/50">
             {TURISMO_STATS.clubes} {copy.opTypeClubPlural} · {TURISMO_STATS.escuelas} {copy.opTypeEscuelaPlural} · {TURISMO_STATS.empresas} {copy.opTypeOperadorPlural}
           </p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-4">
-          <p className="text-[11px] uppercase tracking-wider text-white/45">{copy.statReservas}</p>
+          <p className="text-[11px] uppercase tracking-wider text-white/55">{copy.statReservas}</p>
           <p className="mt-1 text-2xl font-bold text-white">{bookings.length}</p>
           <p className="mt-1 text-xs text-white/50">{copy.updated}</p>
         </div>
@@ -836,13 +836,13 @@ export default function TurismoPage() {
 
         <div className="flex flex-col lg:flex-row gap-3">
           <div className="relative flex-1">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/35" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/55" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={copy.search}
               aria-label={copy.search}
-              className="w-full rounded-lg border border-white/10 bg-white/5 pl-9 pr-3 py-2.5 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50"
+              className="w-full rounded-lg border border-white/10 bg-white/5 pl-9 pr-3 py-2.5 text-sm text-white placeholder:text-white/55 outline-none focus:border-cyan-electric/50"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1047,7 +1047,7 @@ export default function TurismoPage() {
                     <div className="mt-5 flex items-center justify-between gap-3">
                       <div>
                         <span className="text-xl font-bold text-white">{oferta.precio} €</span>
-                        <span className="text-xs text-white/45 ml-1">/ {unitLabel(oferta.unidadPrecio, copy)}</span>
+                        <span className="text-xs text-white/55 ml-1">/ {unitLabel(oferta.unidadPrecio, copy)}</span>
                       </div>
                       <button
                         type="button"
@@ -1095,7 +1095,7 @@ export default function TurismoPage() {
                       "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px]",
                       op.verificada
                         ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
-                        : "border-white/10 bg-white/[0.04] text-white/45"
+                        : "border-white/10 bg-white/[0.04] text-white/55"
                     )}
                   >
                     {op.verificada ? <ShieldCheck size={10} /> : <Info size={10} />}
@@ -1140,7 +1140,7 @@ export default function TurismoPage() {
                 )}
 
                 <div className="mt-4 flex items-center justify-between gap-3">
-                  <span className="text-xs text-white/45">{hasContact ? null : copy.opBookingOnly}</span>
+                  <span className="text-xs text-white/55">{hasContact ? null : copy.opBookingOnly}</span>
                   <button
                     type="button"
                     onClick={() => selectOperador(op.id)}
@@ -1269,7 +1269,7 @@ export default function TurismoPage() {
                   >
                     <Plus size={14} />
                   </button>
-                  <span className="text-xs text-white/40">/ {selected.plazasPorTurno}</span>
+                  <span className="text-xs text-white/55">/ {selected.plazasPorTurno}</span>
                 </div>
               </div>
 
@@ -1280,7 +1280,7 @@ export default function TurismoPage() {
                     value={form.nombre}
                     onChange={(e) => setForm({ ...form, nombre: e.target.value })}
                     placeholder={copy.namePlaceholder}
-                    className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white placeholder:text-white/25 outline-none focus:border-cyan-electric/50"
+                    className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white placeholder:text-white/55 outline-none focus:border-cyan-electric/50"
                     required
                   />
                 </label>
@@ -1291,7 +1291,7 @@ export default function TurismoPage() {
                     onChange={(e) => setForm({ ...form, telefono: e.target.value })}
                     placeholder={copy.phonePlaceholder}
                     inputMode="tel"
-                    className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white placeholder:text-white/25 outline-none focus:border-cyan-electric/50"
+                    className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white placeholder:text-white/55 outline-none focus:border-cyan-electric/50"
                     required
                   />
                 </label>
@@ -1343,7 +1343,7 @@ export default function TurismoPage() {
                   {submitting ? copy.sending : selected.segmento === "regular" ? copy.submitRegular : copy.submitPuntual}
                 </button>
               </div>
-              <p className="text-[10px] text-white/35 text-center leading-relaxed">{copy.demoNote}</p>
+              <p className="text-[10px] text-white/55 text-center leading-relaxed">{copy.demoNote}</p>
             </form>
           </div>
         </div>

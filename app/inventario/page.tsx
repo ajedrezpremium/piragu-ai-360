@@ -128,7 +128,7 @@ export default function InventarioPage() {
               </span>
               <span className="text-2xl font-bold text-white">{counts[e]}</span>
             </div>
-            <p className="mt-2 text-[11px] text-white/45">
+            <p className="mt-2 text-[11px] text-white/55">
               {e === "Operativo" && "Listo para asignar"}
               {e === "En uso" && "Actualmente en agua/sesión"}
               {e === "En revisión" && "Requiere inspección"}
@@ -143,7 +143,7 @@ export default function InventarioPage() {
         <div className="mb-6 rounded-2xl border border-cyan-electric/20 bg-ocean-800/60 p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-white">{copy.newItem}</h2>
-            <button onClick={() => setShowNew(false)} className="text-white/40 hover:text-white"><X size={18} /></button>
+            <button onClick={() => setShowNew(false)} className="text-white/55 hover:text-white"><X size={18} /></button>
           </div>
           <form onSubmit={addItem} className="grid gap-3 sm:grid-cols-4">
             <label className="text-sm sm:col-span-2">
@@ -170,16 +170,16 @@ export default function InventarioPage() {
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
         <div className="relative flex-1">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/35" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/55" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={copy.search}
-            className="w-full rounded-lg border border-white/10 bg-white/5 pl-9 pr-3 py-2.5 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50"
+            className="w-full rounded-lg border border-white/10 bg-white/5 pl-9 pr-3 py-2.5 text-sm text-white placeholder:text-white/55 outline-none focus:border-cyan-electric/50"
           />
         </div>
         <div className="flex items-center gap-2">
-          <Filter size={16} className="text-white/40" />
+          <Filter size={16} className="text-white/55" />
           <select
             value={filterEstado}
             onChange={(e) => setFilterEstado(e.target.value as "Todos" | Estado)}
@@ -240,7 +240,7 @@ export default function InventarioPage() {
               ))}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-white/40">{copy.empty}</td>
+                  <td colSpan={8} className="px-4 py-10 text-center text-white/55">{copy.empty}</td>
                 </tr>
               )}
             </tbody>
@@ -263,7 +263,7 @@ export default function InventarioPage() {
             <div className="grid gap-6 p-5 md:grid-cols-[1fr_auto]">
               <div className="space-y-4">
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-white/40 mb-2">Estado actual</p>
+                  <p className="text-xs uppercase tracking-wider text-white/55 mb-2">Estado actual</p>
                   <div className="flex flex-wrap gap-2">
                     {ESTADOS.map((e) => (
                       <button
@@ -281,22 +281,22 @@ export default function InventarioPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div className="rounded-lg bg-white/[0.03] border border-white/5 p-3">
-                    <p className="text-white/40 text-xs">Último mantenimiento</p>
+                    <p className="text-white/55 text-xs">Último mantenimiento</p>
                     <p className="text-white mt-1">{selected.ultimoMantenimiento}</p>
                   </div>
                   <div className="rounded-lg bg-white/[0.03] border border-white/5 p-3">
-                    <p className="text-white/40 text-xs">Horas de uso</p>
+                    <p className="text-white/55 text-xs">Horas de uso</p>
                     <p className="text-white mt-1">{selected.horasUso} h</p>
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-white/40 mb-2 flex items-center gap-2"><History size={12} /> Historial de incidencias</p>
+                  <p className="text-xs uppercase tracking-wider text-white/55 mb-2 flex items-center gap-2"><History size={12} /> Historial de incidencias</p>
                   <div className="space-y-2 text-sm">
                     {selected.incidencia ? (
                       <div className="rounded-lg border border-rescue/20 bg-rescue/5 p-3">
                         <p className="text-orange-200 font-medium">Incidencia activa</p>
                         <p className="text-white/70 mt-1">{selected.incidencia}</p>
-                        <p className="text-[11px] text-white/40 mt-2">Reportada · pendiente de cierre (demo)</p>
+                        <p className="text-[11px] text-white/55 mt-2">Reportada · pendiente de cierre (demo)</p>
                       </div>
                     ) : (
                       <div className="rounded-lg border border-emerald-400/20 bg-emerald-400/5 p-3 text-emerald-200/90">
@@ -305,7 +305,7 @@ export default function InventarioPage() {
                     )}
                     <div className="rounded-lg border border-white/5 bg-white/[0.02] p-3 text-white/60">
                       <p className="text-white/70">Último mantenimiento registrado</p>
-                      <p className="text-[11px] text-white/40 mt-1">{selected.ultimoMantenimiento} · Revisión general y limpieza.</p>
+                      <p className="text-[11px] text-white/55 mt-1">{selected.ultimoMantenimiento} · Revisión general y limpieza.</p>
                     </div>
                   </div>
                 </div>
@@ -322,7 +322,7 @@ export default function InventarioPage() {
                     className="h-40 w-40"
                   />
                 </div>
-                <p className="text-[11px] text-white/45 text-center max-w-[180px]">
+                <p className="text-[11px] text-white/55 text-center max-w-[180px]">
                   Ficha QR · {selected.id}
                   <br />
                   Escanea para abrir la ficha del material.

@@ -139,7 +139,7 @@ A secretaría,
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-b border-white/10">
               <div>
                 <h2 className="font-semibold text-white flex items-center gap-2"><Users size={18} className="text-blue-300" /> {copy.licenses}</h2>
-                <p className="text-xs text-white/45 mt-0.5">Gestión federativa de deportistas</p>
+                <p className="text-xs text-white/55 mt-0.5">Gestión federativa de deportistas</p>
               </div>
               <button onClick={() => setShowAdd((v) => !v)} className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/80 hover:border-cyan-electric/30 hover:text-cyan-electric">
                 <Plus size={14} /> {copy.newLic}
@@ -156,7 +156,7 @@ A secretaría,
               </form>
             )}
             <div className="p-4 border-b border-white/10">
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={copy.search} className="w-full sm:max-w-sm rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-electric/50" />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={copy.search} className="w-full sm:max-w-sm rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/55 outline-none focus:border-cyan-electric/50" />
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -200,7 +200,7 @@ A secretaría,
                 <div key={r.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3">
                   <div>
                     <p className="text-white font-medium">{r.nombre}</p>
-                    <p className="text-xs text-white/45 mt-0.5">{r.lugar} · {r.fecha}</p>
+                    <p className="text-xs text-white/55 mt-0.5">{r.lugar} · {r.fecha}</p>
                   </div>
                   <span className="self-start sm:self-auto rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] text-white/70">{r.estado}</span>
                 </div>
@@ -212,7 +212,7 @@ A secretaría,
         {/* {copy.docs} */}
         <div className="rounded-2xl border border-white/10 bg-ocean-800/40 p-5 self-start">
           <h2 className="font-semibold text-white flex items-center gap-2 mb-1"><FileText size={18} className="text-blue-300" /> {copy.docs}</h2>
-          <p className="text-xs text-white/45 mb-4">{copy.docsDesc}</p>
+          <p className="text-xs text-white/55 mb-4">{copy.docsDesc}</p>
           <div className="space-y-3">
             <label className="block text-sm">
               <span className="text-white/70">{copy.typeDoc}</span>
@@ -233,9 +233,9 @@ A secretaría,
               onChange={(e) => setGenerado(e.target.value)}
               placeholder="El borrador aparecerá aquí..."
               rows={16}
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/85 placeholder:text-white/25 outline-none focus:border-cyan-electric/50 font-mono"
+              className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/85 placeholder:text-white/55 outline-none focus:border-cyan-electric/50 font-mono"
             />
-            <p className="text-[10px] text-white/35">Demo: plantilla generada localmente. Con el motor LLM activo, PIRAGU AI puede redactar y adaptar el documento al contexto real del club.</p>
+            <p className="text-[10px] text-white/55">Demo: plantilla generada localmente. Con el motor LLM activo, PIRAGU AI puede redactar y adaptar el documento al contexto real del club.</p>
           </div>
         </div>
       </div>
