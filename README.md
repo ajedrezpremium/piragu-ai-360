@@ -124,7 +124,7 @@ La migración v3 crea/actualiza: `directory_entities`, `directory_suggestions`, 
 
 ## Calidad y CI
 
-- **Unitarios (Vitest, 50 tests)**: `tests/unit/ips.test.ts` (niveles, incompleto, override, formato), `tests/unit/validation.test.ts` (esquemas Zod de agente, check-in, SOS, reserva, override), `tests/unit/security.test.ts` (sanitización, rate limit, validación de tokens).
+- **Unitarios (Vitest, 52 tests)**: `tests/unit/ips.test.ts` (niveles, incompleto, override, formato), `tests/unit/official-alerts.test.ts` (feed AEMET/Meteoalarm), `tests/unit/validation.test.ts` (esquemas Zod de agente, check-in, SOS, reserva, override), `tests/unit/security.test.ts` (sanitización, rate limit, validación de tokens), `tests/unit/admin.test.ts` (token de administración), `tests/unit/payments.test.ts` (configuración Stripe y firma HMAC del webhook).
 - **E2E (Playwright, 16 tests)**: `tests/e2e/critical.spec.ts` cubre portada sin errores de consola + cabeceras + nonce CSP, PWA/manifest/SW/robots/sitemap, IPS real (12 zonas) con avisos oficiales, check-in/out y SOS con tokens, reservas (alta, cancelación, validaciones), hardening del agente, seed de administración, panel de KPIs, UI de `/seguridad`, UI de reserva en `/turismo`, widget del agente y flujo offline del service worker.
 - **Accesibilidad (axe-core, 13 páginas)**: `tests/e2e/a11y.spec.ts` audita WCAG 2.2 AA (A/AA) en portada, seguridad, turismo, balizas, directorio, galería, contacto, login, offline, legal, privacidad, cookies y dashboard: 0 violaciones.
 - **CI**: `.github/workflows/ci.yml` (Node 20): `npm ci`, typecheck, lint, tests unitarios, build, Chromium y E2E con `PIRAGU_FORCE_MEMORY=1`; sube artefactos si falla.
