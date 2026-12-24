@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Activity, Landmark, Shield, ShieldCheck, Wrench, Compass, ArrowRight, Wind, Thermometer, AlertTriangle, Waves, MapPin, ChevronRight, User, Users, Ship, Building2, BookOpen, Images } from "lucide-react";
 import { riosEstado, kpis } from "@/lib/data/mock";
 import { DIRECTORIO_STATS } from "@/lib/data/directorio";
@@ -181,10 +181,49 @@ const V2_META: Record<Locale, { directory: (total: number, galicia: number) => s
   },
 };
 
+
+
+const HERO_SLIDES = [
+  {
+    src: "/hero/hero-1.jpg",
+    alt: { es: "Piragüista en sprint llegando a meta", gl: "Piragüista en sprint chegando á meta", en: "Canoe sprinter reaching the finish line" },
+    label: { es: "Alto rendimiento", gl: "Alto rendemento", en: "High performance" },
+  },
+  {
+    src: "/hero/hero-2.jpg",
+    alt: { es: "Equipo en el podio con medallas y banderas", gl: "Equipo no podio con medallas e bandeiras", en: "Team on the podium with medals and flags" },
+    label: { es: "Competición", gl: "Competición", en: "Competition" },
+  },
+  {
+    src: "/hero/hero-3.jpg",
+    alt: { es: "Competición escolar y juvenil de piragüismo", gl: "Competición escolar e xuvenil de piragüismo", en: "School and youth canoeing competition" },
+    label: { es: "Base y cantera", gl: "Base e canteira", en: "Youth & grassroots" },
+  },
+  {
+    src: "/hero/hero-4.jpg",
+    alt: { es: "Mujeres practicando piragüismo", gl: "Mulleres practicando piragüismo", en: "Women paddling" },
+    label: { es: "Ellas también", gl: "Elas tamén", en: "Women in paddling" },
+  },
+  {
+    src: "/hero/hero-5.jpg",
+    alt: { es: "Paseo en piragua por el río en plena naturaleza", gl: "Paseo en piragua polo río en plena natureza", en: "River paddle in nature" },
+    label: { es: "Turismo y naturaleza", gl: "Turismo e natureza", en: "Tourism & nature" },
+  },
+] as const;
 export default function HomePage() {
   const { settings } = useSettings();
   const t = COPY[settings.locale];
   const [profile, setProfile] = useState<ProfileId>("deportista");
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const id = window.setInterval(() => setSlide((n) => (n + 1) % HERO_SLIDES.length), 4200);
+    return () => window.clearInterval(id);
+  }, [paused]);
   const selectedProfileMeta = profileMeta.find((p) => p.id === profile)!;
   const selectedProfile = t.profiles.find((p) => p.id === profile)!;
 
@@ -221,78 +260,233 @@ export default function HomePage() {
 
   return (
     <div className="bg-ocean-900">
-      <section className="hero-cover relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-ocean-gradient" />
-        <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(ellipse 80% 60% at 70% 40%, rgba(0,212,255,0.25), transparent 60%), radial-gradient(ellipse 50% 40% at 20% 80%, rgba(0,100,180,0.2), transparent 60%)" }} />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-electric/50 to-transparent" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24 lg:items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-electric/30 bg-cyan-electric/10 px-3 py-1 text-xs text-cyan-electric mb-6">
+      <section className="relative overflow-hidden border-b border-white/10 bg-ocean-950" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div className="relative h-[72svh] min-h-[540px] max-h-[860px] w-full">
+          {HERO_SLIDES.map((item, i) => (
+            <div
+              key={item.src}
+              className={cn("absolute inset-0 transition-opacity duration-1000", i === slide ? "opacity-100" : "opacity-0")}
+              aria-hidden={i !== slide}
+            >
+              <Image
+                src={item.src}
+                alt={item.alt[settings.locale]}
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                className="object-cover"
+              />
+            </div>
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#04101f]/88 via-[#04101f]/55 to-[#04101f]/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#04101f] via-[#04101f]/10 to-[#04101f]/35" />
+
+          <div className="absolute left-0 right-0 top-0 z-10">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/5 backdrop-blur-sm">
+                  <span className="text-[10px] font-black tracking-[0.08em] text-white">FGP</span>
+                </div>
+                <div className="leading-none">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/70">Federación Galega</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.24em] text-white/45">de Piragüismo</p>
+                </div>
+              </div>
+              <div className="hidden items-center gap-2 sm:flex">
+                <span className="mr-2 text-[10px] uppercase tracking-[0.2em] text-white/40">Con el apoyo de</span>
+                {["Xunta de Galicia", "Deporte Galego", "BFSport"].map((name) => (
+                  <span key={name} className="rounded-full border border-white/20 bg-white/[0.04] px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-white/55 backdrop-blur-sm">
+                    {name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-12 pt-28 sm:px-6 sm:pb-14">
+            <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-cyan-electric/30 bg-[#04101f]/35 px-3 py-1 text-[11px] tracking-[0.18em] text-cyan-electric backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-electric animate-pulse" />
-              {t.badge}
-            </div>
-            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">PIRAGU <span className="text-cyan-electric">AI</span> 360</h1>
-            <p className="mt-5 max-w-xl text-lg text-white/75 leading-relaxed">
-              {t.heroDesc}<span className="text-white">Federación Galega de Piragüismo</span>{t.heroDesc2}<span className="text-white">Business Factory Sport</span>{t.heroDesc3}
+              PIRAGU AI 360
             </p>
-            <div className="mt-8">
-              <p className="text-xs uppercase tracking-[0.2em] text-white/50 mb-3">{t.enterAs}</p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {profileMeta.map((p, idx) => {
-                  const Icon = p.icon;
-                  const active = p.id === profile;
-                  const label = t.profiles[idx].label;
-                  return (
-                    <button key={p.id} onClick={() => setProfile(p.id)} className={cn("flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition", active ? "border-cyan-electric/50 bg-cyan-electric/10 text-white shadow-glow" : "border-white/10 bg-white/5 text-white/70 hover:border-white/25 hover:bg-white/8")}>
-                      <Icon size={18} className={active ? "text-cyan-electric" : "text-white/60"} />
-                      <span className="text-xs font-medium leading-tight">{label}</span>
-                    </button>
-                  );
-                })}
+            <h1 className="max-w-4xl text-5xl font-black tracking-tight text-white sm:text-6xl lg:text-7xl">
+              PIRAGU <span className="text-cyan-electric">AI</span> 360
+            </h1>
+            <p className="mt-4 max-w-xl text-base text-white/80 sm:text-lg">
+              {settings.locale === "en"
+                ? "The digital platform for Galician canoeing."
+                : settings.locale === "gl"
+                  ? "A plataforma dixital do piragüismo galego."
+                  : "La plataforma digital del piragüismo gallego."}
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Link href={selectedProfileMeta.href} className="inline-flex items-center gap-2 rounded-lg bg-cyan-electric px-6 py-3 text-sm font-semibold text-ocean-950 hover:bg-cyan-glow transition shadow-glow">
+                {t.enterAsBtn} {selectedProfile.label}
+                <ArrowRight size={16} />
+              </Link>
+              <Link href="/seguridad" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/[0.06] px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/10 transition">
+                <ShieldCheck size={16} className="text-emerald-300" />
+                {settings.locale === "en" ? "Water safety" : settings.locale === "gl" ? "Seguridade na auga" : "Seguridad en el agua"}
+              </Link>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
+              <div className="flex items-center gap-2">
+                {HERO_SLIDES.map((item, i) => (
+                  <button
+                    key={item.src}
+                    type="button"
+                    aria-label={item.alt[settings.locale]}
+                    aria-current={i === slide}
+                    onClick={() => setSlide(i)}
+                    className={cn("h-1.5 rounded-full transition-all", i === slide ? "w-10 bg-cyan-electric" : "w-5 bg-white/35 hover:bg-white/60")}
+                  />
+                ))}
+                <span className="ml-3 text-xs text-white/60">{HERO_SLIDES[slide].label[settings.locale]}</span>
               </div>
-              <div className="mt-4 flex flex-wrap items-center gap-4">
-                <Link href={selectedProfileMeta.href} className="inline-flex items-center gap-2 rounded-lg bg-cyan-electric px-5 py-3 text-sm font-semibold text-ocean-950 hover:bg-cyan-glow transition shadow-glow">
-                  {t.enterAsBtn} {selectedProfile.label}
-                  <ArrowRight size={16} />
-                </Link>
-                <p className="text-sm text-white/50">{selectedProfile.note}</p>
+              <div className="flex gap-2 sm:hidden">
+                {["FEGAPI", "Xunta", "BFSport"].map((name) => (
+                  <span key={name} className="rounded-full border border-white/20 bg-white/[0.04] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-white/50">
+                    {name}
+                  </span>
+                ))}
               </div>
             </div>
-            <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {[kpis.clubesFederados, kpis.licenciasActivas, kpis.embarcacionesEnAgua, kpis.reservasHoy].map((v, i) => (
-                <div key={t.stats[i]}>
-                  <div className="text-2xl font-bold text-white">{v}</div>
-                  <div className="text-[11px] text-white/50 leading-tight mt-0.5">{t.stats[i]}</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-white/10 bg-ocean-950/60">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-white/50 mb-3">{t.enterAs}</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {profileMeta.map((p, idx) => {
+                const Icon = p.icon;
+                const active = p.id === profile;
+                const label = t.profiles[idx].label;
+                return (
+                  <button key={p.id} onClick={() => setProfile(p.id)} className={cn("flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition", active ? "border-cyan-electric/50 bg-cyan-electric/10 text-white shadow-glow" : "border-white/10 bg-white/5 text-white/70 hover:border-white/25 hover:bg-white/8")}>
+                    <Icon size={18} className={active ? "text-cyan-electric" : "text-white/60"} />
+                    <span className="text-xs font-medium leading-tight">{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-3 text-sm text-white/50">{selectedProfile.note}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-4">
+            {[kpis.clubesFederados, kpis.licenciasActivas, kpis.embarcacionesEnAgua, kpis.reservasHoy].map((v, i) => (
+              <div key={t.stats[i]} className="rounded-xl border border-white/8 bg-white/[0.03] px-4 py-3">
+                <div className="text-2xl font-bold text-white">{v}</div>
+                <div className="text-[11px] text-white/50 leading-tight mt-0.5">{t.stats[i]}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-white/10 bg-ocean-900">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+          <div className="rounded-2xl border border-white/10 bg-ocean-800/60 backdrop-blur-sm p-5 shadow-2xl">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <div className="flex items-center gap-2"><Waves className="text-cyan-electric" size={18} /><h2 className="font-semibold text-white">{t.live}</h2></div>
+                <p className="text-xs text-white/55 mt-1">{t.liveSub}</p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-1 text-[10px] text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />{t.liveTag}</span>
+            </div>
+            <div className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-4">
+              {riosEstado.map((r) => (
+                <div key={r.nombre} className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2.5 hover:bg-white/[0.06] transition">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2"><span className="font-medium text-sm text-white truncate">{r.nombre}</span><StatusPill estado={r.estado} /></div>
+                    <div className="flex items-center gap-1 text-[11px] text-white/55 mt-0.5"><MapPin size={10} /><span>{r.zona}</span><span className="text-white/55">|</span><span>{r.oleaje}</span></div>
+                  </div>
+                  <div className="flex items-center gap-4 text-xs text-white/70 shrink-0">
+                    <span className="inline-flex items-center gap-1"><Wind size={13} className="text-cyan-electric/70" />{r.viento} <span className="text-white/55">km/h</span></span>
+                    <span className="inline-flex items-center gap-1"><Thermometer size={13} className="text-cyan-electric/70" />{r.tempAgua}<span className="text-white/55">C</span></span>
+                  </div>
                 </div>
               ))}
             </div>
+            <div className="mt-4 flex items-start gap-2 rounded-lg border border-rescue/30 bg-rescue/10 px-3 py-2.5 text-xs text-orange-200">
+              <AlertTriangle size={14} className="mt-0.5 shrink-0 text-rescue" />
+              <p><span className="font-semibold text-rescue">{t.alertTitle}</span> {t.alertText}</p>
+            </div>
           </div>
-          <div className="relative">
-            <div className="rounded-2xl border border-white/10 bg-ocean-800/60 backdrop-blur-sm p-5 shadow-2xl">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <div className="flex items-center gap-2"><Waves className="text-cyan-electric" size={18} /><h2 className="font-semibold text-white">{t.live}</h2></div>
-                  <p className="text-xs text-white/55 mt-1">{t.liveSub}</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-1 text-[10px] text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />{t.liveTag}</span>
+        </div>
+      </section>
+
+<section className="border-b border-white/10 bg-ocean-950/50">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+          <div className="mb-8 max-w-3xl">
+            <p className="text-xs uppercase tracking-[0.2em] text-cyan-electric mb-2">{settings.locale === "en" ? "What the federation asks for + what we add" : settings.locale === "gl" ? "O que pide a federación + o que aportamos" : "Lo que pide la federación + lo que aportamos"}</p>
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              {settings.locale === "en" ? "5 modules requested. A 360 platform delivered." : settings.locale === "gl" ? "5 módulos pedidos. Unha plataforma 360 entregada." : "5 módulos pedidos. Una plataforma 360 entregada."}
+            </h2>
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr] lg:items-stretch">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">
+                <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
+                {settings.locale === "en" ? "Federation request" : settings.locale === "gl" ? "Pide a federación" : "Pide la federación"}
               </div>
-              <div className="space-y-2.5">
-                {riosEstado.map((r) => (
-                  <div key={r.nombre} className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2.5 hover:bg-white/[0.06] transition">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2"><span className="font-medium text-sm text-white truncate">{r.nombre}</span><StatusPill estado={r.estado} /></div>
-                      <div className="flex items-center gap-1 text-[11px] text-white/55 mt-0.5"><MapPin size={10} /><span>{r.zona}</span><span className="text-white/55">·</span><span>{r.oleaje}</span></div>
+              <p className="text-sm text-white/55 mb-5">{settings.locale === "en" ? "The 5 BFSport strategic challenges, solved in one product." : settings.locale === "gl" ? "Os 5 desafíos estratéxicos BFSport, resoltos nun só produto." : "Los 5 retos estratégicos BFSport, resueltos en un solo producto."}</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {[
+                  { n: "1", icon: Activity, label: settings.locale === "en" ? "Performance" : "Rendimiento", sub: settings.locale === "en" ? "stroke analysis" : settings.locale === "gl" ? "análise de palada" : "análisis de palada" },
+                  { n: "2", icon: Landmark, label: settings.locale === "en" ? "Club management" : settings.locale === "gl" ? "Xestión de clubs" : "Gestión de clubs", sub: settings.locale === "en" ? "licenses & fees" : settings.locale === "gl" ? "licenzas e cotas" : "licencias y cuotas" },
+                  { n: "3", icon: Shield, label: settings.locale === "en" ? "Water safety" : settings.locale === "gl" ? "Seguridade na auga" : "Seguridad en el agua", sub: settings.locale === "en" ? "control & SOS" : "control y SOS" },
+                  { n: "4", icon: Wrench, label: settings.locale === "en" ? "Equipment" : settings.locale === "gl" ? "Material" : "Material", sub: settings.locale === "en" ? "fleet & QR" : "flota y QR" },
+                  { n: "5", icon: Compass, label: settings.locale === "en" ? "Tourism" : "Turismo", sub: settings.locale === "en" ? "booking & access" : settings.locale === "gl" ? "reserva e acceso" : "reserva y acceso" },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.n} className={cn("flex items-center gap-3 rounded-xl border border-white/8 bg-ocean-900/50 px-3 py-3", item.n === "5" && "sm:col-span-2") }>
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-electric/10 text-cyan-electric ring-1 ring-cyan-electric/20">
+                        <Icon size={17} />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-white"><span className="mr-1.5 text-cyan-electric/80">{item.n}.</span>{item.label}</p>
+                        <p className="text-[11px] text-white/45">{item.sub}</p>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-4 text-xs text-white/70 shrink-0">
-                      <span className="inline-flex items-center gap-1"><Wind size={13} className="text-cyan-electric/70" />{r.viento} <span className="text-white/55">km/h</span></span>
-                      <span className="inline-flex items-center gap-1"><Thermometer size={13} className="text-cyan-electric/70" />{r.tempAgua}<span className="text-white/55">°C</span></span>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
-              <div className="mt-4 flex items-start gap-2 rounded-lg border border-rescue/30 bg-rescue/10 px-3 py-2.5 text-xs text-orange-200">
-                <AlertTriangle size={14} className="mt-0.5 shrink-0 text-rescue" />
-                <p><span className="font-semibold text-rescue">{t.alertTitle}</span> {t.alertText}</p>
+            </div>
+
+            <div className="hidden lg:flex items-center justify-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-cyan-electric/30 bg-cyan-electric/10 text-sm font-black text-cyan-electric shadow-glow">+</div>
+            </div>
+
+            <div className="rounded-2xl border border-cyan-electric/20 bg-cyan-electric/[0.05] p-6">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-electric/30 bg-cyan-electric/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-electric">
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-electric" />
+                {settings.locale === "en" ? "Our innovation" : settings.locale === "gl" ? "A nosa innovación" : "Nuestra innovación"}
+              </div>
+              <p className="text-sm text-white/60 mb-5">{settings.locale === "en" ? "Beyond the brief: real tools that make the platform useful from day one." : settings.locale === "gl" ? "Máis aló do encargo: ferramentas reais que fan útil a plataforma desde o primeiro día." : "Más allá del encargo: herramientas reales que hacen útil la plataforma desde el primer día."}</p>
+              <div className="space-y-3">
+                {[
+                  { icon: ShieldCheck, title: settings.locale === "en" ? "GPS beacons & live IPS" : settings.locale === "gl" ? "Balizas GPS e IPS real" : "Balizas GPS e IPS real", desc: settings.locale === "en" ? "Real weather, official alerts and hazard zones on the map." : settings.locale === "gl" ? "Meteo real, avisos oficiais e zonas perigosas no mapa." : "Meteo real, avisos oficiales y zonas peligrosas en el mapa." },
+                  { icon: BookOpen, title: settings.locale === "en" ? "Directory" : "Directorio", desc: settings.locale === "en" ? "Clubs, schools and organisations, searchable and actionable." : settings.locale === "gl" ? "Clubs, escolas e organismos, buscables e accionables." : "Clubes, escuelas y organismos, buscables y accionables." },
+                  { icon: Images, title: settings.locale === "en" ? "Visual gallery + PWA" : settings.locale === "gl" ? "Galería visual + PWA" : "Galería visual + PWA", desc: settings.locale === "en" ? "Installable app, offline mode and visual discovery." : settings.locale === "gl" ? "App instalable, modo offline e descubrimento visual." : "App instalable, modo offline y descubrimiento visual." },
+                  { icon: Waves, title: settings.locale === "en" ? "AI agent that knows canoeing" : settings.locale === "gl" ? "Axente IA que sabe de piragüismo" : "Agente IA que sabe de piragüismo", desc: settings.locale === "en" ? "Answers about safety, technique, routes, clubs and rules." : settings.locale === "gl" ? "Responde sobre seguridade, técnica, rutas, clubs e normativa." : "Responde sobre seguridad, técnica, rutas, clubes y normativa." },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} className="flex items-start gap-3 rounded-xl border border-white/8 bg-[#04101f]/40 px-3 py-3">
+                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-cyan-electric ring-1 ring-white/10">
+                        <Icon size={17} />
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-white">{item.title}</p>
+                        <p className="text-[11px] leading-relaxed text-white/50">{item.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
