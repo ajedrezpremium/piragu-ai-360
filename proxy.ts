@@ -74,8 +74,12 @@ export async function proxy(request: NextRequest) {
   const proto = request.headers.get("x-forwarded-proto") || request.nextUrl.protocol.replace(":", "");
   const isHttps = proto === "https";
 
+  const supabaseUrlForAuth = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonForAuth = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const authConfigured = Boolean(supabaseUrlForAuth && supabaseAnonForAuth);
   const hasAuthCookie = request.cookies.getAll().some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
-  if (!isApi && requiresAuth(pathname) && !hasAuthCookie) {
+  // Gate solo cuando la auth está configurada (producción real). En demo/memoria se mantiene abierto.
+  if (!isApi && authConfigured && requiresAuth(pathname) && !hasAuthCookie) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("next", pathname);
