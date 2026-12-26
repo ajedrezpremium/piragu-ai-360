@@ -87,6 +87,13 @@ function pickLocale(): "gl" | "es" | "en" {
   return "es";
 }
 
+function safeNextPath(raw: string | null): string {
+  if (!raw) return "/dashboard";
+  // Solo rutas internas relativas (evita open redirect).
+  if (!raw.startsWith("/") || raw.startsWith("//") || raw.includes("://") || raw.includes("\\")) return "/dashboard";
+  return raw;
+}
+
 export default function LoginPage() {
   const [locale] = useState<"gl" | "es" | "en">(pickLocale);
   const copy = COPY[locale];
@@ -94,6 +101,10 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [nextPath] = useState<string>(() => {
+    if (typeof window === "undefined") return "/dashboard";
+    return safeNextPath(new URLSearchParams(window.location.search).get("next"));
+  });
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -114,7 +125,7 @@ export default function LoginPage() {
       const { error: authError } = await supabase.auth.signInWithOtp({
         email: clean,
         options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
           shouldCreateUser: true,
         },
       });

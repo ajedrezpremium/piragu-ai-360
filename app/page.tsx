@@ -385,6 +385,34 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="border-b border-white/10 bg-ocean-900/70">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-cyan-electric mb-1">{settings.locale === "en" ? "Official context" : settings.locale === "gl" ? "Contexto oficial" : "Contexto oficial"}</p>
+              <p className="text-sm text-white/55">{settings.locale === "en" ? "Real figures of Spanish canoeing (verifiable sources)." : settings.locale === "gl" ? "Cifras reais do piragüismo en España (fontes verificables)." : "Cifras reales del piragüismo en España (fuentes verificables)."}</p>
+            </div>
+            <p className="text-[10px] text-white/35">Fuente: CSD / FEGAPI / RFEP (2024-2025)</p>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              { value: "52.311", label: settings.locale === "en" ? "federative licenses in Spain (2025)" : settings.locale === "gl" ? "licenzas federativas en España (2025)" : "licencias federativas en España (2025)", source: "CSD" },
+              { value: "4.548", label: settings.locale === "en" ? "licenses in Galicia (2025, +8.34%)" : settings.locale === "gl" ? "licenzas en Galicia (2025, +8,34%)" : "licencias en Galicia (2025, +8,34%)", source: "FEGAPI" },
+              { value: "320", label: settings.locale === "en" ? "federated clubs in Spain (2024)" : settings.locale === "gl" ? "clubs federados en España (2024)" : "clubes federados en España (2024)", source: "CSD" },
+              { value: "27k+", label: settings.locale === "en" ? "official digital community (IG+TikTok RFEP)" : settings.locale === "gl" ? "comunidade dixital oficial (IG+TikTok RFEP)" : "comunidad digital oficial (IG+TikTok RFEP)", source: "RFEP" },
+            ].map((item) => (
+              <div key={item.label} className="rounded-xl border border-white/8 bg-white/[0.03] px-4 py-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="text-2xl font-bold text-white">{item.value}</div>
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-white/35">{item.source}</span>
+                </div>
+                <div className="mt-1 text-[11px] leading-tight text-white/55">{item.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="border-b border-white/10 bg-ocean-900">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
           <div className="rounded-2xl border border-white/10 bg-ocean-800/60 backdrop-blur-sm p-5 shadow-2xl">

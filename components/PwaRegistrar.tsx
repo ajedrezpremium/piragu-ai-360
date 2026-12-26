@@ -17,18 +17,21 @@ const COPY = {
     queued: "cola offline",
     install: "Instalar app",
     installDismiss: "Agora non",
+    iosHint: "En iPhone: toca Compartir e logo “Engadir á pantalla de inicio”.",
   },
   es: {
     offline: "Sin conexión · los datos de seguridad no se actualizan. Las salidas nuevas se guardan en cola.",
     queued: "cola offline",
     install: "Instalar app",
     installDismiss: "Ahora no",
+    iosHint: "En iPhone: pulsa Compartir y luego “Añadir a pantalla de inicio”.",
   },
   en: {
     offline: "Offline · safety data is not updated. New outings are queued locally.",
     queued: "offline queue",
     install: "Install app",
     installDismiss: "Not now",
+    iosHint: "On iPhone: tap Share, then “Add to Home Screen”.",
   },
 } as const;
 
@@ -150,7 +153,7 @@ export function PwaRegistrar() {
       )}
 
       {installEvent && !installDismissed && !offline && (
-        <div className="fixed bottom-5 left-5 z-40 hidden items-center gap-2 rounded-xl border border-white/15 bg-ocean-800/95 p-2 shadow-xl backdrop-blur sm:flex">
+        <div className="fixed bottom-24 left-4 z-40 flex items-center gap-2 rounded-xl border border-white/15 bg-ocean-800/95 p-2 shadow-xl backdrop-blur sm:bottom-5 sm:left-5">
           <button
             type="button"
             onClick={() => void promptInstall()}
@@ -166,6 +169,14 @@ export function PwaRegistrar() {
           >
             <X size={14} />
           </button>
+        </div>
+      )}
+      {!installEvent && !installDismissed && !offline && typeof navigator !== "undefined" && /iphone|ipad|ipod/i.test(navigator.userAgent) && !(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) && (
+        <div className="fixed bottom-24 left-4 right-4 z-40 rounded-xl border border-white/15 bg-ocean-800/95 p-3 text-xs text-white/80 shadow-xl backdrop-blur sm:left-5 sm:right-auto sm:max-w-sm">
+          <div className="flex items-start justify-between gap-3">
+            <p><span className="font-semibold text-white">PWA:</span> {copy.iosHint || "En iPhone: Compartir → Añadir a pantalla de inicio."}</p>
+            <button type="button" onClick={() => setInstallDismissed(true)} aria-label={copy.installDismiss} className="rounded-md p-1 text-white/55 hover:bg-white/10 hover:text-white"><X size={14} /></button>
+          </div>
         </div>
       )}
     </>

@@ -57,6 +57,12 @@ function applySecurityHeaders(response: NextResponse, csp: string, isHttps: bool
  *  - Refresco de la sesión de Supabase solo si hay cookie de sesión.
  *  - Cabeceras de seguridad también en local (no dependen solo de Vercel).
  */
+const AUTH_REQUIRED_PATHS = ["/dashboard"];
+
+function requiresAuth(pathname: string): boolean {
+  return AUTH_REQUIRED_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (PROTECTED_FILE_RE.test(pathname)) return NextResponse.next();
@@ -68,6 +74,16 @@ export async function proxy(request: NextRequest) {
   const proto = request.headers.get("x-forwarded-proto") || request.nextUrl.protocol.replace(":", "");
   const isHttps = proto === "https";
 
+  const hasAuthCookie = request.cookies.getAll().some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
+  if (!isApi && requiresAuth(pathname) && !hasAuthCookie) {
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/login";
+    loginUrl.searchParams.set("next", pathname);
+    const redirect = NextResponse.redirect(loginUrl);
+    applySecurityHeaders(redirect, csp, isHttps);
+    return redirect;
+  }
+
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   // Next.js solo aplica el nonce a sus scripts si la CSP viaja en la petición.
@@ -77,7 +93,6 @@ export async function proxy(request: NextRequest) {
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  const hasAuthCookie = request.cookies.getAll().some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
 
   if (!isApi && supabaseUrl && supabaseAnon && hasAuthCookie) {
     try {
