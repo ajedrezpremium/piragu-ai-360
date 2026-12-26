@@ -392,7 +392,7 @@ export default function HomePage() {
               <p className="text-[11px] uppercase tracking-[0.2em] text-cyan-electric mb-1">{settings.locale === "en" ? "Official context" : settings.locale === "gl" ? "Contexto oficial" : "Contexto oficial"}</p>
               <p className="text-sm text-white/55">{settings.locale === "en" ? "Real figures of Spanish canoeing (verifiable sources)." : settings.locale === "gl" ? "Cifras reais do piragüismo en España (fontes verificables)." : "Cifras reales del piragüismo en España (fuentes verificables)."}</p>
             </div>
-            <p className="text-[10px] text-white/55">Fuente: CSD / FEGAPI / RFEP (2024-2025)</p>
+            <p className="text-[10px] text-white/65">Fuente: CSD / FEGAPI / RFEP (2024-2025)</p>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
@@ -404,9 +404,9 @@ export default function HomePage() {
               <div key={item.label} className="rounded-xl border border-white/8 bg-white/[0.03] px-4 py-3">
                 <div className="flex items-baseline justify-between gap-2">
                   <div className="text-2xl font-bold text-white">{item.value}</div>
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-white/55">{item.source}</span>
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-white/65">{item.source}</span>
                 </div>
-                <div className="mt-1 text-[11px] leading-tight text-white/55">{item.label}</div>
+                <div className="mt-1 text-[11px] leading-tight text-white/65">{item.label}</div>
               </div>
             ))}
           </div>
@@ -477,7 +477,7 @@ export default function HomePage() {
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-white"><span className="mr-1.5 text-cyan-electric/80">{item.n}.</span>{item.label}</p>
-                        <p className="text-[11px] text-white/45">{item.sub}</p>
+                        <p className="text-[11px] text-white/65">{item.sub}</p>
                       </div>
                     </div>
                   );
