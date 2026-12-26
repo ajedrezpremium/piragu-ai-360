@@ -186,26 +186,31 @@ const V2_META: Record<Locale, { directory: (total: number, galicia: number) => s
 const HERO_SLIDES = [
   {
     src: "/hero/hero-1.jpg",
+    position: "center 30%",
     alt: { es: "Piragüista en sprint llegando a meta", gl: "Piragüista en sprint chegando á meta", en: "Canoe sprinter reaching the finish line" },
     label: { es: "Alto rendimiento", gl: "Alto rendemento", en: "High performance" },
   },
   {
     src: "/hero/hero-2.jpg",
+    position: "center 20%",
     alt: { es: "Equipo en el podio con medallas y banderas", gl: "Equipo no podio con medallas e bandeiras", en: "Team on the podium with medals and flags" },
     label: { es: "Competición", gl: "Competición", en: "Competition" },
   },
   {
     src: "/hero/hero-3.jpg",
+    position: "center 25%",
     alt: { es: "Competición escolar y juvenil de piragüismo", gl: "Competición escolar e xuvenil de piragüismo", en: "School and youth canoeing competition" },
     label: { es: "Base y cantera", gl: "Base e canteira", en: "Youth & grassroots" },
   },
   {
     src: "/hero/hero-4.jpg",
+    position: "center 25%",
     alt: { es: "Mujeres practicando piragüismo", gl: "Mulleres practicando piragüismo", en: "Women paddling" },
     label: { es: "Ellas también", gl: "Elas tamén", en: "Women in paddling" },
   },
   {
     src: "/hero/hero-5.jpg",
+    position: "center 45%",
     alt: { es: "Paseo en piragua por el río en plena naturaleza", gl: "Paseo en piragua polo río en plena natureza", en: "River paddle in nature" },
     label: { es: "Turismo y naturaleza", gl: "Turismo e natureza", en: "Tourism & nature" },
   },
@@ -275,6 +280,7 @@ export default function HomePage() {
                 priority={i === 0}
                 sizes="100vw"
                 className="object-cover"
+                style={{ objectPosition: item.position }}
               />
             </div>
           ))}
